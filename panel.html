@@ -50,12 +50,13 @@
       display: flex; align-items: center; gap: 0.75rem;
     }
     .side-logo {
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 42px; height: 42px; border-radius: 10px;
       background: var(--gold); color: var(--navy);
       font-weight: 800; display: flex; align-items: center; justify-content: center;
       font-family: 'Montserrat', sans-serif; overflow: hidden; flex-shrink: 0;
     }
-    .side-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .side-logo.has-img { background: #ffffff; padding: 3px; }
+    .side-logo img { width: 100%; height: 100%; object-fit: contain; }
     .side-brand { font-size: 0.98rem; font-weight: 800; line-height: 1.2; min-width: 0; }
     .side-brand span {
       color: var(--gold); display: block; font-size: 0.72rem; font-weight: 600;
@@ -231,13 +232,26 @@
     .chip-color { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
     .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
-    .logo-preview {
-      width: 72px; height: 72px; border-radius: 12px;
-      border: 2px dashed var(--gold); display: flex; align-items: center;
-      justify-content: center; overflow: hidden; background: #f8fafc;
-      font-size: 0.72rem; color: var(--muted); text-align: center;
+    /* Cargador de Logo PNG */
+    .logo-upload-area {
+      display: flex; align-items: center; gap: 1.25rem;
+      margin-bottom: 1.4rem; padding: 1rem;
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 12px; flex-wrap: wrap;
     }
-    .logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-preview {
+      width: 90px; height: 90px; border-radius: 14px;
+      border: 2px dashed var(--gold); display: flex; align-items: center;
+      justify-content: center; overflow: hidden; background: #ffffff;
+      font-size: 0.74rem; color: var(--muted); text-align: center;
+      cursor: pointer; padding: 6px; transition: 0.2s; flex-shrink: 0;
+    }
+    .logo-preview:hover { border-color: var(--burgundy); background: var(--gold-soft); }
+    .logo-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-upload-controls { flex: 1; min-width: 220px; }
+    .logo-upload-controls strong { display: block; color: var(--navy); font-size: 0.92rem; margin-bottom: 0.25rem; }
+    .logo-upload-controls p { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.75rem; }
+    .logo-btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
 
     .link-box {
       display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
@@ -415,17 +429,27 @@
       <section id="view-institucion" class="view">
         <div class="page-head">
           <h1>Configuración Institucional</h1>
-          <p>Edita los datos oficiales y el logo de la institución actualmente seleccionada.</p>
+          <p>Edita los datos oficiales y carga el sello o logo en formato PNG de la institución seleccionada.</p>
         </div>
         <div class="card">
           <form id="formInstitucion">
-            <div style="display:flex; align-items:center; gap:1.2rem; margin-bottom:1.2rem; flex-wrap:wrap;">
-              <div class="logo-preview" id="instLogoPreview">Sin logo</div>
-              <div style="flex:1; min-width:240px;">
-                <label style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">URL del Logo Institucional (imagen PNG o JPG)</label>
-                <input type="url" id="inst_logo_url" placeholder="https://.../logo.png" oninput="previewLogo(this.value)" style="width:100%; padding:0.7rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
+            <input type="hidden" id="inst_logo_url" />
+            <input type="file" id="inst_logo_file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="cargarLogoArchivo(event)" />
+
+            <div class="logo-upload-area">
+              <div class="logo-preview" id="instLogoPreview" onclick="document.getElementById('inst_logo_file').click()" title="Haz clic para seleccionar el logo PNG">
+                Clic aquí<br>para subir PNG
+              </div>
+              <div class="logo-upload-controls">
+                <strong>Logo / Sello Institucional (PNG, JPG o WEBP)</strong>
+                <p id="logoStatusTxt">Selecciona un archivo PNG desde tu computadora. Se guardará automáticamente para esta institución.</p>
+                <div class="logo-btn-row">
+                  <button type="button" class="btn btn-gold" id="btnSubirLogo" onclick="document.getElementById('inst_logo_file').click()">📁 Subir archivo PNG</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="btnQuitarLogo" style="display:none;" onclick="quitarLogoInstitucion()">Quitar logo</button>
+                </div>
               </div>
             </div>
+
             <div class="form-grid">
               <div class="form-group"><label>Nombre de la Institución *</label><input type="text" id="inst_nombre" required /></div>
               <div class="form-group"><label>Identificador de enlace (slug) *</label><input type="text" id="inst_slug" required /></div>
@@ -1047,13 +1071,109 @@
     function previewLogo(url) {
       const box = document.getElementById("instLogoPreview");
       const side = document.getElementById("sideLogo");
-      if (url && url.startsWith("http")) {
-        box.innerHTML = `<img src="${esc(url)}" alt="Logo" />`;
+      const btnQuitar = document.getElementById("btnQuitarLogo");
+      const statusTxt = document.getElementById("logoStatusTxt");
+
+      if (url && (url.startsWith("http") || url.startsWith("data:image/"))) {
+        box.innerHTML = `<img src="${esc(url)}" alt="Logo institucional" />`;
         side.innerHTML = `<img src="${esc(url)}" alt="Logo" />`;
+        side.classList.add("has-img");
+        if (btnQuitar) btnQuitar.style.display = "inline-block";
+        if (statusTxt) statusTxt.textContent = "Logo guardado correctamente. Puedes reemplazarlo subiendo otro archivo PNG.";
       } else {
-        box.textContent = "Sin logo";
+        box.innerHTML = "Clic aquí<br>para subir PNG";
         side.textContent = "AD";
+        side.classList.remove("has-img");
+        if (btnQuitar) btnQuitar.style.display = "none";
+        if (statusTxt) statusTxt.textContent = "Selecciona un archivo PNG desde tu computadora. Se guardará automáticamente para esta institución.";
       }
+    }
+
+    function optimizarLogoPng(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("El archivo no es una imagen válida."));
+          img.onload = () => {
+            const maxDim = 360;
+            let w = img.width;
+            let h = img.height;
+            if (w <= maxDim && h <= maxDim && file.size <= 180000) {
+              resolve(ev.target.result);
+              return;
+            }
+            const scale = Math.min(maxDim / w, maxDim / h, 1);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/png"));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function cargarLogoArchivo(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      if (!activeSchoolId) { alert("Selecciona primero una institución."); return; }
+
+      if (!file.type.startsWith("image/")) {
+        alert("Por favor selecciona una imagen válida (PNG, JPG o WEBP).");
+        return;
+      }
+
+      const btn = document.getElementById("btnSubirLogo");
+      btn.disabled = true;
+      btn.textContent = "Guardando logo...";
+
+      try {
+        const logoDataUrl = await optimizarLogoPng(file);
+        const { error } = await db
+          .from("institucion")
+          .update({ logo_url: logoDataUrl })
+          .eq("id", activeSchoolId);
+
+        if (error) throw error;
+
+        document.getElementById("inst_logo_url").value = logoDataUrl;
+        const col = cacheColegios.find(c => c.id === activeSchoolId);
+        if (col) col.logo_url = logoDataUrl;
+        previewLogo(logoDataUrl);
+        showToast("✔ Logo PNG cargado y guardado");
+      } catch (err) {
+        alert("No se pudo guardar el logo: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📁 Subir archivo PNG";
+      }
+    }
+
+    async function quitarLogoInstitucion() {
+      if (!activeSchoolId) return;
+      if (!confirm("¿Seguro que deseas quitar el logo de esta institución?")) return;
+
+      const { error } = await db
+        .from("institucion")
+        .update({ logo_url: "" })
+        .eq("id", activeSchoolId);
+
+      if (error) { alert("No se pudo quitar el logo: " + error.message); return; }
+
+      document.getElementById("inst_logo_url").value = "";
+      const col = cacheColegios.find(c => c.id === activeSchoolId);
+      if (col) col.logo_url = "";
+      previewLogo("");
+      showToast("✔ Logo eliminado");
     }
 
     document.getElementById("formInstitucion").addEventListener("submit", async (e) => {
@@ -1071,7 +1191,7 @@
         direccion: document.getElementById("inst_direccion").value.trim(),
         rector: document.getElementById("inst_rector").value.trim(),
         secretaria: document.getElementById("inst_secretaria").value.trim(),
-        logo_url: document.getElementById("inst_logo_url").value.trim()
+        logo_url: document.getElementById("inst_logo_url").value
       };
       const { error } = await db.from("institucion").update(payload).eq("id", activeSchoolId);
       if (error) { alert("Error al guardar: " + error.message); return; }
