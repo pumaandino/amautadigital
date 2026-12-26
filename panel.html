@@ -2161,7 +2161,6 @@
                 </div>
               `;
             } else {
-              // Opciones directas del Catálogo de Materias (excluye las que ya son hijas de esta madre)
               const hijosCatIds = new Set(f.hijos.map(h => h.catalogo_materia_id).filter(Boolean));
               const hijosNombres = new Set(f.hijos.map(h => normalizeText(h.nombre)));
               const disponiblesCatalogo = cacheCatalogoMaterias.filter(cat =>
@@ -2279,7 +2278,6 @@
       const sugerido = Math.max(0, Math.round((100 - sumaActual) * 100) / 100);
       const nextOrden = hijosActuales.length + 1;
 
-      // Si ya existe como materia independiente (sin hijos y distinta a la madre) en este curso, la vinculamos
       const existenteSuelta = principales.find(p =>
         p.id !== madreId &&
         !(hijosPorMadre.get(p.id)?.length) &&
@@ -2732,6 +2730,9 @@
               <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
                 <button class="btn btn-sm btn-primary" onclick="guardarUsuario('${u.id}')">Guardar</button>
                 <button class="btn btn-sm btn-gold" title="Restablecer contraseña a su Cédula o Pasaporte" onclick="resetearClave('${u.id}')">🔑 Clave</button>
+                ${u.id !== currentUser?.id
+                  ? `<button class="btn btn-sm btn-danger" title="Eliminar persona y su cuenta de acceso" onclick="eliminarPersona('${u.id}')">Eliminar</button>`
+                  : ""}
               </div>
             </td>
           </tr>
@@ -2796,6 +2797,20 @@
       if (error) { alert("Error: " + error.message); return; }
       if (!data?.ok) { alert(data?.mensaje || "No se pudo restablecer la clave."); return; }
       showToast(`✔ Contraseña restablecida a: ${data.clave}`);
+    }
+
+    async function eliminarPersona(id) {
+      const persona = cacheTodosPerfiles.find(p => p.id === id);
+      const nombre = persona ? persona.nombre_completo : "esta persona";
+      if (!confirm(`¿Seguro que deseas eliminar a "${nombre}"?\nSe borrará su perfil y su cuenta de acceso de forma permanente.`)) return;
+
+      const { data, error } = await db.rpc("eliminar_persona_amauta", { p_user_id: id });
+      if (error) { alert("Error al eliminar: " + error.message); return; }
+      if (!data?.ok) { alert(data?.mensaje || "No se pudo eliminar la persona."); return; }
+
+      await loadUsuarios();
+      await loadCursosYMaterias();
+      showToast(`✔ "${nombre}" eliminado correctamente`);
     }
 
     // ================= CARGA MASIVA EXCEL =================
