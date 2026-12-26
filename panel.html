@@ -133,7 +133,7 @@
     }
     .role-pill.super { background: var(--gold); color: var(--navy); }
 
-    .content { padding: 1.75rem; max-width: 1320px; width: 100%; margin: 0 auto; }
+    .content { padding: 1.75rem; max-width: 1340px; width: 100%; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
 
@@ -194,7 +194,7 @@
     .btn-navy { background: var(--navy); color: var(--white); }
     .btn-navy:hover { background: var(--navy-hover); }
     .btn-sm { padding: 0.36rem 0.68rem; font-size: 0.76rem; }
-    .btn-xs { padding: 0.22rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+    .btn-xs { padding: 0.26rem 0.55rem; font-size: 0.73rem; border-radius: 6px; }
     .btn-danger { background: #fee2e2; color: var(--err); }
     .btn-danger:hover { background: #fecaca; }
     .btn-ok { background: #dcfce7; color: var(--ok); }
@@ -278,25 +278,17 @@
       width: 19px; height: 19px; accent-color: var(--burgundy); cursor: pointer;
     }
 
-    /* Estilos para Materia Madre y Materias Promediadas */
-    tr.row-madre {
-      background: #fffdf8;
-    }
-    tr.row-madre td:first-child {
-      border-left: 4px solid var(--burgundy);
-    }
-    tr.row-hija {
-      background: #f8fafc;
-    }
-    tr.row-hija td:first-child {
-      border-left: 4px solid var(--teal);
-    }
+    /* Materia Madre y Materias Promediadas */
+    tr.row-madre { background: #fffdf8; }
+    tr.row-madre td:first-child { border-left: 4px solid var(--burgundy); }
+    tr.row-hija { background: #f8fafc; }
+    tr.row-hija td:first-child { border-left: 4px solid var(--teal); }
     .child-indent {
       padding-left: 1rem;
       border-left: 2px dashed #94a3b8;
     }
     .tag-madre {
-      display: inline-block; font-size: 0.66rem; font-weight: 800;
+      display: inline-block; font-size: 0.65rem; font-weight: 800;
       text-transform: uppercase; letter-spacing: 0.4px;
       background: var(--burgundy); color: var(--white);
       padding: 0.12rem 0.45rem; border-radius: 99px; margin-left: 0.35rem;
@@ -304,14 +296,10 @@
     }
     .child-pct-caption {
       font-size: 0.77rem; font-weight: 700; color: var(--teal);
-      margin-top: 0.25rem;
+      margin-top: 0.28rem;
     }
-    .avg-cell-box {
-      display: flex; flex-direction: column; gap: 0.4rem;
-    }
-    .avg-chips {
-      display: flex; flex-wrap: wrap; gap: 0.32rem;
-    }
+    .avg-cell-box { display: flex; flex-direction: column; gap: 0.42rem; }
+    .avg-chips { display: flex; flex-wrap: wrap; gap: 0.32rem; }
     .avg-chip {
       display: inline-flex; align-items: center; gap: 0.35rem;
       background: #0d9488; color: #ffffff;
@@ -325,34 +313,73 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-weight: 800;
     }
-    .avg-chip button:hover { background: rgba(0,0,0,0.3); }
+    .avg-chip button:hover { background: rgba(0,0,0,0.32); }
     .avg-sum-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 0.4rem; flex-wrap: wrap;
     }
     .avg-sum-badge {
-      font-size: 0.72rem; font-weight: 800; padding: 0.14rem 0.48rem;
+      font-size: 0.72rem; font-weight: 800; padding: 0.16rem 0.5rem;
       border-radius: 99px; display: inline-block;
     }
     .avg-sum-badge.ok { background: #dcfce7; color: var(--ok); }
     .avg-sum-badge.warn { background: #fef3c7; color: #b45309; }
-    .avg-child-config {
-      display: flex; flex-direction: column; gap: 0.35rem;
-    }
-    .avg-child-parent-lbl {
-      font-size: 0.74rem; color: var(--muted); font-weight: 600;
-    }
+    .avg-child-config { display: flex; flex-direction: column; gap: 0.32rem; }
+    .avg-child-parent-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
     .avg-child-parent-lbl strong { color: var(--navy); }
-    .pct-controls {
-      display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;
-    }
+    .pct-controls { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
     .pct-input {
-      width: 68px; padding: 0.32rem 0.45rem; text-align: right;
+      width: 68px; padding: 0.3rem 0.45rem; text-align: right;
       border: 1.5px solid var(--teal); border-radius: 6px;
       font-weight: 700; font-size: 0.84rem; color: var(--navy);
       background: #ffffff; font-family: inherit;
     }
     .pct-input:focus { outline: none; border-color: var(--burgundy); }
+
+    /* Modal Configurar Porcentajes */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(11, 25, 48, 0.62);
+      z-index: 1000; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white); width: 100%; max-width: 560px;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 55px rgba(11, 25, 48, 0.3);
+      border-top: 5px solid var(--burgundy);
+    }
+    .modal-head {
+      padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .modal-head h3 { margin: 0; padding: 0; border: none; color: var(--navy); font-size: 1.08rem; }
+    .modal-close {
+      border: none; background: #f1f5f9; color: var(--navy);
+      width: 32px; height: 32px; border-radius: 8px;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+    .modal-close:hover { background: #e2e8f0; }
+    .modal-body { padding: 1.25rem 1.4rem; max-height: 65vh; overflow-y: auto; }
+    .modal-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.45; }
+    .modal-pct-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.8rem; padding: 0.7rem 0.85rem; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 0.6rem; background: #f8fafc;
+    }
+    .modal-pct-name strong { display: block; color: var(--navy); font-size: 0.9rem; }
+    .modal-pct-name small { color: var(--muted); font-size: 0.76rem; }
+    .modal-pct-summary {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem;
+      padding: 0.8rem 1rem; border-radius: 10px; background: var(--gold-soft);
+      border: 1px solid var(--gold);
+    }
+    .modal-foot {
+      padding: 1rem 1.4rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 0.65rem; background: #f8fafc;
+    }
 
     .badge-period {
       display: inline-block; padding: 0.22rem 0.6rem; border-radius: 99px;
@@ -438,7 +465,7 @@
       border-left: 4px solid var(--gold);
       box-shadow: 0 12px 28px rgba(0,0,0,0.2);
       font-weight: 600; font-size: 0.88rem;
-      display: none; z-index: 999;
+      display: none; z-index: 1200;
     }
 
     @media (max-width: 900px) {
@@ -459,6 +486,28 @@
       <h2 style="color:var(--gold); margin-bottom:0.8rem;">Acceso Suspendido</h2>
       <p style="color:#cbd5e1; margin-bottom:1.5rem;">La suscripción de tu institución en Amauta Digital se encuentra temporalmente inactiva. Comunícate con la administración para reactivarla.</p>
       <button class="btn btn-gold" onclick="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- Modal: Configurar Porcentajes de Materia Madre -->
+  <div id="modalPorcentajes" class="modal-backdrop" onclick="if(event.target===this) cerrarModalPorcentajes()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalPctTitle">Configurar Porcentajes</h3>
+        <button type="button" class="modal-close" onclick="cerrarModalPorcentajes()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-sub" id="modalPctSub"></p>
+        <div id="modalPctList"></div>
+        <div class="modal-pct-summary">
+          <span id="modalPctTotalBadge" class="avg-sum-badge warn">Suma: 0%</span>
+          <button type="button" class="btn btn-sm btn-gold" onclick="repartirModalIguales()">⚖️ Repartir en partes iguales</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-navy btn-sm" onclick="cerrarModalPorcentajes()">Cancelar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnGuardarModalPct" onclick="guardarPorcentajesModal()">💾 Guardar Porcentajes</button>
+      </div>
     </div>
   </div>
 
@@ -720,7 +769,7 @@
       <section id="view-materias" class="view">
         <div class="page-head">
           <h1>Catálogo de Materias</h1>
-          <p>Crea aquí las materias de esta institución. Después podrás llamarlas, asignarles docente y definir materias promediadas dentro de cada curso.</p>
+          <p>Crea aquí las materias de esta institución. Después podrás llamarlas directamente desde cada curso, tanto como materias principales o como materias promediadas de una materia madre.</p>
         </div>
 
         <div class="card" id="cardFormCatalogo">
@@ -728,7 +777,7 @@
           <form id="formCatalogoMateria" class="form-grid" style="align-items:end;">
             <div class="form-group">
               <label>Nombre de la Materia *</label>
-              <input type="text" id="cat_nombre" placeholder="Ej. Física, Razonamiento Matemático..." required />
+              <input type="text" id="cat_nombre" placeholder="Ej. Física, Geometría, Álgebra..." required />
             </div>
             <div class="form-group">
               <label>Área de Conocimiento</label>
@@ -736,7 +785,7 @@
             </div>
             <div class="form-group">
               <label>Abreviatura (opcional)</label>
-              <input type="text" id="cat_abrev" placeholder="Ej. FIS, MAT, RM" />
+              <input type="text" id="cat_abrev" placeholder="Ej. FIS, GEO, ALG" />
             </div>
             <div class="form-group">
               <label>Horas sugeridas / semana</label>
@@ -957,12 +1006,12 @@
           </div>
         </div>
 
-        <!-- SECCIÓN INFERIOR: MATERIAS DEL CURSO CON MATERIA MADRE Y PROMEDIADAS -->
+        <!-- SECCIÓN INFERIOR: MATERIAS DEL CURSO CON MATERIA MADRE Y PROMEDIADAS DEL CATÁLOGO -->
         <div class="card">
           <div class="card-head-row">
             <h3>Materias del Curso</h3>
             <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
-              <span style="font-size:0.8rem; color:var(--muted);">Asigna materias del catálogo y vincula submaterias con su porcentaje de aporte.</span>
+              <span style="font-size:0.8rem; color:var(--muted);">Agrega materias principales y vincula sus materias promediadas directamente desde el catálogo.</span>
               <button type="button" class="btn btn-sm btn-gold" onclick="goTab('materias')">+ Crear nueva en Catálogo</button>
             </div>
           </div>
@@ -989,15 +1038,15 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:86px;">Orden</th>
+                  <th style="width:84px;">Orden</th>
                   <th style="min-width:205px;">Materia y Área</th>
-                  <th style="min-width:255px;">Materias Promediadas (%)</th>
+                  <th style="min-width:270px;">Materias Promediadas (%)</th>
                   <th style="width:155px;">MINEDUC</th>
-                  <th style="width:76px; text-align:center;">Aporta Prom.</th>
+                  <th style="width:74px; text-align:center;">Aporta Prom.</th>
                   <th style="min-width:175px;">Docente Asignado</th>
-                  <th style="width:68px;">Horas</th>
-                  <th style="width:72px;">Visible</th>
-                  <th style="width:64px; text-align:right;">Acción</th>
+                  <th style="width:66px;">Horas</th>
+                  <th style="width:70px;">Visible</th>
+                  <th style="width:62px; text-align:right;">Acción</th>
                 </tr>
               </thead>
               <tbody id="tbodyMateriasCurso"></tbody>
@@ -1185,6 +1234,7 @@
     let cacheMaterias = [];
     let editingCatalogoId = null;
     let editingCourseId = null;
+    let modalMadreId = null;
     let cursoSaveMode = "stay";
     let cacheTodosPerfiles = [];
     let cachePerfilesColegio = [];
@@ -1778,6 +1828,7 @@
 
       renderCatalogoMateriasTable();
       syncCatalogoDropdown();
+      if (editingCourseId) renderMateriasDelCurso();
       updateStats();
     }
 
@@ -2025,7 +2076,7 @@
       }
     });
 
-    // ================= MATERIAS DEL CURSO + MATERIA MADRE Y PROMEDIADAS =================
+    // ================= MATERIAS DEL CURSO + MATERIA MADRE Y PROMEDIADAS DEL CATÁLOGO =================
     function sortMateriasList(arr) {
       return [...arr].sort((a, b) =>
         (a.orden ?? 999) - (b.orden ?? 999) || String(a.nombre || "").localeCompare(String(b.nombre || ""))
@@ -2080,7 +2131,7 @@
 
     function renderMateriasDelCurso() {
       if (!editingCourseId) return;
-      const { principales, hijosPorMadre, filas } = getEstructuraMateriasCurso(editingCourseId);
+      const { filas } = getEstructuraMateriasCurso(editingCourseId);
       const docentes = getDocentesActivos();
 
       const docOpts = (selId) =>
@@ -2096,7 +2147,6 @@
             const m = f.materia;
             const rowCls = f.esMadre ? "row-madre" : (f.esHija ? "row-hija" : "");
 
-            // Construir celda de "Materias Promediadas (%)"
             let promediadasHtml = "";
             if (f.esHija) {
               const pctVal = Number(m.porcentaje_promedio) || 0;
@@ -2111,9 +2161,11 @@
                 </div>
               `;
             } else {
-              // Materias disponibles para agregar como hijas de esta materia madre
-              const disponibles = principales.filter(cand =>
-                cand.id !== m.id && !(hijosPorMadre.get(cand.id)?.length)
+              // Opciones directas del Catálogo de Materias (excluye las que ya son hijas de esta madre)
+              const hijosCatIds = new Set(f.hijos.map(h => h.catalogo_materia_id).filter(Boolean));
+              const hijosNombres = new Set(f.hijos.map(h => normalizeText(h.nombre)));
+              const disponiblesCatalogo = cacheCatalogoMaterias.filter(cat =>
+                !hijosCatIds.has(cat.id) && !hijosNombres.has(normalizeText(cat.nombre))
               );
 
               const chipsHtml = f.hijos.length
@@ -2132,27 +2184,27 @@
                 const suma = Math.round(f.hijos.reduce((acc, h) => acc + (Number(h.porcentaje_promedio) || 0), 0) * 100) / 100;
                 const esExacto = Math.abs(suma - 100) < 0.01;
                 const badgeCls = esExacto ? "ok" : "warn";
-                const badgeTxt = esExacto ? "✔ Total: 100%" : `⚠ Suma: ${fmtPct(suma)}% (debe ser 100%)`;
+                const badgeTxt = esExacto ? "✔ Total: 100%" : `⚠ Suma: ${fmtPct(suma)}%`;
                 sumaHtml = `
                   <div class="avg-sum-row">
                     <span class="avg-sum-badge ${badgeCls}">${badgeTxt}</span>
-                    ${f.hijos.length >= 2 ? `<button type="button" class="btn btn-xs btn-gold" onclick="repartirPorcentajesIguales('${m.id}')" title="Dividir el 100% en partes iguales">⚖️ Igualar</button>` : ""}
+                    <button type="button" class="btn btn-xs btn-gold" onclick="abrirModalPorcentajes('${m.id}')">⚙️ Configurar %</button>
                   </div>
                 `;
               }
 
-              const selectHtml = disponibles.length
-                ? `<select class="inline-input" style="width:100%; font-size:0.78rem;" onchange="vincularMateriaPromediada('${m.id}', this.value)">
-                    <option value="">+ Agregar materia a promediar...</option>
-                    ${disponibles.map(cand => `<option value="${cand.id}">${esc(cand.nombre)}</option>`).join("")}
+              const selectHtml = disponiblesCatalogo.length
+                ? `<select class="inline-input" style="width:100%; font-size:0.78rem;" onchange="vincularMateriaDesdeCatalogo('${m.id}', this.value)">
+                    <option value="">+ Elegir materia del catálogo...</option>
+                    ${disponiblesCatalogo.map(cat => `<option value="${cat.id}">${esc(cat.nombre)}</option>`).join("")}
                    </select>`
-                : (!f.hijos.length ? `<span style="font-size:0.75rem; color:var(--muted);">Asigna otra materia al curso para promediarla aquí.</span>` : "");
+                : (!f.hijos.length ? `<span style="font-size:0.75rem; color:var(--muted);">Crea materias en el Catálogo para elegirlas aquí.</span>` : "");
 
               promediadasHtml = `<div class="avg-cell-box">${chipsHtml}${sumaHtml}${selectHtml}</div>`;
             }
 
             const pctSubLabel = f.esHija
-              ? `<div class="child-pct-caption">↳ Porcentaje: ${fmtPct(m.porcentaje_promedio)}% de la nota final</div>`
+              ? `<div class="child-pct-caption">↳ Porcentaje: ${fmtPct(m.porcentaje_promedio)}% de ${esc(f.madre?.nombre || "")}</div>`
               : "";
 
             return `
@@ -2214,27 +2266,59 @@
       actualizarResumenDetalle();
     }
 
-    async function vincularMateriaPromediada(madreId, hijaId) {
-      if (!madreId || !hijaId || madreId === hijaId) return;
+    async function vincularMateriaDesdeCatalogo(madreId, catId) {
+      if (!madreId || !catId) return;
 
-      const { hijosPorMadre } = getEstructuraMateriasCurso(editingCourseId);
+      const madre = cacheMaterias.find(m => m.id === madreId);
+      const cat = cacheCatalogoMaterias.find(c => c.id === catId);
+      if (!madre || !cat) return;
+
+      const { principales, hijosPorMadre } = getEstructuraMateriasCurso(editingCourseId);
       const hijosActuales = hijosPorMadre.get(madreId) || [];
       const sumaActual = hijosActuales.reduce((acc, h) => acc + (Number(h.porcentaje_promedio) || 0), 0);
       const sugerido = Math.max(0, Math.round((100 - sumaActual) * 100) / 100);
       const nextOrden = hijosActuales.length + 1;
 
-      const { error: errHija } = await db
-        .from("materias")
-        .update({
-          materia_madre_id: madreId,
-          porcentaje_promedio: sugerido,
-          aporta_promedio: false,
-          mineduc: "NINGUNA",
-          orden: nextOrden
-        })
-        .eq("id", hijaId);
+      // Si ya existe como materia independiente (sin hijos y distinta a la madre) en este curso, la vinculamos
+      const existenteSuelta = principales.find(p =>
+        p.id !== madreId &&
+        !(hijosPorMadre.get(p.id)?.length) &&
+        (p.catalogo_materia_id === cat.id || normalizeText(p.nombre) === normalizeText(cat.nombre))
+      );
 
-      if (errHija) { alert("No se pudo vincular la materia: " + errHija.message); return; }
+      let errorOp = null;
+      if (existenteSuelta) {
+        const { error } = await db
+          .from("materias")
+          .update({
+            materia_madre_id: madreId,
+            porcentaje_promedio: sugerido,
+            aporta_promedio: false,
+            mineduc: "NINGUNA",
+            orden: nextOrden
+          })
+          .eq("id", existenteSuelta.id);
+        errorOp = error;
+      } else {
+        const { error } = await db.from("materias").insert({
+          institucion_id: activeSchoolId,
+          curso_id: editingCourseId,
+          catalogo_materia_id: cat.id,
+          nombre: cat.nombre,
+          area_id: cat.area_id || madre.area_id || null,
+          docente_id: madre.docente_id || null,
+          horas_semanales: cat.horas_sugeridas ?? 4,
+          orden: nextOrden,
+          aporta_promedio: false,
+          visible: true,
+          mineduc: "NINGUNA",
+          materia_madre_id: madreId,
+          porcentaje_promedio: sugerido
+        });
+        errorOp = error;
+      }
+
+      if (errorOp) { alert("No se pudo agregar la materia promediada: " + errorOp.message); return; }
 
       await db
         .from("materias")
@@ -2242,10 +2326,12 @@
         .eq("id", madreId);
 
       await loadCursosYMaterias();
-      showToast("✔ Materia vinculada como promediada");
+      showToast(`✔ "${cat.nombre}" agregada a ${madre.nombre}. Usa "⚙️ Configurar %" para ajustar aportes.`);
     }
 
     async function desvincularMateriaPromediada(hijaId) {
+      const hija = cacheMaterias.find(m => m.id === hijaId);
+      if (!hija) return;
       const { error } = await db
         .from("materias")
         .update({
@@ -2258,7 +2344,7 @@
 
       if (error) { alert("No se pudo desvincular la materia: " + error.message); return; }
       await loadCursosYMaterias();
-      showToast("✔ Materia desvinculada de la materia madre");
+      showToast(`✔ "${hija.nombre}" desvinculada de la materia madre`);
     }
 
     async function actualizarPorcentajeMateria(hijaId, rawVal) {
@@ -2280,26 +2366,122 @@
       showToast(`✔ Porcentaje actualizado a ${fmtPct(num)}%`);
     }
 
-    async function repartirPorcentajesIguales(madreId) {
+    // ================= MODAL CONFIGURAR PORCENTAJES =================
+    function abrirModalPorcentajes(madreId) {
+      const madre = cacheMaterias.find(m => m.id === madreId);
+      if (!madre) return;
       const { hijosPorMadre } = getEstructuraMateriasCurso(editingCourseId);
       const hijos = hijosPorMadre.get(madreId) || [];
-      if (!hijos.length) return;
+      if (!hijos.length) {
+        alert("Primero agrega al menos una materia del catálogo para promediar.");
+        return;
+      }
 
-      const base = Math.floor((100 / hijos.length) * 100) / 100;
+      modalMadreId = madreId;
+      document.getElementById("modalPctTitle").textContent = `Configurar Porcentajes • ${madre.nombre}`;
+      document.getElementById("modalPctSub").innerHTML =
+        `Define qué porcentaje aporta cada materia a la nota final de <strong>${esc(madre.nombre)}</strong>. La suma recomendada es <strong>100%</strong>.`;
+
+      document.getElementById("modalPctList").innerHTML = hijos.map((h, i) => {
+        const doc = cacheTodosPerfiles.find(p => p.id === h.docente_id);
+        return `
+          <div class="modal-pct-row">
+            <div class="modal-pct-name">
+              <strong>${i + 1}. ${esc(h.nombre)}</strong>
+              <small>Docente: ${esc(doc?.nombre_completo || "Sin asignar")} • ${h.horas_semanales ?? 4} h/sem</small>
+            </div>
+            <div class="pct-controls">
+              <input type="number" class="pct-input modal-pct-input" data-id="${h.id}" min="0" max="100" step="0.01" value="${fmtPct(h.porcentaje_promedio)}" oninput="recalcularSumaModal()" />
+              <strong style="color:var(--navy);">%</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      recalcularSumaModal();
+      document.getElementById("modalPorcentajes").classList.add("open");
+    }
+
+    function cerrarModalPorcentajes() {
+      modalMadreId = null;
+      document.getElementById("modalPorcentajes").classList.remove("open");
+    }
+
+    function recalcularSumaModal() {
+      const inputs = [...document.querySelectorAll(".modal-pct-input")];
+      const suma = Math.round(inputs.reduce((acc, inp) => {
+        const n = parseFloat(String(inp.value).replace(",", "."));
+        return acc + (Number.isNaN(n) ? 0 : n);
+      }, 0) * 100) / 100;
+
+      const badge = document.getElementById("modalPctTotalBadge");
+      if (Math.abs(suma - 100) < 0.01) {
+        badge.className = "avg-sum-badge ok";
+        badge.textContent = "✔ Suma total: 100% (Correcto)";
+      } else if (suma < 100) {
+        badge.className = "avg-sum-badge warn";
+        badge.textContent = `⚠ Suma: ${fmtPct(suma)}% (faltan ${fmtPct(100 - suma)}%)`;
+      } else {
+        badge.className = "avg-sum-badge warn";
+        badge.textContent = `⚠ Suma: ${fmtPct(suma)}% (sobran ${fmtPct(suma - 100)}%)`;
+      }
+      return suma;
+    }
+
+    function repartirModalIguales() {
+      const inputs = [...document.querySelectorAll(".modal-pct-input")];
+      if (!inputs.length) return;
+      const base = Math.floor((100 / inputs.length) * 100) / 100;
       let acumulado = 0;
 
-      const updates = hijos.map((h, i) => {
-        const pct = (i === hijos.length - 1)
+      inputs.forEach((inp, i) => {
+        const pct = (i === inputs.length - 1)
           ? Math.round((100 - acumulado) * 100) / 100
           : base;
         acumulado = Math.round((acumulado + pct) * 100) / 100;
-        h.porcentaje_promedio = pct;
-        return db.from("materias").update({ porcentaje_promedio: pct }).eq("id", h.id);
+        inp.value = fmtPct(pct);
       });
+      recalcularSumaModal();
+    }
 
-      await Promise.all(updates);
-      renderMateriasDelCurso();
-      showToast("✔ Porcentajes distribuidos equitativamente (100%)");
+    async function guardarPorcentajesModal() {
+      if (!modalMadreId) return;
+      const inputs = [...document.querySelectorAll(".modal-pct-input")];
+      const suma = recalcularSumaModal();
+
+      if (Math.abs(suma - 100) >= 0.01) {
+        if (!confirm(`La suma actual de porcentajes es ${fmtPct(suma)}% (lo recomendado es 100%). ¿Deseas guardar así de todos modos?`)) {
+          return;
+        }
+      }
+
+      const btn = document.getElementById("btnGuardarModalPct");
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        const updates = inputs.map(inp => {
+          const id = inp.dataset.id;
+          let num = parseFloat(String(inp.value).replace(",", "."));
+          if (Number.isNaN(num) || num < 0) num = 0;
+          if (num > 100) num = 100;
+          num = Math.round(num * 100) / 100;
+          return db.from("materias").update({ porcentaje_promedio: num }).eq("id", id);
+        });
+
+        const results = await Promise.all(updates);
+        const firstErr = results.find(r => r.error)?.error;
+        if (firstErr) throw firstErr;
+
+        cerrarModalPorcentajes();
+        await loadCursosYMaterias();
+        showToast("✔ Porcentajes de promedio guardados correctamente");
+      } catch (err) {
+        alert("No se pudieron guardar los porcentajes: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Guardar Porcentajes";
+      }
     }
 
     document.getElementById("formMateriaCurso").addEventListener("submit", async (e) => {
@@ -2317,7 +2499,7 @@
       const yaExiste = todas.some(m =>
         m.catalogo_materia_id === cat.id || normalizeText(m.nombre) === normalizeText(cat.nombre)
       );
-      if (yaExiste && !confirm(`"${cat.nombre}" ya está asignada a este curso. ¿Deseas agregarla nuevamente (por ejemplo, para usar una como materia madre y otra como submateria)?`)) {
+      if (yaExiste && !confirm(`"${cat.nombre}" ya está asignada a este curso. ¿Deseas agregarla nuevamente?`)) {
         return;
       }
 
