@@ -119,6 +119,7 @@
       outline: none; border-color: var(--burgundy);
       box-shadow: 0 0 0 3px rgba(107, 17, 36, 0.12);
     }
+    .helper-txt { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
 
     .btn-login {
       width: 100%; padding: 0.95rem; border: none; border-radius: 10px;
@@ -165,8 +166,8 @@
       <p>Centraliza años lectivos, aulas virtuales, calificaciones, asistencia, evaluaciones y comunicaciones en un entorno seguro e independiente para cada institución.</p>
       <div class="brand-features">
         <div class="feat"><span class="feat-dot"></span>Entorno privado e independiente para cada unidad educativa</div>
-        <div class="feat"><span class="feat-dot"></span>Control por roles: Superadmin, Administrador, Docente, Estudiante y Representante</div>
-        <div class="feat"><span class="feat-dot"></span>Adaptable a Trimestres, Quimestres o Bimestres</div>
+        <div class="feat"><span class="feat-dot"></span>Acceso rápido con Cédula, Pasaporte o Correo electrónico</div>
+        <div class="feat"><span class="feat-dot"></span>Adaptable a Trimestres, Quimestres, Bimestres y Preuniversitario</div>
       </div>
     </div>
 
@@ -184,18 +185,19 @@
       </div>
 
       <h2>Bienvenido</h2>
-      <p class="subtitle">Ingresa con tus credenciales para acceder automáticamente a tu institución.</p>
+      <p class="subtitle">Ingresa con tu cédula, pasaporte o correo electrónico.</p>
 
       <div id="alertBox" class="alert error"></div>
 
       <form id="loginForm">
         <div class="form-group">
-          <label for="email">Correo electrónico</label>
-          <input type="email" id="email" placeholder="usuario@institucion.edu.ec" required autocomplete="email" />
+          <label for="identifier">Cédula, Pasaporte o Correo electrónico</label>
+          <input type="text" id="identifier" placeholder="Ej. 1712345678 o usuario@institucion.edu.ec" required autocomplete="username" />
         </div>
         <div class="form-group">
           <label for="password">Contraseña</label>
           <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
+          <div class="helper-txt">Para cuentas nuevas, la contraseña inicial es tu número de cédula o pasaporte.</div>
         </div>
         <button type="submit" id="btnSubmit" class="btn-login">Ingresar a la Plataforma</button>
       </form>
@@ -208,6 +210,8 @@
 
   <script src="config.js"></script>
   <script>
+    let currentSlug = null;
+
     async function initLogin() {
       const { data: { session } } = await db.auth.getSession();
       if (session) {
@@ -215,15 +219,14 @@
         return;
       }
 
-      // Detectar si entraron por el enlace personalizado de un colegio (?colegio=slug)
       const params = new URLSearchParams(window.location.search);
-      const slug = params.get("colegio");
+      currentSlug = params.get("colegio");
 
-      if (slug) {
+      if (currentSlug) {
         const { data: inst } = await db
           .from("institucion")
           .select("nombre, logo_url, activa")
-          .eq("slug", slug)
+          .eq("slug", currentSlug)
           .maybeSingle();
 
         if (inst) {
@@ -247,7 +250,7 @@
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("email").value.trim();
+      const identifier = document.getElementById("identifier").value.trim();
       const password = document.getElementById("password").value;
       const btn = document.getElementById("btnSubmit");
       const alertBox = document.getElementById("alertBox");
@@ -256,10 +259,26 @@
       btn.disabled = true;
       btn.textContent = "Verificando acceso...";
 
-      const { error } = await db.auth.signInWithPassword({ email, password });
+      let emailToUse = identifier.toLowerCase();
+      if (!emailToUse.includes("@")) {
+        const { data: resolvedEmail, error: rpcErr } = await db.rpc("obtener_correo_login", {
+          p_identificador: identifier,
+          p_slug: currentSlug
+        });
+        if (rpcErr || !resolvedEmail) {
+          alertBox.textContent = "No se encontró ninguna cuenta registrada con esa cédula o pasaporte.";
+          alertBox.style.display = "block";
+          btn.disabled = false;
+          btn.textContent = "Ingresar a la Plataforma";
+          return;
+        }
+        emailToUse = resolvedEmail;
+      }
+
+      const { error } = await db.auth.signInWithPassword({ email: emailToUse, password });
 
       if (error) {
-        alertBox.textContent = "Correo o contraseña incorrectos. Verifica tus datos e intenta nuevamente.";
+        alertBox.textContent = "Credenciales incorrectas. Verifica tu usuario y contraseña e intenta nuevamente.";
         alertBox.style.display = "block";
         btn.disabled = false;
         btn.textContent = "Ingresar a la Plataforma";
