@@ -22,6 +22,7 @@
       --border: #e2e8f0;
       --ok: #15803d;
       --err: #b91c1c;
+      --teal: #0f766e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -132,7 +133,7 @@
     }
     .role-pill.super { background: var(--gold); color: var(--navy); }
 
-    .content { padding: 1.75rem; max-width: 1240px; width: 100%; margin: 0 auto; }
+    .content { padding: 1.75rem; max-width: 1320px; width: 100%; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
 
@@ -193,6 +194,7 @@
     .btn-navy { background: var(--navy); color: var(--white); }
     .btn-navy:hover { background: var(--navy-hover); }
     .btn-sm { padding: 0.36rem 0.68rem; font-size: 0.76rem; }
+    .btn-xs { padding: 0.22rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
     .btn-danger { background: #fee2e2; color: var(--err); }
     .btn-danger:hover { background: #fecaca; }
     .btn-ok { background: #dcfce7; color: var(--ok); }
@@ -268,13 +270,89 @@
 
     .inline-input {
       padding: 0.38rem 0.55rem; border: 1px solid #cbd5e1;
-      border-radius: 6px; font-size: 0.83rem; font-family: inherit;
+      border-radius: 6px; font-size: 0.82rem; font-family: inherit;
       background: #ffffff;
     }
     .inline-input:focus { outline: none; border-color: var(--burgundy); }
     .check-big {
       width: 19px; height: 19px; accent-color: var(--burgundy); cursor: pointer;
     }
+
+    /* Estilos para Materia Madre y Materias Promediadas */
+    tr.row-madre {
+      background: #fffdf8;
+    }
+    tr.row-madre td:first-child {
+      border-left: 4px solid var(--burgundy);
+    }
+    tr.row-hija {
+      background: #f8fafc;
+    }
+    tr.row-hija td:first-child {
+      border-left: 4px solid var(--teal);
+    }
+    .child-indent {
+      padding-left: 1rem;
+      border-left: 2px dashed #94a3b8;
+    }
+    .tag-madre {
+      display: inline-block; font-size: 0.66rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.4px;
+      background: var(--burgundy); color: var(--white);
+      padding: 0.12rem 0.45rem; border-radius: 99px; margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+    .child-pct-caption {
+      font-size: 0.77rem; font-weight: 700; color: var(--teal);
+      margin-top: 0.25rem;
+    }
+    .avg-cell-box {
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .avg-chips {
+      display: flex; flex-wrap: wrap; gap: 0.32rem;
+    }
+    .avg-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: #0d9488; color: #ffffff;
+      font-size: 0.75rem; font-weight: 700;
+      padding: 0.22rem 0.5rem; border-radius: 6px;
+    }
+    .avg-chip button {
+      border: none; background: rgba(255,255,255,0.22); color: #ffffff;
+      width: 16px; height: 16px; border-radius: 50%;
+      font-size: 0.7rem; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800;
+    }
+    .avg-chip button:hover { background: rgba(0,0,0,0.3); }
+    .avg-sum-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.4rem; flex-wrap: wrap;
+    }
+    .avg-sum-badge {
+      font-size: 0.72rem; font-weight: 800; padding: 0.14rem 0.48rem;
+      border-radius: 99px; display: inline-block;
+    }
+    .avg-sum-badge.ok { background: #dcfce7; color: var(--ok); }
+    .avg-sum-badge.warn { background: #fef3c7; color: #b45309; }
+    .avg-child-config {
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .avg-child-parent-lbl {
+      font-size: 0.74rem; color: var(--muted); font-weight: 600;
+    }
+    .avg-child-parent-lbl strong { color: var(--navy); }
+    .pct-controls {
+      display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;
+    }
+    .pct-input {
+      width: 68px; padding: 0.32rem 0.45rem; text-align: right;
+      border: 1.5px solid var(--teal); border-radius: 6px;
+      font-weight: 700; font-size: 0.84rem; color: var(--navy);
+      background: #ffffff; font-family: inherit;
+    }
+    .pct-input:focus { outline: none; border-color: var(--burgundy); }
 
     .badge-period {
       display: inline-block; padding: 0.22rem 0.6rem; border-radius: 99px;
@@ -306,12 +384,12 @@
     .progress-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.2s; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th {
-      text-align: left; padding: 0.7rem; background: #f8fafc;
+      text-align: left; padding: 0.68rem; background: #f8fafc;
       color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--border);
     }
-    td { padding: 0.68rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    td { padding: 0.66rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
     .chip-color { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
     .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
@@ -638,11 +716,11 @@
         </div>
       </section>
 
-      <!-- VISTA 5: CATÁLOGO DE MATERIAS (SOLO CREACIÓN Y EDICIÓN) -->
+      <!-- VISTA 5: CATÁLOGO DE MATERIAS -->
       <section id="view-materias" class="view">
         <div class="page-head">
           <h1>Catálogo de Materias</h1>
-          <p>Crea aquí las materias de esta institución. Después podrás llamarlas y asignarles docente dentro de cada curso desde <strong>Cursos y Paralelos</strong>.</p>
+          <p>Crea aquí las materias de esta institución. Después podrás llamarlas, asignarles docente y definir materias promediadas dentro de cada curso.</p>
         </div>
 
         <div class="card" id="cardFormCatalogo">
@@ -700,7 +778,7 @@
       <section id="view-cursos" class="view">
         <div class="page-head">
           <h1>Cursos y Paralelos</h1>
-          <p>Haz clic sobre el nombre de cualquier curso o en el botón <strong>Editar</strong> para actualizar sus datos y asignar las materias desde el catálogo.</p>
+          <p>Haz clic sobre el nombre de cualquier curso o en el botón <strong>Editar</strong> para actualizar sus datos, asignar materias y configurar materias promediadas.</p>
         </div>
         <div class="card">
           <h3>Registrar Curso / Paralelo</h3>
@@ -752,7 +830,7 @@
         </div>
       </section>
 
-      <!-- VISTA 6B: ACTUALIZAR CURSO Y ASIGNAR MATERIAS DESDE EL CATÁLOGO -->
+      <!-- VISTA 6B: ACTUALIZAR CURSO Y MATERIAS PROMEDIADAS -->
       <section id="view-curso-detalle" class="view">
         <div class="breadcrumb-bar">
           <div class="breadcrumb-left">
@@ -879,12 +957,12 @@
           </div>
         </div>
 
-        <!-- SECCIÓN INFERIOR: MATERIAS DEL CURSO (LLAMADAS DESDE EL CATÁLOGO) -->
+        <!-- SECCIÓN INFERIOR: MATERIAS DEL CURSO CON MATERIA MADRE Y PROMEDIADAS -->
         <div class="card">
           <div class="card-head-row">
             <h3>Materias del Curso</h3>
             <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
-              <span style="font-size:0.8rem; color:var(--muted);">Selecciona materias desde el Catálogo Institucional.</span>
+              <span style="font-size:0.8rem; color:var(--muted);">Asigna materias del catálogo y vincula submaterias con su porcentaje de aporte.</span>
               <button type="button" class="btn btn-sm btn-gold" onclick="goTab('materias')">+ Crear nueva en Catálogo</button>
             </div>
           </div>
@@ -911,14 +989,15 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:92px;">Orden</th>
-                  <th style="min-width:210px;">Materia y Área</th>
-                  <th style="width:165px;">MINEDUC</th>
-                  <th style="width:85px; text-align:center;">Aporta Promedio</th>
-                  <th style="min-width:190px;">Docente Asignado</th>
-                  <th style="width:76px;">Horas</th>
-                  <th style="width:80px;">Visible</th>
-                  <th style="width:75px; text-align:right;">Acción</th>
+                  <th style="width:86px;">Orden</th>
+                  <th style="min-width:205px;">Materia y Área</th>
+                  <th style="min-width:255px;">Materias Promediadas (%)</th>
+                  <th style="width:155px;">MINEDUC</th>
+                  <th style="width:76px; text-align:center;">Aporta Prom.</th>
+                  <th style="min-width:175px;">Docente Asignado</th>
+                  <th style="width:68px;">Horas</th>
+                  <th style="width:72px;">Visible</th>
+                  <th style="width:64px; text-align:right;">Acción</th>
                 </tr>
               </thead>
               <tbody id="tbodyMateriasCurso"></tbody>
@@ -1123,6 +1202,11 @@
 
     function slugify(text) {
       return normalizeText(text).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+
+    function fmtPct(val) {
+      const n = Number(val) || 0;
+      return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, "");
     }
 
     function autoSlug(val) {
@@ -1941,15 +2025,62 @@
       }
     });
 
-    function getMateriasDeCursoOrdenadas(cursoId) {
-      return cacheMaterias
-        .filter(m => m.curso_id === cursoId)
-        .sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || String(a.nombre || "").localeCompare(String(b.nombre || "")));
+    // ================= MATERIAS DEL CURSO + MATERIA MADRE Y PROMEDIADAS =================
+    function sortMateriasList(arr) {
+      return [...arr].sort((a, b) =>
+        (a.orden ?? 999) - (b.orden ?? 999) || String(a.nombre || "").localeCompare(String(b.nombre || ""))
+      );
+    }
+
+    function getEstructuraMateriasCurso(cursoId) {
+      const todas = cacheMaterias.filter(m => m.curso_id === cursoId);
+      const idsEnCurso = new Set(todas.map(m => m.id));
+
+      const hijosPorMadre = new Map();
+      todas.forEach(m => {
+        if (m.materia_madre_id && idsEnCurso.has(m.materia_madre_id) && m.materia_madre_id !== m.id) {
+          if (!hijosPorMadre.has(m.materia_madre_id)) hijosPorMadre.set(m.materia_madre_id, []);
+          hijosPorMadre.get(m.materia_madre_id).push(m);
+        }
+      });
+
+      hijosPorMadre.forEach((arr, key) => hijosPorMadre.set(key, sortMateriasList(arr)));
+
+      const principales = sortMateriasList(
+        todas.filter(m => !m.materia_madre_id || !idsEnCurso.has(m.materia_madre_id) || m.materia_madre_id === m.id)
+      );
+
+      const filas = [];
+      principales.forEach((m, idxP) => {
+        const hijos = hijosPorMadre.get(m.id) || [];
+        filas.push({
+          materia: m,
+          esHija: false,
+          esMadre: hijos.length > 0,
+          hijos,
+          madre: null,
+          siblingIdx: idxP,
+          siblingCount: principales.length
+        });
+        hijos.forEach((h, idxH) => {
+          filas.push({
+            materia: h,
+            esHija: true,
+            esMadre: false,
+            hijos: [],
+            madre: m,
+            siblingIdx: idxH,
+            siblingCount: hijos.length
+          });
+        });
+      });
+
+      return { todas, principales, hijosPorMadre, filas };
     }
 
     function renderMateriasDelCurso() {
       if (!editingCourseId) return;
-      const lista = getMateriasDeCursoOrdenadas(editingCourseId);
+      const { principales, hijosPorMadre, filas } = getEstructuraMateriasCurso(editingCourseId);
       const docentes = getDocentesActivos();
 
       const docOpts = (selId) =>
@@ -1960,56 +2091,215 @@
         `<option value="">-- Sin área --</option>` +
         cacheAreas.map(a => `<option value="${a.id}" ${selId === a.id ? "selected" : ""}>${esc(a.nombre)}</option>`).join("");
 
-      document.getElementById("tbodyMateriasCurso").innerHTML = lista.length
-        ? lista.map((m, idx) => `
-          <tr>
-            <td>
-              <div class="order-cell">
-                <input type="number" class="order-num" value="${m.orden ?? (idx + 1)}" min="1" onchange="actualizarCampoMateria('${m.id}', 'orden', parseInt(this.value,10) || 1, true)" />
-                <div class="order-arrows">
-                  <button type="button" class="btn-arrow" ${idx === 0 ? "disabled" : ""} onclick="moverOrdenMateria('${m.id}', -1)" title="Subir">▲</button>
-                  <button type="button" class="btn-arrow" ${idx === lista.length - 1 ? "disabled" : ""} onclick="moverOrdenMateria('${m.id}', 1)" title="Bajar">▼</button>
+      document.getElementById("tbodyMateriasCurso").innerHTML = filas.length
+        ? filas.map((f, globalIdx) => {
+            const m = f.materia;
+            const rowCls = f.esMadre ? "row-madre" : (f.esHija ? "row-hija" : "");
+
+            // Construir celda de "Materias Promediadas (%)"
+            let promediadasHtml = "";
+            if (f.esHija) {
+              const pctVal = Number(m.porcentaje_promedio) || 0;
+              promediadasHtml = `
+                <div class="avg-child-config">
+                  <div class="avg-child-parent-lbl">Aporta a: <strong>${esc(f.madre?.nombre || "")}</strong></div>
+                  <div class="pct-controls">
+                    <input type="number" class="pct-input" min="0" max="100" step="0.01" value="${fmtPct(pctVal)}" onchange="actualizarPorcentajeMateria('${m.id}', this.value)" />
+                    <strong style="color:var(--teal);">%</strong>
+                    <button type="button" class="btn btn-xs btn-danger" onclick="desvincularMateriaPromediada('${m.id}')" title="Quitar de la materia madre">Quitar</button>
+                  </div>
                 </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-weight:700; color:var(--navy); margin-bottom:0.28rem;">${esc(m.nombre)}</div>
-              <select class="inline-input" style="width:100%; font-size:0.78rem; color:var(--muted);" onchange="actualizarCampoMateria('${m.id}', 'area_id', this.value || null)">
-                ${areaOpts(m.area_id)}
-              </select>
-            </td>
-            <td>
-              <select class="inline-input" style="width:100%;" onchange="actualizarCampoMateria('${m.id}', 'mineduc', this.value)">
-                <option value="APORTA PROMEDIO" ${(m.mineduc || 'APORTA PROMEDIO') === 'APORTA PROMEDIO' ? 'selected' : ''}>APORTA PROMEDIO</option>
-                <option value="NINGUNA" ${m.mineduc === 'NINGUNA' ? 'selected' : ''}>NINGUNA</option>
-                <option value="CUALITATIVA" ${m.mineduc === 'CUALITATIVA' ? 'selected' : ''}>CUALITATIVA</option>
-              </select>
-            </td>
-            <td style="text-align:center;">
-              <input type="checkbox" class="check-big" ${m.aporta_promedio !== false ? "checked" : ""} onchange="actualizarCampoMateria('${m.id}', 'aporta_promedio', this.checked)" />
-            </td>
-            <td>
-              <select class="inline-input" style="width:100%;" onchange="actualizarCampoMateria('${m.id}', 'docente_id', this.value || null)">
-                ${docOpts(m.docente_id)}
-              </select>
-            </td>
-            <td>
-              <input type="number" class="inline-input" style="width:62px;" min="1" max="25" value="${m.horas_semanales ?? 4}" onchange="actualizarCampoMateria('${m.id}', 'horas_semanales', parseInt(this.value,10) || 1)" />
-            </td>
-            <td>
-              <select class="inline-input" style="width:64px;" onchange="actualizarCampoMateria('${m.id}', 'visible', this.value === 'true')">
-                <option value="true" ${m.visible !== false ? 'selected' : ''}>SI</option>
-                <option value="false" ${m.visible === false ? 'selected' : ''}>NO</option>
-              </select>
-            </td>
-            <td style="text-align:right;">
-              <button type="button" class="btn btn-sm btn-danger" title="Quitar materia del curso" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">🗑️</button>
-            </td>
-          </tr>
-        `).join("")
-        : `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:1.4rem;">Este curso aún no tiene materias asignadas. Selecciona una del catálogo arriba y presiona <strong>+ Asignar Materia</strong>.</td></tr>`;
+              `;
+            } else {
+              // Materias disponibles para agregar como hijas de esta materia madre
+              const disponibles = principales.filter(cand =>
+                cand.id !== m.id && !(hijosPorMadre.get(cand.id)?.length)
+              );
+
+              const chipsHtml = f.hijos.length
+                ? `<div class="avg-chips">
+                    ${f.hijos.map(h => `
+                      <span class="avg-chip">
+                        ${esc(h.nombre)} (${fmtPct(h.porcentaje_promedio)}%)
+                        <button type="button" title="Quitar submateria" onclick="desvincularMateriaPromediada('${h.id}')">×</button>
+                      </span>
+                    `).join("")}
+                   </div>`
+                : "";
+
+              let sumaHtml = "";
+              if (f.hijos.length) {
+                const suma = Math.round(f.hijos.reduce((acc, h) => acc + (Number(h.porcentaje_promedio) || 0), 0) * 100) / 100;
+                const esExacto = Math.abs(suma - 100) < 0.01;
+                const badgeCls = esExacto ? "ok" : "warn";
+                const badgeTxt = esExacto ? "✔ Total: 100%" : `⚠ Suma: ${fmtPct(suma)}% (debe ser 100%)`;
+                sumaHtml = `
+                  <div class="avg-sum-row">
+                    <span class="avg-sum-badge ${badgeCls}">${badgeTxt}</span>
+                    ${f.hijos.length >= 2 ? `<button type="button" class="btn btn-xs btn-gold" onclick="repartirPorcentajesIguales('${m.id}')" title="Dividir el 100% en partes iguales">⚖️ Igualar</button>` : ""}
+                  </div>
+                `;
+              }
+
+              const selectHtml = disponibles.length
+                ? `<select class="inline-input" style="width:100%; font-size:0.78rem;" onchange="vincularMateriaPromediada('${m.id}', this.value)">
+                    <option value="">+ Agregar materia a promediar...</option>
+                    ${disponibles.map(cand => `<option value="${cand.id}">${esc(cand.nombre)}</option>`).join("")}
+                   </select>`
+                : (!f.hijos.length ? `<span style="font-size:0.75rem; color:var(--muted);">Asigna otra materia al curso para promediarla aquí.</span>` : "");
+
+              promediadasHtml = `<div class="avg-cell-box">${chipsHtml}${sumaHtml}${selectHtml}</div>`;
+            }
+
+            const pctSubLabel = f.esHija
+              ? `<div class="child-pct-caption">↳ Porcentaje: ${fmtPct(m.porcentaje_promedio)}% de la nota final</div>`
+              : "";
+
+            return `
+              <tr class="${rowCls}">
+                <td>
+                  <div class="order-cell">
+                    <input type="number" class="order-num" value="${m.orden ?? (globalIdx + 1)}" min="1" onchange="actualizarCampoMateria('${m.id}', 'orden', parseInt(this.value,10) || 1, true)" />
+                    <div class="order-arrows">
+                      <button type="button" class="btn-arrow" ${f.siblingIdx === 0 ? "disabled" : ""} onclick="moverOrdenMateria('${m.id}', -1)" title="Subir">▲</button>
+                      <button type="button" class="btn-arrow" ${f.siblingIdx === f.siblingCount - 1 ? "disabled" : ""} onclick="moverOrdenMateria('${m.id}', 1)" title="Bajar">▼</button>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="${f.esHija ? "child-indent" : ""}">
+                    <div style="font-weight:700; color:var(--navy); margin-bottom:0.28rem;">
+                      ${f.esHija ? "↳ " : ""}${esc(m.nombre)}
+                      ${f.esMadre ? `<span class="tag-madre">Madre</span>` : ""}
+                    </div>
+                    <select class="inline-input" style="width:100%; font-size:0.78rem; color:var(--muted);" onchange="actualizarCampoMateria('${m.id}', 'area_id', this.value || null)">
+                      ${areaOpts(m.area_id)}
+                    </select>
+                    ${pctSubLabel}
+                  </div>
+                </td>
+                <td>${promediadasHtml}</td>
+                <td>
+                  <select class="inline-input" style="width:100%;" onchange="actualizarCampoMateria('${m.id}', 'mineduc', this.value)">
+                    <option value="APORTA PROMEDIO" ${(m.mineduc || 'APORTA PROMEDIO') === 'APORTA PROMEDIO' ? 'selected' : ''}>APORTA PROMEDIO</option>
+                    <option value="NINGUNA" ${m.mineduc === 'NINGUNA' ? 'selected' : ''}>NINGUNA</option>
+                    <option value="CUALITATIVA" ${m.mineduc === 'CUALITATIVA' ? 'selected' : ''}>CUALITATIVA</option>
+                  </select>
+                </td>
+                <td style="text-align:center;">
+                  <input type="checkbox" class="check-big" ${m.aporta_promedio !== false ? "checked" : ""} onchange="actualizarCampoMateria('${m.id}', 'aporta_promedio', this.checked)" />
+                </td>
+                <td>
+                  <select class="inline-input" style="width:100%;" onchange="actualizarCampoMateria('${m.id}', 'docente_id', this.value || null)">
+                    ${docOpts(m.docente_id)}
+                  </select>
+                </td>
+                <td>
+                  <input type="number" class="inline-input" style="width:58px;" min="1" max="25" value="${m.horas_semanales ?? 4}" onchange="actualizarCampoMateria('${m.id}', 'horas_semanales', parseInt(this.value,10) || 1)" />
+                </td>
+                <td>
+                  <select class="inline-input" style="width:60px;" onchange="actualizarCampoMateria('${m.id}', 'visible', this.value === 'true')">
+                    <option value="true" ${m.visible !== false ? 'selected' : ''}>SI</option>
+                    <option value="false" ${m.visible === false ? 'selected' : ''}>NO</option>
+                  </select>
+                </td>
+                <td style="text-align:right;">
+                  <button type="button" class="btn btn-sm btn-danger" title="Quitar materia del curso" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">🗑️</button>
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:1.4rem;">Este curso aún no tiene materias asignadas. Selecciona una del catálogo arriba y presiona <strong>+ Asignar Materia</strong>.</td></tr>`;
 
       actualizarResumenDetalle();
+    }
+
+    async function vincularMateriaPromediada(madreId, hijaId) {
+      if (!madreId || !hijaId || madreId === hijaId) return;
+
+      const { hijosPorMadre } = getEstructuraMateriasCurso(editingCourseId);
+      const hijosActuales = hijosPorMadre.get(madreId) || [];
+      const sumaActual = hijosActuales.reduce((acc, h) => acc + (Number(h.porcentaje_promedio) || 0), 0);
+      const sugerido = Math.max(0, Math.round((100 - sumaActual) * 100) / 100);
+      const nextOrden = hijosActuales.length + 1;
+
+      const { error: errHija } = await db
+        .from("materias")
+        .update({
+          materia_madre_id: madreId,
+          porcentaje_promedio: sugerido,
+          aporta_promedio: false,
+          mineduc: "NINGUNA",
+          orden: nextOrden
+        })
+        .eq("id", hijaId);
+
+      if (errHija) { alert("No se pudo vincular la materia: " + errHija.message); return; }
+
+      await db
+        .from("materias")
+        .update({ aporta_promedio: true, mineduc: "APORTA PROMEDIO" })
+        .eq("id", madreId);
+
+      await loadCursosYMaterias();
+      showToast("✔ Materia vinculada como promediada");
+    }
+
+    async function desvincularMateriaPromediada(hijaId) {
+      const { error } = await db
+        .from("materias")
+        .update({
+          materia_madre_id: null,
+          porcentaje_promedio: 0,
+          aporta_promedio: true,
+          mineduc: "APORTA PROMEDIO"
+        })
+        .eq("id", hijaId);
+
+      if (error) { alert("No se pudo desvincular la materia: " + error.message); return; }
+      await loadCursosYMaterias();
+      showToast("✔ Materia desvinculada de la materia madre");
+    }
+
+    async function actualizarPorcentajeMateria(hijaId, rawVal) {
+      let num = parseFloat(String(rawVal).replace(",", "."));
+      if (Number.isNaN(num) || num < 0) num = 0;
+      if (num > 100) num = 100;
+      num = Math.round(num * 100) / 100;
+
+      const { error } = await db
+        .from("materias")
+        .update({ porcentaje_promedio: num })
+        .eq("id", hijaId);
+
+      if (error) { alert("Error al guardar porcentaje: " + error.message); return; }
+
+      const item = cacheMaterias.find(m => m.id === hijaId);
+      if (item) item.porcentaje_promedio = num;
+      renderMateriasDelCurso();
+      showToast(`✔ Porcentaje actualizado a ${fmtPct(num)}%`);
+    }
+
+    async function repartirPorcentajesIguales(madreId) {
+      const { hijosPorMadre } = getEstructuraMateriasCurso(editingCourseId);
+      const hijos = hijosPorMadre.get(madreId) || [];
+      if (!hijos.length) return;
+
+      const base = Math.floor((100 / hijos.length) * 100) / 100;
+      let acumulado = 0;
+
+      const updates = hijos.map((h, i) => {
+        const pct = (i === hijos.length - 1)
+          ? Math.round((100 - acumulado) * 100) / 100
+          : base;
+        acumulado = Math.round((acumulado + pct) * 100) / 100;
+        h.porcentaje_promedio = pct;
+        return db.from("materias").update({ porcentaje_promedio: pct }).eq("id", h.id);
+      });
+
+      await Promise.all(updates);
+      renderMateriasDelCurso();
+      showToast("✔ Porcentajes distribuidos equitativamente (100%)");
     }
 
     document.getElementById("formMateriaCurso").addEventListener("submit", async (e) => {
@@ -2023,15 +2313,17 @@
         return;
       }
 
-      const actuales = getMateriasDeCursoOrdenadas(editingCourseId);
-      const yaExiste = actuales.some(m =>
+      const { todas, principales } = getEstructuraMateriasCurso(editingCourseId);
+      const yaExiste = todas.some(m =>
         m.catalogo_materia_id === cat.id || normalizeText(m.nombre) === normalizeText(cat.nombre)
       );
-      if (yaExiste && !confirm(`"${cat.nombre}" ya está asignada a este curso. ¿Deseas agregarla nuevamente?`)) {
+      if (yaExiste && !confirm(`"${cat.nombre}" ya está asignada a este curso. ¿Deseas agregarla nuevamente (por ejemplo, para usar una como materia madre y otra como submateria)?`)) {
         return;
       }
 
-      const nextOrden = actuales.length ? Math.max(...actuales.map((x, i) => x.orden ?? (i + 1))) + 1 : 1;
+      const nextOrden = principales.length
+        ? Math.max(...principales.map((x, i) => x.orden ?? (i + 1))) + 1
+        : 1;
 
       const { error } = await db.from("materias").insert({
         institucion_id: activeSchoolId,
@@ -2044,7 +2336,9 @@
         orden: nextOrden,
         aporta_promedio: true,
         visible: true,
-        mineduc: "APORTA PROMEDIO"
+        mineduc: "APORTA PROMEDIO",
+        materia_madre_id: null,
+        porcentaje_promedio: 0
       });
 
       if (error) { alert("No se pudo asignar la materia: " + error.message); return; }
@@ -2065,12 +2359,19 @@
     }
 
     async function moverOrdenMateria(id, delta) {
-      const lista = getMateriasDeCursoOrdenadas(editingCourseId);
-      const idx = lista.findIndex(m => m.id === id);
-      const targetIdx = idx + delta;
-      if (idx < 0 || targetIdx < 0 || targetIdx >= lista.length) return;
+      const { principales, hijosPorMadre } = getEstructuraMateriasCurso(editingCourseId);
+      const actual = cacheMaterias.find(m => m.id === id);
+      if (!actual) return;
 
-      const reordered = [...lista];
+      const grupo = (actual.materia_madre_id && hijosPorMadre.has(actual.materia_madre_id))
+        ? hijosPorMadre.get(actual.materia_madre_id)
+        : principales;
+
+      const idx = grupo.findIndex(m => m.id === id);
+      const targetIdx = idx + delta;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= grupo.length) return;
+
+      const reordered = [...grupo];
       const [moved] = reordered.splice(idx, 1);
       reordered.splice(targetIdx, 0, moved);
 
