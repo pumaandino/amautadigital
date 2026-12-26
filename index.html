@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión | Amauta Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --burgundy: #6B1124;
+      --burgundy-dark: #4f0c1a;
+      --gold: #C59B27;
+      --gold-hover: #ad851c;
+      --navy: #0B1930;
+      --navy-light: #15294b;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+    /* Panel Izquierdo Institucional */
+    .brand-side {
+      background: radial-gradient(circle at top left, var(--burgundy) 0%, var(--navy) 70%);
+      color: var(--white);
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-side::after {
+      content: "";
+      position: absolute;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      border: 2px solid rgba(197, 155, 39, 0.18);
+      bottom: -120px; right: -100px;
+    }
+    .brand-top { display: flex; align-items: center; gap: 0.9rem; z-index: 1; }
+    .brand-badge {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #e5be4f);
+      color: var(--navy); font-weight: 800; font-size: 1.35rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-name { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand-name span { color: var(--gold); }
+
+    .brand-center { max-width: 480px; z-index: 1; }
+    .pill {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.16);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      color: #f3d57a;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 1.2rem;
+    }
+    .brand-center h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 1rem; }
+    .brand-center h1 span { color: var(--gold); }
+    .brand-center p { color: #cbd5e1; line-height: 1.7; font-size: 1rem; }
+
+    .brand-features { display: grid; gap: 0.75rem; margin-top: 2rem; }
+    .feat {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.92rem; color: #e2e8f0;
+    }
+    .feat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    .brand-footer { font-size: 0.82rem; color: #94a3b8; z-index: 1; }
+
+    /* Panel Derecho Login */
+    .login-side {
+      display: flex; align-items: center; justify-content: center; padding: 2rem;
+    }
+    .login-card {
+      width: 100%; max-width: 430px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.6rem 2.3rem;
+      box-shadow: 0 20px 45px rgba(11, 25, 48, 0.08);
+      border-top: 5px solid var(--burgundy);
+    }
+    .login-card h2 { color: var(--navy); font-size: 1.65rem; margin-bottom: 0.4rem; }
+    .login-card .subtitle { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.8rem; }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-weight: 700; font-size: 0.86rem;
+      color: var(--navy); margin-bottom: 0.45rem;
+    }
+    .form-group input {
+      width: 100%; padding: 0.88rem 1rem;
+      border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 0.98rem; font-family: inherit; transition: 0.2s;
+    }
+    .form-group input:focus {
+      outline: none; border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(107, 17, 36, 0.12);
+    }
+
+    .btn-login {
+      width: 100%; padding: 0.95rem;
+      border: none; border-radius: 10px;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: var(--white); font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1rem; cursor: pointer;
+      transition: 0.2s; margin-top: 0.4rem;
+    }
+    .btn-login:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-login:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .alert {
+      display: none; padding: 0.85rem 1rem; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .alert.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .inst-preview {
+      margin-top: 1.6rem; padding-top: 1.2rem;
+      border-top: 1px solid #e2e8f0; text-align: center;
+      font-size: 0.83rem; color: var(--muted);
+    }
+    .inst-preview strong { color: var(--navy); }
+
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      .brand-side { padding: 2rem; }
+      .brand-center h1 { font-size: 1.65rem; }
+      .brand-features { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="brand-side">
+    <div class="brand-top">
+      <div class="brand-badge" id="brandLogoBox">AD</div>
+      <div class="brand-name">AMAUTA <span>DIGITAL</span></div>
+    </div>
+
+    <div class="brand-center">
+      <span class="pill">Plataforma Académica Integral</span>
+      <h1>Gestión educativa con <span>liderazgo y distinción</span></h1>
+      <p>Centraliza años lectivos, aulas virtuales, calificaciones, asistencia, evaluaciones y comunicaciones en un solo entorno moderno.</p>
+      <div class="brand-features">
+        <div class="feat"><span class="feat-dot"></span>Control por roles: Administrador, Docente, Estudiante y Representante</div>
+        <div class="feat"><span class="feat-dot"></span>Estructura adaptable a Trimestres, Quimestres o Bimestres</div>
+        <div class="feat"><span class="feat-dot"></span>Datos seguros en tiempo real en la nube</div>
+      </div>
+    </div>
+
+    <div class="brand-footer">© 2026 Amauta Digital • Ecuador</div>
+  </aside>
+
+  <main class="login-side">
+    <div class="login-card">
+      <h2>Bienvenido</h2>
+      <p class="subtitle">Ingresa con tus credenciales institucionales para continuar.</p>
+
+      <div id="alertBox" class="alert error"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" placeholder="usuario@institucion.edu.ec" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="btnSubmit" class="btn-login">Ingresar a la Plataforma</button>
+      </form>
+
+      <div class="inst-preview">
+        Institución activa: <strong id="instNameLabel">Cargando...</strong>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    async function initLogin() {
+      // Si ya hay sesión activa, ir directo al panel
+      const { data: { session } } = await db.auth.getSession();
+      if (session) {
+        window.location.href = "panel.html";
+        return;
+      }
+
+      // Cargar nombre y logo de la institución
+      const { data: inst } = await db.from("institucion").select("nombre, logo_url").limit(1).maybeSingle();
+      if (inst) {
+        document.getElementById("instNameLabel").textContent = inst.nombre;
+        if (inst.logo_url) {
+          document.getElementById("brandLogoBox").innerHTML = `<img src="${inst.logo_url}" alt="Logo" />`;
+        }
+      } else {
+        document.getElementById("instNameLabel").textContent = "Amauta Digital";
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const btn = document.getElementById("btnSubmit");
+      const alertBox = document.getElementById("alertBox");
+
+      alertBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Verificando acceso...";
+
+      const { error } = await db.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        alertBox.textContent = "Correo o contraseña incorrectos. Verifica tus datos e intenta nuevamente.";
+        alertBox.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Ingresar a la Plataforma";
+      } else {
+        window.location.href = "panel.html";
+      }
+    });
+
+    initLogin();
+  </script>
+</body>
+</html>
