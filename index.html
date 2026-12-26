@@ -13,7 +13,6 @@
       --gold: #C59B27;
       --gold-hover: #ad851c;
       --navy: #0B1930;
-      --navy-light: #15294b;
       --bg: #f4f6f9;
       --white: #ffffff;
       --text: #1e293b;
@@ -30,7 +29,6 @@
     }
     h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
 
-    /* Panel Izquierdo Institucional */
     .brand-side {
       background: radial-gradient(circle at top left, var(--burgundy) 0%, var(--navy) 70%);
       color: var(--white);
@@ -51,13 +49,13 @@
     }
     .brand-top { display: flex; align-items: center; gap: 0.9rem; z-index: 1; }
     .brand-badge {
-      width: 52px; height: 52px; border-radius: 14px;
+      width: 54px; height: 54px; border-radius: 14px;
       background: linear-gradient(135deg, var(--gold), #e5be4f);
       color: var(--navy); font-weight: 800; font-size: 1.35rem;
       display: flex; align-items: center; justify-content: center;
       font-family: 'Montserrat', sans-serif;
       box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-      overflow: hidden;
+      overflow: hidden; flex-shrink: 0;
     }
     .brand-badge img { width: 100%; height: 100%; object-fit: cover; }
     .brand-name { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; }
@@ -82,18 +80,11 @@
     .brand-center p { color: #cbd5e1; line-height: 1.7; font-size: 1rem; }
 
     .brand-features { display: grid; gap: 0.75rem; margin-top: 2rem; }
-    .feat {
-      display: flex; align-items: center; gap: 0.7rem;
-      font-size: 0.92rem; color: #e2e8f0;
-    }
+    .feat { display: flex; align-items: center; gap: 0.7rem; font-size: 0.92rem; color: #e2e8f0; }
     .feat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-
     .brand-footer { font-size: 0.82rem; color: #94a3b8; z-index: 1; }
 
-    /* Panel Derecho Login */
-    .login-side {
-      display: flex; align-items: center; justify-content: center; padding: 2rem;
-    }
+    .login-side { display: flex; align-items: center; justify-content: center; padding: 2rem; }
     .login-card {
       width: 100%; max-width: 430px;
       background: var(--white);
@@ -102,8 +93,17 @@
       box-shadow: 0 20px 45px rgba(11, 25, 48, 0.08);
       border-top: 5px solid var(--burgundy);
     }
+    .school-banner {
+      display: none; align-items: center; gap: 0.75rem;
+      background: #fbf5e2; border: 1px solid var(--gold);
+      padding: 0.75rem 1rem; border-radius: 12px; margin-bottom: 1.4rem;
+    }
+    .school-banner img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
+    .school-banner strong { display: block; color: var(--navy); font-size: 0.92rem; }
+    .school-banner small { color: var(--muted); font-size: 0.76rem; }
+
     .login-card h2 { color: var(--navy); font-size: 1.65rem; margin-bottom: 0.4rem; }
-    .login-card .subtitle { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.8rem; }
+    .login-card .subtitle { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.6rem; }
 
     .form-group { margin-bottom: 1.2rem; }
     .form-group label {
@@ -121,8 +121,7 @@
     }
 
     .btn-login {
-      width: 100%; padding: 0.95rem;
-      border: none; border-radius: 10px;
+      width: 100%; padding: 0.95rem; border: none; border-radius: 10px;
       background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
       color: var(--white); font-family: 'Montserrat', sans-serif;
       font-weight: 700; font-size: 1rem; cursor: pointer;
@@ -161,13 +160,13 @@
     </div>
 
     <div class="brand-center">
-      <span class="pill">Plataforma Académica Integral</span>
-      <h1>Gestión educativa con <span>liderazgo y distinción</span></h1>
-      <p>Centraliza años lectivos, aulas virtuales, calificaciones, asistencia, evaluaciones y comunicaciones en un solo entorno moderno.</p>
+      <span class="pill" id="brandPill">Plataforma Multi-Institucional</span>
+      <h1 id="brandTitle">Gestión educativa con <span>liderazgo y distinción</span></h1>
+      <p>Centraliza años lectivos, aulas virtuales, calificaciones, asistencia, evaluaciones y comunicaciones en un entorno seguro e independiente para cada institución.</p>
       <div class="brand-features">
-        <div class="feat"><span class="feat-dot"></span>Control por roles: Administrador, Docente, Estudiante y Representante</div>
-        <div class="feat"><span class="feat-dot"></span>Estructura adaptable a Trimestres, Quimestres o Bimestres</div>
-        <div class="feat"><span class="feat-dot"></span>Datos seguros en tiempo real en la nube</div>
+        <div class="feat"><span class="feat-dot"></span>Entorno privado e independiente para cada unidad educativa</div>
+        <div class="feat"><span class="feat-dot"></span>Control por roles: Superadmin, Administrador, Docente, Estudiante y Representante</div>
+        <div class="feat"><span class="feat-dot"></span>Adaptable a Trimestres, Quimestres o Bimestres</div>
       </div>
     </div>
 
@@ -176,8 +175,16 @@
 
   <main class="login-side">
     <div class="login-card">
+      <div id="schoolBanner" class="school-banner">
+        <img id="schoolBannerLogo" src="" alt="" style="display:none;" />
+        <div>
+          <strong id="schoolBannerName"></strong>
+          <small>Acceso institucional verificado</small>
+        </div>
+      </div>
+
       <h2>Bienvenido</h2>
-      <p class="subtitle">Ingresa con tus credenciales institucionales para continuar.</p>
+      <p class="subtitle">Ingresa con tus credenciales para acceder automáticamente a tu institución.</p>
 
       <div id="alertBox" class="alert error"></div>
 
@@ -194,7 +201,7 @@
       </form>
 
       <div class="inst-preview">
-        Institución activa: <strong id="instNameLabel">Cargando...</strong>
+        Portal: <strong id="instNameLabel">Amauta Digital (Acceso General)</strong>
       </div>
     </div>
   </main>
@@ -202,22 +209,39 @@
   <script src="config.js"></script>
   <script>
     async function initLogin() {
-      // Si ya hay sesión activa, ir directo al panel
       const { data: { session } } = await db.auth.getSession();
       if (session) {
         window.location.href = "panel.html";
         return;
       }
 
-      // Cargar nombre y logo de la institución
-      const { data: inst } = await db.from("institucion").select("nombre, logo_url").limit(1).maybeSingle();
-      if (inst) {
-        document.getElementById("instNameLabel").textContent = inst.nombre;
-        if (inst.logo_url) {
-          document.getElementById("brandLogoBox").innerHTML = `<img src="${inst.logo_url}" alt="Logo" />`;
+      // Detectar si entraron por el enlace personalizado de un colegio (?colegio=slug)
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("colegio");
+
+      if (slug) {
+        const { data: inst } = await db
+          .from("institucion")
+          .select("nombre, logo_url, activa")
+          .eq("slug", slug)
+          .maybeSingle();
+
+        if (inst) {
+          document.getElementById("instNameLabel").textContent = inst.nombre;
+          document.getElementById("schoolBanner").style.display = "flex";
+          document.getElementById("schoolBannerName").textContent = inst.nombre;
+          if (inst.logo_url) {
+            document.getElementById("brandLogoBox").innerHTML = `<img src="${inst.logo_url}" alt="Logo" />`;
+            const bannerImg = document.getElementById("schoolBannerLogo");
+            bannerImg.src = inst.logo_url;
+            bannerImg.style.display = "block";
+          }
+          if (inst.activa === false) {
+            const alertBox = document.getElementById("alertBox");
+            alertBox.textContent = "Esta institución se encuentra temporalmente suspendida. Comunícate con administración.";
+            alertBox.style.display = "block";
+          }
         }
-      } else {
-        document.getElementById("instNameLabel").textContent = "Amauta Digital";
       }
     }
 
