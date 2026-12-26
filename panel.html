@@ -32,9 +32,8 @@
     }
     h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
-    /* Menú Lateral */
     .sidebar {
-      width: 265px;
+      width: 268px;
       background: var(--navy);
       color: var(--white);
       display: flex;
@@ -45,7 +44,7 @@
       transition: transform 0.25s ease;
     }
     .side-header {
-      padding: 1.4rem 1.25rem;
+      padding: 1.35rem 1.2rem;
       border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex; align-items: center; gap: 0.75rem;
     }
@@ -56,8 +55,11 @@
       font-family: 'Montserrat', sans-serif; overflow: hidden; flex-shrink: 0;
     }
     .side-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .side-brand { font-size: 1rem; font-weight: 800; line-height: 1.2; }
-    .side-brand span { color: var(--gold); display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; }
+    .side-brand { font-size: 0.98rem; font-weight: 800; line-height: 1.2; min-width: 0; }
+    .side-brand span {
+      color: var(--gold); display: block; font-size: 0.72rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     .nav-section { padding: 1rem 0.75rem; flex: 1; overflow-y: auto; }
     .nav-label {
@@ -67,10 +69,10 @@
     .nav-item {
       width: 100%; border: none; background: transparent;
       color: #cbd5e1; text-align: left;
-      padding: 0.78rem 0.9rem; border-radius: 10px;
-      font-size: 0.92rem; font-weight: 600; font-family: inherit;
-      cursor: pointer; display: flex; align-items: center; gap: 0.7rem;
-      margin-bottom: 0.25rem; transition: 0.2s;
+      padding: 0.76rem 0.9rem; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; display: flex; align-items: center; gap: 0.65rem;
+      margin-bottom: 0.22rem; transition: 0.2s;
     }
     .nav-item:hover { background: var(--navy-hover); color: var(--white); }
     .nav-item.active {
@@ -84,9 +86,7 @@
       color: #f3d57a; padding: 0.15rem 0.45rem; border-radius: 99px;
     }
 
-    .side-footer {
-      padding: 1rem 1.25rem; border-top: 1px solid rgba(255,255,255,0.08);
-    }
+    .side-footer { padding: 1rem 1.25rem; border-top: 1px solid rgba(255,255,255,0.08); }
     .btn-logout {
       width: 100%; padding: 0.7rem; border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.18);
@@ -95,114 +95,103 @@
     }
     .btn-logout:hover { background: var(--burgundy); border-color: var(--burgundy); }
 
-    /* Contenido Principal */
-    .main {
-      margin-left: 265px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .main { margin-left: 268px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
       background: var(--white);
       border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      flex-wrap: wrap;
+      padding: 0.8rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.85rem; position: sticky; top: 0; z-index: 100; flex-wrap: wrap;
     }
-    .topbar-left { display: flex; align-items: center; gap: 0.9rem; }
+    .topbar-left { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
     .menu-toggle {
       display: none; background: var(--navy); color: #fff; border: none;
       padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 1.1rem; cursor: pointer;
     }
-    .year-box { display: flex; align-items: center; gap: 0.5rem; }
-    .year-box label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-    .year-box select {
-      padding: 0.45rem 0.8rem; border-radius: 8px;
+    .selector-box { display: flex; align-items: center; gap: 0.45rem; }
+    .selector-box label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .selector-box select {
+      padding: 0.42rem 0.75rem; border-radius: 8px;
       border: 1.5px solid var(--gold); background: var(--gold-soft);
       color: var(--navy); font-weight: 700; font-family: inherit; cursor: pointer;
+      max-width: 220px;
     }
-    .user-chip { display: flex; align-items: center; gap: 0.65rem; }
-    .user-info { text-align: right; }
-    .user-info strong { display: block; font-size: 0.88rem; color: var(--navy); }
-    .role-pill {
-      display: inline-block; font-size: 0.7rem; font-weight: 700;
-      text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 99px;
-      background: var(--burgundy); color: var(--white);
+    .selector-box.school select {
+      border-color: var(--burgundy); background: #fdf2f4; color: var(--burgundy-dark);
     }
 
-    .content { padding: 1.8rem; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .user-chip { display: flex; align-items: center; gap: 0.65rem; }
+    .user-info { text-align: right; }
+    .user-info strong { display: block; font-size: 0.86rem; color: var(--navy); }
+    .role-pill {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; padding: 0.14rem 0.55rem; border-radius: 99px;
+      background: var(--burgundy); color: var(--white);
+    }
+    .role-pill.super { background: var(--gold); color: var(--navy); }
+
+    .content { padding: 1.75rem; max-width: 1200px; width: 100%; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
 
-    .page-head { margin-bottom: 1.5rem; }
-    .page-head h1 { color: var(--navy); font-size: 1.55rem; margin-bottom: 0.25rem; }
+    .page-head { margin-bottom: 1.4rem; }
+    .page-head h1 { color: var(--navy); font-size: 1.5rem; margin-bottom: 0.25rem; }
     .page-head p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Tarjetas y Rejillas */
     .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.1rem; margin-bottom: 1.75rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 1.1rem; margin-bottom: 1.7rem;
     }
     .stat-card {
-      background: var(--white); border-radius: 14px; padding: 1.3rem 1.4rem;
+      background: var(--white); border-radius: 14px; padding: 1.25rem 1.35rem;
       border: 1px solid var(--border); border-left: 5px solid var(--burgundy);
       box-shadow: 0 4px 12px rgba(11,25,48,0.04);
     }
     .stat-card.gold { border-left-color: var(--gold); }
     .stat-card.navy { border-left-color: var(--navy); }
     .stat-card small { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
-    .stat-card .num { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--navy); margin-top: 0.25rem; }
+    .stat-card .num { font-family: 'Montserrat', sans-serif; font-size: 1.75rem; font-weight: 800; color: var(--navy); margin-top: 0.2rem; }
 
     .card {
       background: var(--white); border-radius: 14px; padding: 1.5rem;
       border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(11,25,48,0.04);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
-    .card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .card h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 1rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-    .form-group { margin-bottom: 0.9rem; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.4rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.95rem; }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label { display: block; font-size: 0.81rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
     .form-group input, .form-group select {
-      width: 100%; padding: 0.7rem 0.85rem; border: 1.5px solid #cbd5e1;
-      border-radius: 8px; font-size: 0.92rem; font-family: inherit;
+      width: 100%; padding: 0.68rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.9rem; font-family: inherit;
     }
     .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--burgundy); }
 
     .btn {
-      border: none; border-radius: 8px; padding: 0.72rem 1.25rem;
-      font-weight: 700; font-size: 0.88rem; cursor: pointer; font-family: inherit;
+      border: none; border-radius: 8px; padding: 0.7rem 1.2rem;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer; font-family: inherit;
       transition: 0.2s;
     }
     .btn-primary { background: var(--burgundy); color: var(--white); }
     .btn-primary:hover { background: var(--burgundy-dark); }
     .btn-gold { background: var(--gold); color: var(--navy); }
     .btn-gold:hover { filter: brightness(0.95); }
-    .btn-sm { padding: 0.38rem 0.7rem; font-size: 0.78rem; }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-sm { padding: 0.36rem 0.68rem; font-size: 0.76rem; }
     .btn-danger { background: #fee2e2; color: var(--err); }
     .btn-danger:hover { background: #fecaca; }
     .btn-ok { background: #dcfce7; color: var(--ok); }
 
-    /* Tablas */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
     th {
-      text-align: left; padding: 0.75rem; background: #f8fafc;
+      text-align: left; padding: 0.72rem; background: #f8fafc;
       color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--border);
     }
-    td { padding: 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    .chip-color {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      font-weight: 600;
-    }
+    td { padding: 0.72rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .chip-color { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
     .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
     .logo-preview {
@@ -213,14 +202,31 @@
     }
     .logo-preview img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Notificación flotante */
+    .link-box {
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+      background: #f8fafc; border: 1px solid var(--border);
+      padding: 0.65rem 0.9rem; border-radius: 10px; margin-bottom: 1.2rem;
+      font-size: 0.84rem;
+    }
+    .link-box code { color: var(--burgundy); font-weight: 700; word-break: break-all; }
+
+    .suspended-overlay {
+      display: none; position: fixed; inset: 0; background: var(--navy);
+      color: var(--white); z-index: 9999; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    .suspended-card {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--gold);
+      border-radius: 18px; padding: 2.5rem; max-width: 460px;
+    }
+
     .toast {
       position: fixed; bottom: 1.5rem; right: 1.5rem;
       background: var(--navy); color: var(--white);
       padding: 0.9rem 1.3rem; border-radius: 10px;
       border-left: 4px solid var(--gold);
       box-shadow: 0 12px 28px rgba(0,0,0,0.2);
-      font-weight: 600; font-size: 0.9rem;
+      font-weight: 600; font-size: 0.88rem;
       display: none; z-index: 999;
     }
 
@@ -234,15 +240,29 @@
 </head>
 <body>
 
+  <!-- Bloqueo si el colegio está suspendido -->
+  <div id="suspendedScreen" class="suspended-overlay">
+    <div class="suspended-card">
+      <h2 style="color:var(--gold); margin-bottom:0.8rem;">Acceso Suspendido</h2>
+      <p style="color:#cbd5e1; margin-bottom:1.5rem;">La suscripción de tu institución en Amauta Digital se encuentra temporalmente inactiva. Comunícate con la administración para reactivarla.</p>
+      <button class="btn btn-gold" onclick="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
   <!-- Menú Lateral -->
   <aside class="sidebar" id="sidebar">
     <div class="side-header">
       <div class="side-logo" id="sideLogo">AD</div>
-      <div class="side-brand">AMAUTA DIGITAL <span id="sideInstName">Gestión Académica</span></div>
+      <div class="side-brand">AMAUTA DIGITAL <span id="sideInstName">Cargando...</span></div>
     </div>
 
     <nav class="nav-section">
-      <div class="nav-label">Fase 1 • Administración</div>
+      <div id="superMenuBlock" style="display:none;">
+        <div class="nav-label">Super Administrador</div>
+        <button class="nav-item" onclick="showView('colegios', this)">🏢 Mis Colegios (Clientes)</button>
+      </div>
+
+      <div class="nav-label">Gestión del Colegio</div>
       <button class="nav-item active" onclick="showView('inicio', this)">🏠 Inicio y Resumen</button>
       <button class="nav-item" onclick="showView('institucion', this)">🏛️ Institución y Logos</button>
       <button class="nav-item" onclick="showView('anios', this)">📅 Años Lectivos</button>
@@ -267,11 +287,20 @@
     <header class="topbar">
       <div class="topbar-left">
         <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-        <div class="year-box">
+
+        <!-- Selector de Colegio (Solo Superadmin) -->
+        <div class="selector-box school" id="globalSchoolBox" style="display:none;">
+          <label for="globalSchoolSelect">Colegio:</label>
+          <select id="globalSchoolSelect" onchange="onSchoolChange()"></select>
+        </div>
+
+        <!-- Selector de Año Lectivo -->
+        <div class="selector-box">
           <label for="globalYearSelect">Año Lectivo:</label>
           <select id="globalYearSelect" onchange="onYearChange()"></select>
         </div>
       </div>
+
       <div class="user-chip">
         <div class="user-info">
           <strong id="userName">Cargando...</strong>
@@ -281,28 +310,67 @@
     </header>
 
     <main class="content">
+      <!-- VISTA SUPERADMIN: MIS COLEGIOS -->
+      <section id="view-colegios" class="view">
+        <div class="page-head">
+          <h1>Gestión Multi-Colegio (Clientes)</h1>
+          <p>Crea nuevas instituciones educativas en segundos. Cada una recibe su entorno privado, enlace propio y estructura base lista para usar.</p>
+        </div>
+        <div class="card">
+          <h3>Registrar Nueva Institución</h3>
+          <form id="formNuevoColegio" class="form-grid" style="align-items:end;">
+            <div class="form-group">
+              <label>Nombre del Colegio *</label>
+              <input type="text" id="new_col_nombre" placeholder="Ej. Unidad Educativa Zentia" required oninput="autoSlug(this.value)" />
+            </div>
+            <div class="form-group">
+              <label>Identificador de enlace (slug) *</label>
+              <input type="text" id="new_col_slug" placeholder="Ej. zentia" required />
+            </div>
+            <div class="form-group"><label>Código AMIE</label><input type="text" id="new_col_amie" placeholder="Ej. 17H01234" /></div>
+            <div class="form-group"><label>Zona / Distrito</label><input type="text" id="new_col_distrito" placeholder="Ej. 17D08" /></div>
+            <div class="form-group"><button type="submit" class="btn btn-primary" style="width:100%;">+ Crear Colegio</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Colegios Registrados en Amauta Digital</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Institución</th><th>Enlace de Acceso</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="tbodyColegios"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- VISTA 1: INICIO -->
       <section id="view-inicio" class="view active">
         <div class="page-head">
-          <h1>Panel Principal • Amauta Digital</h1>
-          <p>Resumen de la configuración institucional para el año lectivo seleccionado.</p>
+          <h1 id="welcomeTitle">Panel Principal • Amauta Digital</h1>
+          <p id="welcomeSub">Resumen académico del colegio y año lectivo seleccionados.</p>
+        </div>
+
+        <div class="link-box">
+          <span>🔗 <strong>Enlace directo de acceso para este colegio:</strong></span>
+          <code id="schoolDirectLink">...</code>
+          <button class="btn btn-sm btn-gold" onclick="copyCurrentSchoolLink()">Copiar enlace</button>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card"><small>Cursos en este Año Lectivo</small><div class="num" id="statCursos">0</div></div>
           <div class="stat-card gold"><small>Materias Asignadas</small><div class="num" id="statMaterias">0</div></div>
           <div class="stat-card navy"><small>Subniveles / Áreas</small><div class="num" id="statEstruc">0 / 0</div></div>
-          <div class="stat-card"><small>Usuarios Registrados</small><div class="num" id="statUsuarios">0</div></div>
+          <div class="stat-card"><small>Usuarios de este Colegio</small><div class="num" id="statUsuarios">0</div></div>
         </div>
 
         <div class="card">
-          <h3>Ruta de Configuración Inicial (Fase 1)</h3>
-          <p style="color:var(--muted); margin-bottom:1rem; font-size:0.93rem;">Completa estos 4 pasos en orden para dejar lista la estructura académica antes de activar el Aula Virtual:</p>
+          <h3>Accesos Rápidos de Configuración</h3>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="goTab('institucion')">1. Configurar Institución</button>
-            <button class="btn btn-gold" onclick="goTab('anios')">2. Revisar Año Lectivo</button>
-            <button class="btn btn-primary" onclick="goTab('cursos')">3. Crear Cursos y Paralelos</button>
-            <button class="btn btn-gold" onclick="goTab('materias')">4. Asignar Materias y Docentes</button>
+            <button class="btn btn-primary" onclick="goTab('institucion')">1. Datos y Logo</button>
+            <button class="btn btn-gold" onclick="goTab('anios')">2. Años Lectivos</button>
+            <button class="btn btn-primary" onclick="goTab('cursos')">3. Cursos y Paralelos</button>
+            <button class="btn btn-gold" onclick="goTab('materias')">4. Materias y Docentes</button>
+            <button class="btn btn-navy" id="btnQuickColegios" style="display:none;" onclick="goTab('colegios')">🏢 Administrar Colegios</button>
           </div>
         </div>
       </section>
@@ -311,7 +379,7 @@
       <section id="view-institucion" class="view">
         <div class="page-head">
           <h1>Configuración Institucional</h1>
-          <p>Datos oficiales que aparecerán en encabezados, reportes y boletines.</p>
+          <p>Edita los datos oficiales y el logo del colegio actualmente seleccionado.</p>
         </div>
         <div class="card">
           <form id="formInstitucion">
@@ -324,6 +392,7 @@
             </div>
             <div class="form-grid">
               <div class="form-group"><label>Nombre de la Institución *</label><input type="text" id="inst_nombre" required /></div>
+              <div class="form-group"><label>Identificador de enlace (slug) *</label><input type="text" id="inst_slug" required /></div>
               <div class="form-group"><label>RUC</label><input type="text" id="inst_ruc" /></div>
               <div class="form-group"><label>Código AMIE</label><input type="text" id="inst_amie" /></div>
               <div class="form-group"><label>Zona</label><input type="text" id="inst_zona" placeholder="Ej. Zona 9" /></div>
@@ -343,7 +412,7 @@
       <section id="view-anios" class="view">
         <div class="page-head">
           <h1>Gestión de Años Lectivos</h1>
-          <p>Define el régimen educativo y el sistema de evaluación (Trimestres, Quimestres o Bimestres).</p>
+          <p>Define el régimen y el sistema de evaluación (Trimestres, Quimestres o Bimestres) para este colegio.</p>
         </div>
         <div class="card">
           <h3>Nuevo Año Lectivo</h3>
@@ -382,14 +451,14 @@
       <section id="view-estructura" class="view">
         <div class="page-head">
           <h1>Subniveles y Áreas de Conocimiento</h1>
-          <p>Organiza la estructura curricular que servirá de base para cursos y materias.</p>
+          <p>Estructura curricular exclusiva del colegio seleccionado.</p>
         </div>
         <div class="grid-2">
           <div class="card">
             <h3>Subniveles Educativos</h3>
             <form id="formSubnivel" style="display:flex; gap:0.6rem; margin-bottom:1rem;">
               <input type="text" id="sub_nombre" placeholder="Ej. Bachillerato Técnico" required style="flex:1; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
-              <input type="number" id="sub_orden" value="6" min="1" style="width:70px; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" title="Orden" />
+              <input type="number" id="sub_orden" value="6" min="1" style="width:70px; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
               <button type="submit" class="btn btn-primary">Agregar</button>
             </form>
             <div class="table-wrap">
@@ -415,7 +484,7 @@
       <section id="view-cursos" class="view">
         <div class="page-head">
           <h1>Cursos y Paralelos</h1>
-          <p>Los cursos se vinculan automáticamente al año lectivo activo en la barra superior.</p>
+          <p>Los cursos se vinculan al colegio y año lectivo seleccionados en la barra superior.</p>
         </div>
         <div class="card">
           <h3>Registrar Curso / Paralelo</h3>
@@ -478,18 +547,27 @@
       <section id="view-usuarios" class="view">
         <div class="page-head">
           <h1>Usuarios y Roles</h1>
-          <p>Administra los nombres, cédulas y permisos de cada integrante de la comunidad educativa.</p>
+          <p>Asigna nombres, cédulas, roles y colegio al que pertenece cada usuario.</p>
         </div>
         <div class="card" style="background: var(--gold-soft); border-color: var(--gold);">
-          <p style="font-size:0.9rem; color:var(--navy);">
-            <strong>¿Cómo agregar un nuevo usuario?</strong> Créalo con su correo y contraseña en Supabase (<strong>Authentication &gt; Users &gt; Add user</strong>) y aparecerá automáticamente en esta tabla para que le asignes su nombre completo, cédula y rol (<strong>Administrador, Docente, Estudiante o Representante</strong>).
+          <p style="font-size:0.89rem; color:var(--navy);">
+            <strong>¿Cómo agregar nuevos usuarios?</strong> Créalos en Supabase (<strong>Authentication &gt; Users &gt; Add user</strong>) y aparecerán automáticamente aquí para asignarles su colegio y rol.
           </p>
         </div>
         <div class="card">
           <h3>Directorio de Usuarios</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Nombre Completo</th><th>Correo</th><th>Cédula</th><th>Rol</th><th>Guardar</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Nombre Completo</th>
+                  <th>Correo</th>
+                  <th>Cédula</th>
+                  <th id="thUserSchool" style="display:none;">Colegio</th>
+                  <th>Rol</th>
+                  <th>Guardar</th>
+                </tr>
+              </thead>
               <tbody id="tbodyUsuarios"></tbody>
             </table>
           </div>
@@ -503,8 +581,13 @@
   <script src="config.js"></script>
   <script>
     let currentUser = null;
-    let institucionId = null;
+    let currentPerfil = null;
+    let isSuperAdmin = false;
+
+    let cacheColegios = [];
+    let activeSchoolId = null;
     let activeYearId = null;
+
     let cacheAnios = [];
     let cacheSubniveles = [];
     let cacheAreas = [];
@@ -513,6 +596,20 @@
 
     function esc(str) {
       return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function slugify(text) {
+      return String(text || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+
+    function autoSlug(val) {
+      document.getElementById("new_col_slug").value = slugify(val);
+    }
+
+    function getSchoolUrl(slug) {
+      return `${window.location.origin}/?colegio=${encodeURIComponent(slug || "")}`;
     }
 
     function showToast(msg) {
@@ -546,26 +643,139 @@
       if (!session) { window.location.href = "index.html"; return; }
       currentUser = session.user;
 
-      // Cargar o crear perfil si el usuario se creó antes del trigger SQL
-      let { data: perfil } = await db.from("perfiles").select("*").eq("id", currentUser.id).maybeSingle();
-      if (!perfil) {
-        const { count } = await db.from("perfiles").select("*", { count: "exact", head: true });
-        const nuevoRol = (count === 0) ? "admin" : "estudiante";
-        const { data: creado } = await db.from("perfiles").insert({
-          id: currentUser.id,
-          nombre_completo: currentUser.email.split("@")[0],
-          correo: currentUser.email,
-          rol: nuevoRol
-        }).select().single();
-        perfil = creado;
+      const { data: perfil } = await db.from("perfiles").select("*").eq("id", currentUser.id).maybeSingle();
+      currentPerfil = perfil || { nombre_completo: currentUser.email, rol: "estudiante", institucion_id: null };
+      isSuperAdmin = currentPerfil.rol === "superadmin";
+
+      document.getElementById("userName").textContent = currentPerfil.nombre_completo || currentUser.email;
+      const roleLabels = {
+        superadmin: "Super Admin",
+        admin: "Administrador",
+        docente: "Docente",
+        estudiante: "Estudiante",
+        representante: "Representante"
+      };
+      const roleEl = document.getElementById("userRole");
+      roleEl.textContent = roleLabels[currentPerfil.rol] || "Usuario";
+      if (isSuperAdmin) roleEl.classList.add("super");
+
+      if (isSuperAdmin) {
+        document.getElementById("superMenuBlock").style.display = "block";
+        document.getElementById("globalSchoolBox").style.display = "flex";
+        document.getElementById("btnQuickColegios").style.display = "inline-block";
+        document.getElementById("thUserSchool").style.display = "table-cell";
       }
 
-      document.getElementById("userName").textContent = perfil?.nombre_completo || currentUser.email;
-      const roleLabels = { admin: "Administrador", docente: "Docente", estudiante: "Estudiante", representante: "Representante" };
-      document.getElementById("userRole").textContent = roleLabels[perfil?.rol] || "Usuario";
+      await loadColegios();
+      if (activeSchoolId) {
+        await loadSchoolWorkspace();
+      }
+    }
 
+    async function loadColegios() {
+      let query = db.from("institucion").select("*").order("created_at");
+      if (!isSuperAdmin && currentPerfil.institucion_id) {
+        query = query.eq("id", currentPerfil.institucion_id);
+      }
+      const { data } = await query;
+      cacheColegios = data || [];
+
+      // Verificar si el colegio del usuario no-superadmin está suspendido
+      if (!isSuperAdmin) {
+        const miCol = cacheColegios[0];
+        if (miCol && miCol.activa === false) {
+          document.getElementById("suspendedScreen").style.display = "flex";
+          return;
+        }
+        activeSchoolId = miCol ? miCol.id : currentPerfil.institucion_id;
+      } else {
+        if (!activeSchoolId || !cacheColegios.some(c => c.id === activeSchoolId)) {
+          activeSchoolId = cacheColegios[0]?.id || null;
+        }
+        const sel = document.getElementById("globalSchoolSelect");
+        sel.innerHTML = cacheColegios.map(c =>
+          `<option value="${c.id}" ${c.id === activeSchoolId ? "selected" : ""}>${esc(c.nombre)}${c.activa === false ? " (Suspendido)" : ""}</option>`
+        ).join("");
+        renderColegiosTable();
+      }
+    }
+
+    function renderColegiosTable() {
+      document.getElementById("tbodyColegios").innerHTML = cacheColegios.map(c => {
+        const link = getSchoolUrl(c.slug);
+        return `
+          <tr>
+            <td>
+              <strong>${esc(c.nombre)}</strong><br>
+              <small style="color:var(--muted);">AMIE: ${esc(c.codigo_amie || "—")} • Distrito: ${esc(c.distrito || "—")}</small>
+            </td>
+            <td>
+              <code style="font-size:0.78rem; color:var(--burgundy);">${esc(link)}</code><br>
+              <button class="btn btn-sm btn-gold" style="margin-top:0.3rem;" onclick="copyText('${esc(link)}')">Copiar enlace</button>
+            </td>
+            <td>
+              ${c.activa !== false
+                ? `<span class="btn btn-sm btn-ok" style="cursor:default;">Activo</span>`
+                : `<span class="btn btn-sm btn-danger" style="cursor:default;">Suspendido</span>`}
+            </td>
+            <td>
+              <button class="btn btn-sm btn-primary" onclick="seleccionarColegio('${c.id}')">Administrar</button>
+              <button class="btn btn-sm btn-navy" onclick="toggleEstadoColegio('${c.id}', ${c.activa !== false})">
+                ${c.activa !== false ? "Suspender" : "Activar"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("formNuevoColegio").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("new_col_nombre").value.trim();
+      const slug = slugify(document.getElementById("new_col_slug").value.trim() || nombre);
+      if (!slug) { alert("Ingresa un identificador válido para el enlace."); return; }
+
+      const { data, error } = await db.from("institucion").insert({
+        nombre,
+        slug,
+        codigo_amie: document.getElementById("new_col_amie").value.trim(),
+        distrito: document.getElementById("new_col_distrito").value.trim(),
+        activa: true
+      }).select().single();
+
+      if (error) { alert("No se pudo crear el colegio (verifica que el enlace no esté repetido): " + error.message); return; }
+      e.target.reset();
+      activeSchoolId = data.id;
+      await loadColegios();
+      await loadSchoolWorkspace();
+      showToast("✔ Nuevo colegio creado con estructura inicial lista");
+    });
+
+    async function seleccionarColegio(id) {
+      activeSchoolId = id;
+      document.getElementById("globalSchoolSelect").value = id;
+      await loadSchoolWorkspace();
+      goTab("inicio");
+      showToast("✔ Cambiado al colegio seleccionado");
+    }
+
+    async function toggleEstadoColegio(id, actualmenteActivo) {
+      const { error } = await db.from("institucion").update({ activa: !actualmenteActivo }).eq("id", id);
+      if (error) { alert(error.message); return; }
+      await loadColegios();
+      showToast(actualmenteActivo ? "Colegio suspendido" : "✔ Colegio reactivado");
+    }
+
+    async function onSchoolChange() {
+      activeSchoolId = document.getElementById("globalSchoolSelect").value;
+      activeYearId = null;
+      await loadSchoolWorkspace();
+    }
+
+    async function loadSchoolWorkspace() {
+      if (!activeSchoolId) return;
+      loadInstitucionForm();
       await Promise.all([
-        loadInstitucion(),
         loadAnios(),
         loadSubniveles(),
         loadAreas(),
@@ -574,11 +784,11 @@
       await loadCursosYMaterias();
     }
 
-    async function loadInstitucion() {
-      const { data } = await db.from("institucion").select("*").limit(1).maybeSingle();
+    function loadInstitucionForm() {
+      const data = cacheColegios.find(c => c.id === activeSchoolId);
       if (!data) return;
-      institucionId = data.id;
       document.getElementById("inst_nombre").value = data.nombre || "";
+      document.getElementById("inst_slug").value = data.slug || "";
       document.getElementById("inst_ruc").value = data.ruc || "";
       document.getElementById("inst_amie").value = data.codigo_amie || "";
       document.getElementById("inst_zona").value = data.zona || "";
@@ -589,8 +799,19 @@
       document.getElementById("inst_rector").value = data.rector || "";
       document.getElementById("inst_secretaria").value = data.secretaria || "";
       document.getElementById("inst_logo_url").value = data.logo_url || "";
+
       document.getElementById("sideInstName").textContent = data.nombre || "Gestión Académica";
+      document.getElementById("welcomeTitle").textContent = data.nombre || "Panel Principal";
+      document.getElementById("schoolDirectLink").textContent = getSchoolUrl(data.slug);
       previewLogo(data.logo_url || "");
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast("✔ Enlace copiado al portapapeles"));
+    }
+
+    function copyCurrentSchoolLink() {
+      copyText(document.getElementById("schoolDirectLink").textContent);
     }
 
     function previewLogo(url) {
@@ -607,8 +828,10 @@
 
     document.getElementById("formInstitucion").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!activeSchoolId) return;
       const payload = {
         nombre: document.getElementById("inst_nombre").value.trim(),
+        slug: slugify(document.getElementById("inst_slug").value.trim()),
         ruc: document.getElementById("inst_ruc").value.trim(),
         codigo_amie: document.getElementById("inst_amie").value.trim(),
         zona: document.getElementById("inst_zona").value.trim(),
@@ -620,16 +843,19 @@
         secretaria: document.getElementById("inst_secretaria").value.trim(),
         logo_url: document.getElementById("inst_logo_url").value.trim()
       };
-      const { error } = institucionId
-        ? await db.from("institucion").update(payload).eq("id", institucionId)
-        : await db.from("institucion").insert(payload);
+      const { error } = await db.from("institucion").update(payload).eq("id", activeSchoolId);
       if (error) { alert("Error al guardar: " + error.message); return; }
-      document.getElementById("sideInstName").textContent = payload.nombre;
+      await loadColegios();
+      loadInstitucionForm();
       showToast("✔ Datos institucionales actualizados");
     });
 
     async function loadAnios() {
-      const { data } = await db.from("anios_lectivos").select("*").order("created_at", { ascending: false });
+      const { data } = await db
+        .from("anios_lectivos")
+        .select("*")
+        .eq("institucion_id", activeSchoolId)
+        .order("created_at", { ascending: false });
       cacheAnios = data || [];
       const sel = document.getElementById("globalYearSelect");
       sel.innerHTML = "";
@@ -656,7 +882,7 @@
           <td>${a.activo ? `<span class="btn btn-sm btn-ok" style="cursor:default;">Activo</span>` : `<span style="color:var(--muted);">Inactivo</span>`}</td>
           <td>
             ${!a.activo ? `<button class="btn btn-sm btn-gold" onclick="activarAnio('${a.id}')">Activar</button>` : ""}
-            <button class="btn btn-sm btn-danger" onclick="eliminarRegistro('anios_lectivos','${a.id}', refreshAll)">Eliminar</button>
+            <button class="btn btn-sm btn-danger" onclick="eliminarRegistro('anios_lectivos','${a.id}', refreshYears)">Eliminar</button>
           </td>
         </tr>
       `).join("");
@@ -665,6 +891,7 @@
     document.getElementById("formAnio").addEventListener("submit", async (e) => {
       e.preventDefault();
       const { error } = await db.from("anios_lectivos").insert({
+        institucion_id: activeSchoolId,
         nombre: document.getElementById("anio_nombre").value.trim(),
         regimen: document.getElementById("anio_regimen").value,
         tipo_periodo: document.getElementById("anio_periodo").value,
@@ -678,7 +905,7 @@
     });
 
     async function activarAnio(id) {
-      await db.from("anios_lectivos").update({ activo: false }).neq("id", id);
+      await db.from("anios_lectivos").update({ activo: false }).eq("institucion_id", activeSchoolId).neq("id", id);
       await db.from("anios_lectivos").update({ activo: true }).eq("id", id);
       activeYearId = id;
       await loadAnios();
@@ -692,7 +919,11 @@
     }
 
     async function loadSubniveles() {
-      const { data } = await db.from("subniveles").select("*").order("orden");
+      const { data } = await db
+        .from("subniveles")
+        .select("*")
+        .eq("institucion_id", activeSchoolId)
+        .order("orden");
       cacheSubniveles = data || [];
       document.getElementById("tbodySubniveles").innerHTML = cacheSubniveles.map(s => `
         <tr>
@@ -710,6 +941,7 @@
     document.getElementById("formSubnivel").addEventListener("submit", async (e) => {
       e.preventDefault();
       const { error } = await db.from("subniveles").insert({
+        institucion_id: activeSchoolId,
         nombre: document.getElementById("sub_nombre").value.trim(),
         orden: parseInt(document.getElementById("sub_orden").value, 10) || 1
       });
@@ -720,7 +952,11 @@
     });
 
     async function loadAreas() {
-      const { data } = await db.from("areas").select("*").order("nombre");
+      const { data } = await db
+        .from("areas")
+        .select("*")
+        .eq("institucion_id", activeSchoolId)
+        .order("nombre");
       cacheAreas = data || [];
       document.getElementById("tbodyAreas").innerHTML = cacheAreas.map(a => `
         <tr>
@@ -737,6 +973,7 @@
     document.getElementById("formArea").addEventListener("submit", async (e) => {
       e.preventDefault();
       const { error } = await db.from("areas").insert({
+        institucion_id: activeSchoolId,
         nombre: document.getElementById("area_nombre").value.trim(),
         color: document.getElementById("area_color").value
       });
@@ -747,20 +984,37 @@
     });
 
     async function loadUsuarios() {
-      const { data } = await db.from("perfiles").select("*").order("created_at");
-      cachePerfiles = data || [];
-      const docentes = cachePerfiles.filter(p => p.rol === "docente" || p.rol === "admin");
+      let query = db.from("perfiles").select("*").order("created_at");
+      if (!isSuperAdmin) {
+        query = query.eq("institucion_id", activeSchoolId);
+      }
+      const { data } = await query;
+      const todos = data || [];
+      cachePerfiles = todos.filter(p => p.institucion_id === activeSchoolId);
+
+      const docentes = todos.filter(p =>
+        (p.institucion_id === activeSchoolId || p.rol === "superadmin") &&
+        ["docente", "admin", "superadmin"].includes(p.rol)
+      );
       const optsDoc = `<option value="">-- Sin asignar --</option>` + docentes.map(d => `<option value="${d.id}">${esc(d.nombre_completo)}</option>`).join("");
       document.getElementById("cur_tutor").innerHTML = optsDoc;
       document.getElementById("mat_docente").innerHTML = optsDoc;
 
-      document.getElementById("tbodyUsuarios").innerHTML = cachePerfiles.map(u => `
+      const listToShow = isSuperAdmin ? todos : cachePerfiles;
+      document.getElementById("tbodyUsuarios").innerHTML = listToShow.map(u => `
         <tr>
-          <td><input type="text" id="u_nom_${u.id}" value="${esc(u.nombre_completo)}" style="padding:0.45rem; border:1px solid #cbd5e1; border-radius:6px; width:100%;" /></td>
+          <td><input type="text" id="u_nom_${u.id}" value="${esc(u.nombre_completo)}" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px; width:100%;" /></td>
           <td>${esc(u.correo)}</td>
-          <td><input type="text" id="u_ced_${u.id}" value="${esc(u.cedula)}" placeholder="Cédula" style="padding:0.45rem; border:1px solid #cbd5e1; border-radius:6px; width:125px;" /></td>
+          <td><input type="text" id="u_ced_${u.id}" value="${esc(u.cedula)}" placeholder="Cédula" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px; width:115px;" /></td>
+          ${isSuperAdmin ? `
+            <td>
+              <select id="u_col_${u.id}" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px; max-width:170px;">
+                ${cacheColegios.map(c => `<option value="${c.id}" ${u.institucion_id === c.id ? "selected" : ""}>${esc(c.nombre)}</option>`).join("")}
+              </select>
+            </td>` : ""}
           <td>
-            <select id="u_rol_${u.id}" style="padding:0.45rem; border:1px solid #cbd5e1; border-radius:6px;">
+            <select id="u_rol_${u.id}" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px;">
+              ${isSuperAdmin ? `<option value="superadmin" ${u.rol==='superadmin'?'selected':''}>Super Admin</option>` : ""}
               <option value="admin" ${u.rol==='admin'?'selected':''}>Administrador</option>
               <option value="docente" ${u.rol==='docente'?'selected':''}>Docente</option>
               <option value="estudiante" ${u.rol==='estudiante'?'selected':''}>Estudiante</option>
@@ -779,10 +1033,13 @@
         cedula: document.getElementById("u_ced_" + id).value.trim(),
         rol: document.getElementById("u_rol_" + id).value
       };
+      if (isSuperAdmin) {
+        payload.institucion_id = document.getElementById("u_col_" + id).value;
+      }
       const { error } = await db.from("perfiles").update(payload).eq("id", id);
       if (error) { alert(error.message); return; }
       await loadUsuarios();
-      showToast("✔ Perfil actualizado");
+      showToast("✔ Usuario actualizado");
     }
 
     async function loadCursosYMaterias() {
@@ -790,6 +1047,7 @@
         cacheCursos = [];
         document.getElementById("tbodyCursos").innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Crea primero un Año Lectivo.</td></tr>`;
         document.getElementById("tbodyMaterias").innerHTML = "";
+        document.getElementById("statMaterias").textContent = "0";
         updateStats();
         return;
       }
@@ -797,6 +1055,7 @@
       const { data: cursos } = await db
         .from("cursos")
         .select("*, subniveles(nombre), perfiles(nombre_completo)")
+        .eq("institucion_id", activeSchoolId)
         .eq("anio_lectivo_id", activeYearId)
         .order("nombre");
       cacheCursos = cursos || [];
@@ -823,6 +1082,7 @@
         const { data: mats } = await db
           .from("materias")
           .select("*, areas(nombre, color), cursos(nombre, paralelo), perfiles(nombre_completo)")
+          .eq("institucion_id", activeSchoolId)
           .in("curso_id", cursoIds)
           .order("nombre");
         materias = mats || [];
@@ -848,6 +1108,7 @@
       e.preventDefault();
       if (!activeYearId) { alert("Primero crea y selecciona un Año Lectivo."); return; }
       const { error } = await db.from("cursos").insert({
+        institucion_id: activeSchoolId,
         nombre: document.getElementById("cur_nombre").value.trim(),
         paralelo: document.getElementById("cur_paralelo").value.trim().toUpperCase(),
         jornada: document.getElementById("cur_jornada").value,
@@ -867,6 +1128,7 @@
       const cursoId = document.getElementById("mat_curso").value;
       if (!cursoId) { alert("Crea primero al menos un curso."); return; }
       const { error } = await db.from("materias").insert({
+        institucion_id: activeSchoolId,
         nombre: document.getElementById("mat_nombre").value.trim(),
         area_id: document.getElementById("mat_area").value || null,
         curso_id: cursoId,
@@ -887,7 +1149,7 @@
       showToast("✔ Registro eliminado");
     }
 
-    async function refreshAll() {
+    async function refreshYears() {
       await loadAnios();
       await loadCursosYMaterias();
     }
