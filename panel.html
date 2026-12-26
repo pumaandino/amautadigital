@@ -232,7 +232,6 @@
     .chip-color { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
     .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
-    /* Cargador de Logo PNG */
     .logo-upload-area {
       display: flex; align-items: center; gap: 1.25rem;
       margin-bottom: 1.4rem; padding: 1rem;
@@ -1033,9 +1032,9 @@
       if (!activeSchoolId) return;
       loadInstitucionForm();
       await loadAnios();
-      await Promise.all([loadSubniveles(), loadAreas()]);
+      await Promise.all([loadSubniveles(), loadAreas(), loadUsuarios()]);
       await loadCursosYMaterias();
-      await loadUsuarios();
+      renderPersonasTable();
     }
 
     function loadInstitucionForm() {
@@ -1355,16 +1354,20 @@
         : cacheCursos.filter(c => (c.periodo_academico || "Año Completo") === filtro);
 
       document.getElementById("tbodyCursos").innerHTML = lista.length
-        ? lista.map(c => `
-          <tr>
-            <td><strong>${esc(c.nombre)}</strong></td>
-            <td>${esc(c.paralelo)}</td>
-            <td>${periodoBadge(c.periodo_academico)}</td>
-            <td>${esc(c.jornada)}</td>
-            <td>${esc(c.subniveles?.nombre || "—")}</td>
-            <td>${esc(c.perfiles?.nombre_completo || "Sin asignar")}</td>
-            <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('cursos','${c.id}', loadCursosYMaterias)">Eliminar</button></td>
-          </tr>`).join("")
+        ? lista.map(c => {
+            const sub = cacheSubniveles.find(s => s.id === c.subnivel_id);
+            const tutor = cacheTodosPerfiles.find(p => p.id === c.tutor_id);
+            return `
+              <tr>
+                <td><strong>${esc(c.nombre)}</strong></td>
+                <td>${esc(c.paralelo)}</td>
+                <td>${periodoBadge(c.periodo_academico)}</td>
+                <td>${esc(c.jornada)}</td>
+                <td>${esc(sub?.nombre || "—")}</td>
+                <td>${esc(tutor?.nombre_completo || "Sin asignar")}</td>
+                <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('cursos','${c.id}', loadCursosYMaterias)">Eliminar</button></td>
+              </tr>`;
+          }).join("")
         : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No hay cursos registrados para este filtro.</td></tr>`;
     }
 
@@ -1392,12 +1395,19 @@
         return;
       }
 
-      const { data: cursos } = await db
+      const { data: cursos, error: curErr } = await db
         .from("cursos")
-        .select("*, subniveles(nombre), perfiles(nombre_completo)")
+        .select("*")
         .eq("institucion_id", activeSchoolId)
         .eq("anio_lectivo_id", activeYearId)
         .order("nombre");
+
+      if (curErr) {
+        console.error("Error al cargar cursos:", curErr);
+        alert("No se pudieron cargar los cursos: " + curErr.message);
+        return;
+      }
+
       cacheCursos = cursos || [];
       renderCursosTable();
       syncCursoDropdowns();
@@ -1405,29 +1415,35 @@
       const cursoIds = cacheCursos.map(c => c.id);
       let materias = [];
       if (cursoIds.length > 0) {
-        const { data: mats } = await db
+        const { data: mats, error: matErr } = await db
           .from("materias")
-          .select("*, areas(nombre, color), cursos(nombre, paralelo, periodo_academico), perfiles(nombre_completo)")
+          .select("*")
           .eq("institucion_id", activeSchoolId)
           .in("curso_id", cursoIds)
           .order("nombre");
+        if (matErr) console.error("Error al cargar materias:", matErr);
         materias = mats || [];
       }
 
       document.getElementById("statMaterias").textContent = materias.length;
       document.getElementById("tbodyMaterias").innerHTML = materias.length
-        ? materias.map(m => `
-          <tr>
-            <td><strong>${esc(m.nombre)}</strong></td>
-            <td>${m.areas ? `<span class="chip-color"><span class="dot" style="background:${esc(m.areas.color)};"></span>${esc(m.areas.nombre)}</span>` : "—"}</td>
-            <td>
-              ${esc(m.cursos?.nombre || "")} "${esc(m.cursos?.paralelo || "")}"<br>
-              ${periodoBadge(m.cursos?.periodo_academico)}
-            </td>
-            <td>${esc(m.perfiles?.nombre_completo || "Sin asignar")}</td>
-            <td>${m.horas_semanales} h</td>
-            <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">Eliminar</button></td>
-          </tr>`).join("")
+        ? materias.map(m => {
+            const area = cacheAreas.find(a => a.id === m.area_id);
+            const curso = cacheCursos.find(c => c.id === m.curso_id);
+            const docente = cacheTodosPerfiles.find(p => p.id === m.docente_id);
+            return `
+              <tr>
+                <td><strong>${esc(m.nombre)}</strong></td>
+                <td>${area ? `<span class="chip-color"><span class="dot" style="background:${esc(area.color)};"></span>${esc(area.nombre)}</span>` : "—"}</td>
+                <td>
+                  ${esc(curso?.nombre || "")} "${esc(curso?.paralelo || "")}"<br>
+                  ${periodoBadge(curso?.periodo_academico)}
+                </td>
+                <td>${esc(docente?.nombre_completo || "Sin asignar")}</td>
+                <td>${m.horas_semanales} h</td>
+                <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">Eliminar</button></td>
+              </tr>`;
+          }).join("")
         : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Aún no hay materias asignadas en este ciclo.</td></tr>`;
 
       updateStats();
@@ -1436,17 +1452,24 @@
     document.getElementById("formCurso").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeYearId) { alert("Primero crea y selecciona un Año / Periodo Lectivo."); return; }
+      const periodoCreado = document.getElementById("cur_periodo").value;
       const { error } = await db.from("cursos").insert({
         institucion_id: activeSchoolId,
         nombre: document.getElementById("cur_nombre").value.trim(),
         paralelo: document.getElementById("cur_paralelo").value.trim().toUpperCase(),
-        periodo_academico: document.getElementById("cur_periodo").value,
+        periodo_academico: periodoCreado,
         jornada: document.getElementById("cur_jornada").value,
         anio_lectivo_id: activeYearId,
         subnivel_id: document.getElementById("cur_subnivel").value || null,
         tutor_id: document.getElementById("cur_tutor").value || null
       });
       if (error) { alert(error.message); return; }
+
+      const filtroActual = document.getElementById("filterCursoPeriodo").value;
+      if (filtroActual !== "TODOS" && filtroActual !== periodoCreado) {
+        document.getElementById("filterCursoPeriodo").value = "TODOS";
+      }
+
       document.getElementById("cur_nombre").value = "";
       document.getElementById("cur_paralelo").value = "";
       await loadCursosYMaterias();
@@ -1491,6 +1514,7 @@
       document.getElementById("mat_docente").innerHTML = optsDoc;
 
       renderPersonasTable();
+      if (cacheCursos.length) renderCursosTable();
       updateStats();
     }
 
