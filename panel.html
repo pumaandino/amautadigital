@@ -6,6 +6,7 @@
   <title>Panel Académico | Amauta Digital</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --burgundy: #6B1124;
@@ -114,7 +115,7 @@
       padding: 0.42rem 0.75rem; border-radius: 8px;
       border: 1.5px solid var(--gold); background: var(--gold-soft);
       color: var(--navy); font-weight: 700; font-family: inherit; cursor: pointer;
-      max-width: 220px;
+      max-width: 250px;
     }
     .selector-box.school select {
       border-color: var(--burgundy); background: #fdf2f4; color: var(--burgundy-dark);
@@ -130,7 +131,7 @@
     }
     .role-pill.super { background: var(--gold); color: var(--navy); }
 
-    .content { padding: 1.75rem; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .content { padding: 1.75rem; max-width: 1220px; width: 100%; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
 
@@ -158,9 +159,15 @@
       margin-bottom: 1.4rem;
     }
     .card h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 1rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border); }
+    .card-head-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;
+      padding-bottom: 0.55rem; border-bottom: 1px solid var(--border);
+    }
+    .card-head-row h3 { margin: 0; padding: 0; border: none; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.4rem; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.95rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.95rem; }
     .form-group { margin-bottom: 0.85rem; }
     .form-group label { display: block; font-size: 0.81rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
     .form-group input, .form-group select {
@@ -183,14 +190,44 @@
     .btn-danger { background: #fee2e2; color: var(--err); }
     .btn-danger:hover { background: #fecaca; }
     .btn-ok { background: #dcfce7; color: var(--ok); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .badge-period {
+      display: inline-block; padding: 0.22rem 0.6rem; border-radius: 99px;
+      font-size: 0.74rem; font-weight: 700; background: var(--gold-soft);
+      color: var(--navy); border: 1px solid var(--gold);
+    }
+    .badge-period.p1 { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .badge-period.p2 { background: #fdf2f4; color: var(--burgundy); border-color: #f3c4ce; }
+
+    .subtabs { display: flex; gap: 0.6rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
+    .subtab-btn {
+      padding: 0.62rem 1.1rem; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--white); color: var(--navy); font-weight: 700; font-size: 0.86rem;
+      cursor: pointer; font-family: inherit; transition: 0.2s;
+    }
+    .subtab-btn.active { background: var(--burgundy); color: var(--white); border-color: var(--burgundy); }
+
+    .dropzone {
+      border: 2px dashed var(--gold); background: var(--gold-soft);
+      border-radius: 12px; padding: 1.5rem; text-align: center;
+      margin: 1rem 0;
+    }
+    .dropzone input[type="file"] { margin-top: 0.8rem; font-size: 0.88rem; }
+
+    .progress-wrap {
+      display: none; margin: 1rem 0; background: #e2e8f0;
+      border-radius: 99px; height: 12px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.2s; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
     th {
-      text-align: left; padding: 0.72rem; background: #f8fafc;
+      text-align: left; padding: 0.7rem; background: #f8fafc;
       color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--border);
     }
-    td { padding: 0.72rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    td { padding: 0.68rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
     .chip-color { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
     .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
@@ -265,11 +302,11 @@
       <div class="nav-label">Gestión del Colegio</div>
       <button class="nav-item active" onclick="showView('inicio', this)">🏠 Inicio y Resumen</button>
       <button class="nav-item" onclick="showView('institucion', this)">🏛️ Institución y Logos</button>
-      <button class="nav-item" onclick="showView('anios', this)">📅 Años Lectivos</button>
+      <button class="nav-item" onclick="showView('anios', this)">📅 Años y Periodos</button>
       <button class="nav-item" onclick="showView('estructura', this)">📚 Subniveles y Áreas</button>
       <button class="nav-item" onclick="showView('cursos', this)">🏫 Cursos y Paralelos</button>
       <button class="nav-item" onclick="showView('materias', this)">📖 Materias y Docentes</button>
-      <button class="nav-item" onclick="showView('usuarios', this)">👥 Usuarios y Roles</button>
+      <button class="nav-item" onclick="showView('personas', this)">👥 Personas (Excel y Roles)</button>
 
       <div class="nav-label">Próximas Fases</div>
       <button class="nav-item locked" disabled>💻 Aula Virtual y Tareas <span class="badge-soon">Fase 2</span></button>
@@ -288,15 +325,13 @@
       <div class="topbar-left">
         <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
 
-        <!-- Selector de Colegio (Solo Superadmin) -->
         <div class="selector-box school" id="globalSchoolBox" style="display:none;">
           <label for="globalSchoolSelect">Colegio:</label>
           <select id="globalSchoolSelect" onchange="onSchoolChange()"></select>
         </div>
 
-        <!-- Selector de Año Lectivo -->
         <div class="selector-box">
-          <label for="globalYearSelect">Año Lectivo:</label>
+          <label for="globalYearSelect">Ciclo / Periodo:</label>
           <select id="globalYearSelect" onchange="onYearChange()"></select>
         </div>
       </div>
@@ -314,13 +349,13 @@
       <section id="view-colegios" class="view">
         <div class="page-head">
           <h1>Gestión Multi-Colegio (Clientes)</h1>
-          <p>Crea nuevas instituciones educativas en segundos. Cada una recibe su entorno privado, enlace propio y estructura base lista para usar.</p>
+          <p>Crea nuevas instituciones educativas o preuniversitarios en segundos. Cada uno recibe su entorno privado y enlace propio.</p>
         </div>
         <div class="card">
           <h3>Registrar Nueva Institución</h3>
           <form id="formNuevoColegio" class="form-grid" style="align-items:end;">
             <div class="form-group">
-              <label>Nombre del Colegio *</label>
+              <label>Nombre de la Institución *</label>
               <input type="text" id="new_col_nombre" placeholder="Ej. Unidad Educativa Zentia" required oninput="autoSlug(this.value)" />
             </div>
             <div class="form-group">
@@ -333,7 +368,7 @@
           </form>
         </div>
         <div class="card">
-          <h3>Colegios Registrados en Amauta Digital</h3>
+          <h3>Instituciones Registradas en Amauta Digital</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Institución</th><th>Enlace de Acceso</th><th>Estado</th><th>Acciones</th></tr></thead>
@@ -347,29 +382,30 @@
       <section id="view-inicio" class="view active">
         <div class="page-head">
           <h1 id="welcomeTitle">Panel Principal • Amauta Digital</h1>
-          <p id="welcomeSub">Resumen académico del colegio y año lectivo seleccionados.</p>
+          <p id="welcomeSub">Resumen académico de la institución y periodo seleccionados.</p>
         </div>
 
         <div class="link-box">
-          <span>🔗 <strong>Enlace directo de acceso para este colegio:</strong></span>
+          <span>🔗 <strong>Enlace directo de acceso para esta institución:</strong></span>
           <code id="schoolDirectLink">...</code>
           <button class="btn btn-sm btn-gold" onclick="copyCurrentSchoolLink()">Copiar enlace</button>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card"><small>Cursos en este Año Lectivo</small><div class="num" id="statCursos">0</div></div>
+          <div class="stat-card"><small>Cursos en este Ciclo</small><div class="num" id="statCursos">0</div></div>
           <div class="stat-card gold"><small>Materias Asignadas</small><div class="num" id="statMaterias">0</div></div>
           <div class="stat-card navy"><small>Subniveles / Áreas</small><div class="num" id="statEstruc">0 / 0</div></div>
-          <div class="stat-card"><small>Usuarios de este Colegio</small><div class="num" id="statUsuarios">0</div></div>
+          <div class="stat-card"><small>Personas Registradas</small><div class="num" id="statUsuarios">0</div></div>
         </div>
 
         <div class="card">
           <h3>Accesos Rápidos de Configuración</h3>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="goTab('institucion')">1. Datos y Logo</button>
-            <button class="btn btn-gold" onclick="goTab('anios')">2. Años Lectivos</button>
+            <button class="btn btn-gold" onclick="goTab('anios')">2. Años y Periodos</button>
             <button class="btn btn-primary" onclick="goTab('cursos')">3. Cursos y Paralelos</button>
-            <button class="btn btn-gold" onclick="goTab('materias')">4. Materias y Docentes</button>
+            <button class="btn btn-gold" onclick="goTab('personas')">4. Personas y Carga Excel</button>
+            <button class="btn btn-primary" onclick="goTab('materias')">5. Materias y Docentes</button>
             <button class="btn btn-navy" id="btnQuickColegios" style="display:none;" onclick="goTab('colegios')">🏢 Administrar Colegios</button>
           </div>
         </div>
@@ -379,7 +415,7 @@
       <section id="view-institucion" class="view">
         <div class="page-head">
           <h1>Configuración Institucional</h1>
-          <p>Edita los datos oficiales y el logo del colegio actualmente seleccionado.</p>
+          <p>Edita los datos oficiales y el logo de la institución actualmente seleccionada.</p>
         </div>
         <div class="card">
           <form id="formInstitucion">
@@ -408,39 +444,53 @@
         </div>
       </section>
 
-      <!-- VISTA 3: AÑOS LECTIVOS -->
+      <!-- VISTA 3: AÑOS Y PERIODOS LECTIVOS -->
       <section id="view-anios" class="view">
         <div class="page-head">
-          <h1>Gestión de Años Lectivos</h1>
-          <p>Define el régimen y el sistema de evaluación (Trimestres, Quimestres o Bimestres) para este colegio.</p>
+          <h1>Gestión de Años y Periodos Lectivos</h1>
+          <p>Configura ciclos regulares, bachilleratos intensivos de 5 meses (Bimestres de 2 periodos) o periodos de ingreso a la universidad (Primer Periodo / Segundo Periodo).</p>
         </div>
         <div class="card">
-          <h3>Nuevo Año Lectivo</h3>
+          <h3>Nuevo Año / Periodo Lectivo</h3>
           <form id="formAnio" class="form-grid" style="align-items:end;">
-            <div class="form-group"><label>Nombre *</label><input type="text" id="anio_nombre" placeholder="Ej. 2027 - 2028" required /></div>
             <div class="form-group">
-              <label>Régimen</label>
+              <label>Nombre del Año o Ciclo *</label>
+              <input type="text" id="anio_nombre" placeholder="Ej. 2026 - 2027 o Admisión 2027" required />
+            </div>
+            <div class="form-group">
+              <label>Modalidad / Régimen</label>
               <select id="anio_regimen">
                 <option value="Sierra - Amazonía">Sierra - Amazonía</option>
                 <option value="Costa - Galápagos">Costa - Galápagos</option>
+                <option value="Bachillerato Intensivo (5 meses)">Bachillerato Intensivo (5 meses)</option>
+                <option value="Ingreso a la Universidad">Ingreso a la Universidad</option>
               </select>
             </div>
             <div class="form-group">
               <label>Tipo de Periodo</label>
-              <select id="anio_periodo">
-                <option value="Trimestres">Trimestres (3 periodos)</option>
-                <option value="Quimestres">Quimestres (2 periodos)</option>
-                <option value="Bimestres">Bimestres (4 periodos)</option>
+              <select id="anio_periodo" onchange="syncPeriodoDefault()">
+                <option value="Trimestres (3 periodos)">Trimestres (3 periodos)</option>
+                <option value="Quimestres (2 periodos)">Quimestres (2 periodos)</option>
+                <option value="Bimestres (2 periodos)">Bimestres (2 periodos • Bachillerato 5 meses)</option>
+                <option value="Dos Periodos (Ingreso Universidad)">Dos Periodos (Primer / Segundo Periodo • Universidad)</option>
               </select>
             </div>
-            <div class="form-group"><button type="submit" class="btn btn-primary" style="width:100%;">Crear Año Lectivo</button></div>
+            <div class="form-group">
+              <label>Pertenece al Periodo</label>
+              <select id="anio_periodo_sel">
+                <option value="Año Completo">Año Completo (Todos)</option>
+                <option value="Primer Periodo">Primer Periodo (Periodo 1)</option>
+                <option value="Segundo Periodo">Segundo Periodo (Periodo 2)</option>
+              </select>
+            </div>
+            <div class="form-group"><button type="submit" class="btn btn-primary" style="width:100%;">Crear Año / Periodo</button></div>
           </form>
         </div>
         <div class="card">
-          <h3>Años Registrados</h3>
+          <h3>Años y Periodos Registrados</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Año Lectivo</th><th>Régimen</th><th>Periodos</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Año / Ciclo</th><th>Modalidad / Régimen</th><th>Estructura</th><th>Periodo</th><th>Estado</th><th>Acciones</th></tr></thead>
               <tbody id="tbodyAnios"></tbody>
             </table>
           </div>
@@ -451,13 +501,13 @@
       <section id="view-estructura" class="view">
         <div class="page-head">
           <h1>Subniveles y Áreas de Conocimiento</h1>
-          <p>Estructura curricular exclusiva del colegio seleccionado.</p>
+          <p>Estructura curricular exclusiva de la institución seleccionada.</p>
         </div>
         <div class="grid-2">
           <div class="card">
-            <h3>Subniveles Educativos</h3>
+            <h3>Subniveles / Programas</h3>
             <form id="formSubnivel" style="display:flex; gap:0.6rem; margin-bottom:1rem;">
-              <input type="text" id="sub_nombre" placeholder="Ej. Bachillerato Técnico" required style="flex:1; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
+              <input type="text" id="sub_nombre" placeholder="Ej. Bachillerato 5 meses / Preuniversitario" required style="flex:1; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
               <input type="number" id="sub_orden" value="6" min="1" style="width:70px; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
               <button type="submit" class="btn btn-primary">Agregar</button>
             </form>
@@ -469,7 +519,7 @@
           <div class="card">
             <h3>Áreas de Conocimiento</h3>
             <form id="formArea" style="display:flex; gap:0.6rem; margin-bottom:1rem;">
-              <input type="text" id="area_nombre" placeholder="Ej. Emprendimiento y Gestión" required style="flex:1; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
+              <input type="text" id="area_nombre" placeholder="Ej. Razonamiento Numérico" required style="flex:1; padding:0.65rem; border:1.5px solid #cbd5e1; border-radius:8px;" />
               <input type="color" id="area_color" value="#6B1124" style="width:48px; height:42px; border:none; cursor:pointer;" />
               <button type="submit" class="btn btn-primary">Agregar</button>
             </form>
@@ -484,19 +534,29 @@
       <section id="view-cursos" class="view">
         <div class="page-head">
           <h1>Cursos y Paralelos</h1>
-          <p>Los cursos se vinculan al colegio y año lectivo seleccionados en la barra superior.</p>
+          <p>Asigna cada curso o grupo al ciclo seleccionado y especifica si corresponde al Primer Periodo, Segundo Periodo o Año Completo.</p>
         </div>
         <div class="card">
           <h3>Registrar Curso / Paralelo</h3>
           <form id="formCurso" class="form-grid" style="align-items:end;">
-            <div class="form-group"><label>Curso *</label><input type="text" id="cur_nombre" placeholder="Ej. 1.° de Bachillerato" required /></div>
+            <div class="form-group"><label>Curso / Grupo *</label><input type="text" id="cur_nombre" placeholder="Ej. 1.° Bachillerato Intensivo / Ingreso UCE" required /></div>
             <div class="form-group"><label>Paralelo *</label><input type="text" id="cur_paralelo" placeholder="Ej. A" required /></div>
             <div class="form-group">
-              <label>Jornada</label>
+              <label>Periodo al que pertenece</label>
+              <select id="cur_periodo">
+                <option value="Primer Periodo">Primer Periodo (Periodo 1)</option>
+                <option value="Segundo Periodo">Segundo Periodo (Periodo 2)</option>
+                <option value="Año Completo">Año Completo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Jornada / Modalidad</label>
               <select id="cur_jornada">
                 <option value="Matutina">Matutina</option>
                 <option value="Vespertina">Vespertina</option>
                 <option value="Nocturna">Nocturna</option>
+                <option value="Intensiva / Sábados">Intensiva / Sábados</option>
+                <option value="Virtual">Virtual</option>
               </select>
             </div>
             <div class="form-group"><label>Subnivel</label><select id="cur_subnivel"></select></div>
@@ -505,10 +565,21 @@
           </form>
         </div>
         <div class="card">
-          <h3>Cursos del Año Lectivo Seleccionado</h3>
+          <div class="card-head-row">
+            <h3>Cursos del Ciclo Seleccionado</h3>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <label for="filterCursoPeriodo" style="font-size:0.8rem; font-weight:700; color:var(--muted);">Filtrar por periodo:</label>
+              <select id="filterCursoPeriodo" onchange="renderCursosTable()" style="padding:0.4rem 0.7rem; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
+                <option value="TODOS">Todos los periodos</option>
+                <option value="Primer Periodo">Solo Primer Periodo</option>
+                <option value="Segundo Periodo">Solo Segundo Periodo</option>
+                <option value="Año Completo">Solo Año Completo</option>
+              </select>
+            </div>
+          </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Curso</th><th>Paralelo</th><th>Jornada</th><th>Subnivel</th><th>Tutor</th><th></th></tr></thead>
+              <thead><tr><th>Curso</th><th>Paralelo</th><th>Periodo</th><th>Jornada</th><th>Subnivel</th><th>Tutor</th><th></th></tr></thead>
               <tbody id="tbodyCursos"></tbody>
             </table>
           </div>
@@ -536,36 +607,162 @@
           <h3>Distributivo de Materias</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Materia</th><th>Área</th><th>Curso</th><th>Docente</th><th>Horas</th><th></th></tr></thead>
+              <thead><tr><th>Materia</th><th>Área</th><th>Curso / Periodo</th><th>Docente</th><th>Horas</th><th></th></tr></thead>
               <tbody id="tbodyMaterias"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- VISTA 7: USUARIOS Y ROLES -->
-      <section id="view-usuarios" class="view">
+      <!-- VISTA 7: PERSONAS (CREACIÓN INDIVIDUAL, EXCEL Y DIRECTORIO) -->
+      <section id="view-personas" class="view">
         <div class="page-head">
-          <h1>Usuarios y Roles</h1>
-          <p>Asigna nombres, cédulas, roles y colegio al que pertenece cada usuario.</p>
+          <h1>Gestión de Personas</h1>
+          <p>Registra estudiantes, docentes, representantes o administradores uno por uno o cargando un archivo Excel. El usuario y la contraseña inicial (su Cédula o Pasaporte) se crean automáticamente.</p>
         </div>
-        <div class="card" style="background: var(--gold-soft); border-color: var(--gold);">
-          <p style="font-size:0.89rem; color:var(--navy);">
-            <strong>¿Cómo agregar nuevos usuarios?</strong> Créalos en Supabase (<strong>Authentication &gt; Users &gt; Add user</strong>) y aparecerán automáticamente aquí para asignarles su colegio y rol.
+
+        <div class="subtabs">
+          <button class="subtab-btn active" onclick="showPersonaTab('individual', this)">➕ Nueva Persona</button>
+          <button class="subtab-btn" onclick="showPersonaTab('excel', this)">📥 Carga Masiva por Excel</button>
+        </div>
+
+        <!-- SUBTAB A: CREAR PERSONA INDIVIDUAL -->
+        <div id="ptab-individual" class="card">
+          <h3>Registrar Persona y Crear Usuario Automáticamente</h3>
+          <form id="formNuevaPersona" class="form-grid" style="align-items:end;">
+            <div class="form-group">
+              <label>Nombres y Apellidos *</label>
+              <input type="text" id="per_nombre" placeholder="Ej. María José Pérez López" required />
+            </div>
+            <div class="form-group">
+              <label>Tipo de Documento</label>
+              <select id="per_tipo_doc">
+                <option value="Cédula">Cédula de Ciudadanía</option>
+                <option value="Pasaporte">Pasaporte</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Cédula o Pasaporte * (será su contraseña inicial)</label>
+              <input type="text" id="per_ident" placeholder="Ej. 1712345678" required minlength="5" />
+            </div>
+            <div class="form-group">
+              <label>Rol en la Plataforma *</label>
+              <select id="per_rol" onchange="toggleCursoField()">
+                <option value="estudiante">Estudiante</option>
+                <option value="docente">Docente</option>
+                <option value="representante">Representante</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <div class="form-group" id="boxPerCurso">
+              <label>Curso / Paralelo (opcional)</label>
+              <select id="per_curso"></select>
+            </div>
+            <div class="form-group">
+              <label>Correo Electrónico (opcional)</label>
+              <input type="email" id="per_correo" placeholder="Si queda vacío, se genera con la cédula" />
+            </div>
+            <div class="form-group">
+              <label>Teléfono / WhatsApp</label>
+              <input type="text" id="per_telefono" placeholder="Ej. 0991234567" />
+            </div>
+            <div class="form-group">
+              <button type="submit" id="btnCrearPersona" class="btn btn-primary" style="width:100%;">Crear Persona y Usuario</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUBTAB B: CARGA MASIVA EXCEL -->
+        <div id="ptab-excel" class="card" style="display:none;">
+          <div class="card-head-row">
+            <h3>Carga Masiva de Estudiantes / Docentes desde Excel</h3>
+            <button type="button" class="btn btn-gold" onclick="descargarPlantillaExcel()">📄 Descargar Plantilla Excel (.xlsx)</button>
+          </div>
+
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem;">
+            Sube un archivo <strong>.xlsx, .xls o .csv</strong> con los datos principales (<em>Nombres y Apellidos</em> —o columnas separadas <em>Apellidos</em> y <em>Nombres</em>—, <em>Cédula o Pasaporte</em>, y opcionalmente <em>Correo</em>, <em>Teléfono</em>, <em>Rol</em>, <em>Curso</em> y <em>Paralelo</em>). Cada persona recibirá como <strong>usuario su cédula/correo</strong> y como <strong>contraseña inicial su Cédula o Pasaporte</strong>.
           </p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Si el Excel no trae columna "Rol", asignar:</label>
+              <select id="excel_rol_default">
+                <option value="estudiante">Estudiante</option>
+                <option value="docente">Docente</option>
+                <option value="representante">Representante</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Si el Excel no trae columna "Curso", matricular en:</label>
+              <select id="excel_curso_default"></select>
+            </div>
+          </div>
+
+          <div class="dropzone">
+            <strong>Selecciona tu archivo Excel (.xlsx, .xls o .csv)</strong><br>
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" onchange="leerArchivoExcel(event)" />
+          </div>
+
+          <div id="excelPreviewBox" style="display:none; margin-top:1.2rem;">
+            <div class="card-head-row">
+              <h3 id="excelPreviewTitle">Vista previa</h3>
+              <div style="display:flex; gap:0.6rem;">
+                <button type="button" class="btn btn-primary" id="btnImportarExcel" onclick="procesarImportacionExcel()">🚀 Crear Todos los Usuarios</button>
+                <button type="button" class="btn btn-danger" onclick="limpiarExcel()">Cancelar</button>
+              </div>
+            </div>
+
+            <div class="progress-wrap" id="excelProgressWrap">
+              <div class="progress-fill" id="excelProgressFill"></div>
+            </div>
+            <p id="excelStatusMsg" style="font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:0.8rem;"></p>
+
+            <div class="table-wrap" style="max-height:340px; overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Nombres y Apellidos</th>
+                    <th>Tipo</th>
+                    <th>Cédula / Pasaporte (Clave)</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Curso detectado</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyExcelPreview"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
+
+        <!-- DIRECTORIO GENERAL DE PERSONAS -->
         <div class="card">
-          <h3>Directorio de Usuarios</h3>
+          <div class="card-head-row">
+            <h3>Directorio de Personas</h3>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="searchPersona" placeholder="Buscar por nombre, cédula o correo..." oninput="renderPersonasTable()" style="padding:0.45rem 0.8rem; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.85rem; width:240px;" />
+              <select id="filterPersonaRol" onchange="renderPersonasTable()" style="padding:0.45rem 0.7rem; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
+                <option value="TODOS">Todos los roles</option>
+                <option value="estudiante">Estudiantes</option>
+                <option value="docente">Docentes</option>
+                <option value="representante">Representantes</option>
+                <option value="admin">Administradores</option>
+              </select>
+            </div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Nombre Completo</th>
-                  <th>Correo</th>
-                  <th>Cédula</th>
-                  <th id="thUserSchool" style="display:none;">Colegio</th>
+                  <th>Cédula / Pasaporte</th>
+                  <th>Correo / Teléfono</th>
+                  <th id="thUserSchool" style="display:none;">Institución</th>
                   <th>Rol</th>
-                  <th>Guardar</th>
+                  <th>Curso (Estudiantes)</th>
+                  <th>Acciones</th>
                 </tr>
               </thead>
               <tbody id="tbodyUsuarios"></tbody>
@@ -592,16 +789,22 @@
     let cacheSubniveles = [];
     let cacheAreas = [];
     let cacheCursos = [];
-    let cachePerfiles = [];
+    let cacheTodosPerfiles = [];
+    let cachePerfilesColegio = [];
+    let excelRowsParsed = [];
 
     function esc(str) {
       return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
-    function slugify(text) {
-      return String(text || "")
+    function normalizeText(str) {
+      return String(str ?? "")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        .toLowerCase().trim();
+    }
+
+    function slugify(text) {
+      return normalizeText(text).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     }
 
     function autoSlug(val) {
@@ -612,12 +815,42 @@
       return `${window.location.origin}/?colegio=${encodeURIComponent(slug || "")}`;
     }
 
+    function periodoBadge(val) {
+      const label = val || "Año Completo";
+      let cls = "";
+      if (label === "Primer Periodo") cls = "p1";
+      else if (label === "Segundo Periodo") cls = "p2";
+      return `<span class="badge-period ${cls}">${esc(label)}</span>`;
+    }
+
+    function syncPeriodoDefault() {
+      const tipo = document.getElementById("anio_periodo").value;
+      const sel = document.getElementById("anio_periodo_sel");
+      if (tipo === "Dos Periodos (Ingreso Universidad)" || tipo === "Bimestres (2 periodos)") {
+        if (sel.value === "Año Completo") sel.value = "Primer Periodo";
+      } else {
+        sel.value = "Año Completo";
+      }
+    }
+
+    function showPersonaTab(tab, btn) {
+      document.getElementById("ptab-individual").style.display = tab === "individual" ? "block" : "none";
+      document.getElementById("ptab-excel").style.display = tab === "excel" ? "block" : "none";
+      document.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function toggleCursoField() {
+      const rol = document.getElementById("per_rol").value;
+      document.getElementById("boxPerCurso").style.display = rol === "estudiante" ? "block" : "none";
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.style.display = "none", 3200);
+      window._toastTimer = setTimeout(() => t.style.display = "none", 3500);
     }
 
     function showView(name, btn) {
@@ -680,7 +913,6 @@
       const { data } = await query;
       cacheColegios = data || [];
 
-      // Verificar si el colegio del usuario no-superadmin está suspendido
       if (!isSuperAdmin) {
         const miCol = cacheColegios[0];
         if (miCol && miCol.activa === false) {
@@ -748,7 +980,7 @@
       activeSchoolId = data.id;
       await loadColegios();
       await loadSchoolWorkspace();
-      showToast("✔ Nuevo colegio creado con estructura inicial lista");
+      showToast("✔ Nueva institución creada con estructura inicial lista");
     });
 
     async function seleccionarColegio(id) {
@@ -756,32 +988,30 @@
       document.getElementById("globalSchoolSelect").value = id;
       await loadSchoolWorkspace();
       goTab("inicio");
-      showToast("✔ Cambiado al colegio seleccionado");
+      showToast("✔ Cambiado a la institución seleccionada");
     }
 
     async function toggleEstadoColegio(id, actualmenteActivo) {
       const { error } = await db.from("institucion").update({ activa: !actualmenteActivo }).eq("id", id);
       if (error) { alert(error.message); return; }
       await loadColegios();
-      showToast(actualmenteActivo ? "Colegio suspendido" : "✔ Colegio reactivado");
+      showToast(actualmenteActivo ? "Institución suspendida" : "✔ Institución reactivada");
     }
 
     async function onSchoolChange() {
       activeSchoolId = document.getElementById("globalSchoolSelect").value;
       activeYearId = null;
+      limpiarExcel();
       await loadSchoolWorkspace();
     }
 
     async function loadSchoolWorkspace() {
       if (!activeSchoolId) return;
       loadInstitucionForm();
-      await Promise.all([
-        loadAnios(),
-        loadSubniveles(),
-        loadAreas(),
-        loadUsuarios()
-      ]);
+      await loadAnios();
+      await Promise.all([loadSubniveles(), loadAreas()]);
       await loadCursosYMaterias();
+      await loadUsuarios();
     }
 
     function loadInstitucionForm() {
@@ -868,10 +1098,18 @@
         cacheAnios.forEach(a => {
           const opt = document.createElement("option");
           opt.value = a.id;
-          opt.textContent = a.nombre + (a.activo ? " ★" : "");
+          const pTxt = a.periodo_seleccionado && a.periodo_seleccionado !== "Año Completo"
+            ? ` • ${a.periodo_seleccionado}` : "";
+          opt.textContent = a.nombre + pTxt + (a.activo ? " ★" : "");
           if (a.id === activeYearId) opt.selected = true;
           sel.appendChild(opt);
         });
+      }
+
+      const anioActual = cacheAnios.find(a => a.id === activeYearId);
+      if (anioActual && anioActual.periodo_seleccionado) {
+        const curPer = document.getElementById("cur_periodo");
+        if (curPer) curPer.value = anioActual.periodo_seleccionado;
       }
 
       document.getElementById("tbodyAnios").innerHTML = cacheAnios.map(a => `
@@ -879,6 +1117,7 @@
           <td><strong>${esc(a.nombre)}</strong></td>
           <td>${esc(a.regimen)}</td>
           <td>${esc(a.tipo_periodo)}</td>
+          <td>${periodoBadge(a.periodo_seleccionado)}</td>
           <td>${a.activo ? `<span class="btn btn-sm btn-ok" style="cursor:default;">Activo</span>` : `<span style="color:var(--muted);">Inactivo</span>`}</td>
           <td>
             ${!a.activo ? `<button class="btn btn-sm btn-gold" onclick="activarAnio('${a.id}')">Activar</button>` : ""}
@@ -895,13 +1134,14 @@
         nombre: document.getElementById("anio_nombre").value.trim(),
         regimen: document.getElementById("anio_regimen").value,
         tipo_periodo: document.getElementById("anio_periodo").value,
+        periodo_seleccionado: document.getElementById("anio_periodo_sel").value,
         activo: cacheAnios.length === 0
       });
       if (error) { alert(error.message); return; }
       e.target.reset();
       await loadAnios();
       await loadCursosYMaterias();
-      showToast("✔ Año lectivo creado");
+      showToast("✔ Año / Periodo creado");
     });
 
     async function activarAnio(id) {
@@ -910,12 +1150,17 @@
       activeYearId = id;
       await loadAnios();
       await loadCursosYMaterias();
-      showToast("✔ Año lectivo activo actualizado");
+      showToast("✔ Ciclo activo actualizado");
     }
 
     async function onYearChange() {
       activeYearId = document.getElementById("globalYearSelect").value;
+      const anioActual = cacheAnios.find(a => a.id === activeYearId);
+      if (anioActual && anioActual.periodo_seleccionado) {
+        document.getElementById("cur_periodo").value = anioActual.periodo_seleccionado;
+      }
       await loadCursosYMaterias();
+      renderPersonasTable();
     }
 
     async function loadSubniveles() {
@@ -983,69 +1228,44 @@
       showToast("✔ Área agregada");
     });
 
-    async function loadUsuarios() {
-      let query = db.from("perfiles").select("*").order("created_at");
-      if (!isSuperAdmin) {
-        query = query.eq("institucion_id", activeSchoolId);
-      }
-      const { data } = await query;
-      const todos = data || [];
-      cachePerfiles = todos.filter(p => p.institucion_id === activeSchoolId);
+    function renderCursosTable() {
+      const filtro = document.getElementById("filterCursoPeriodo").value;
+      const lista = filtro === "TODOS"
+        ? cacheCursos
+        : cacheCursos.filter(c => (c.periodo_academico || "Año Completo") === filtro);
 
-      const docentes = todos.filter(p =>
-        (p.institucion_id === activeSchoolId || p.rol === "superadmin") &&
-        ["docente", "admin", "superadmin"].includes(p.rol)
-      );
-      const optsDoc = `<option value="">-- Sin asignar --</option>` + docentes.map(d => `<option value="${d.id}">${esc(d.nombre_completo)}</option>`).join("");
-      document.getElementById("cur_tutor").innerHTML = optsDoc;
-      document.getElementById("mat_docente").innerHTML = optsDoc;
-
-      const listToShow = isSuperAdmin ? todos : cachePerfiles;
-      document.getElementById("tbodyUsuarios").innerHTML = listToShow.map(u => `
-        <tr>
-          <td><input type="text" id="u_nom_${u.id}" value="${esc(u.nombre_completo)}" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px; width:100%;" /></td>
-          <td>${esc(u.correo)}</td>
-          <td><input type="text" id="u_ced_${u.id}" value="${esc(u.cedula)}" placeholder="Cédula" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px; width:115px;" /></td>
-          ${isSuperAdmin ? `
-            <td>
-              <select id="u_col_${u.id}" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px; max-width:170px;">
-                ${cacheColegios.map(c => `<option value="${c.id}" ${u.institucion_id === c.id ? "selected" : ""}>${esc(c.nombre)}</option>`).join("")}
-              </select>
-            </td>` : ""}
-          <td>
-            <select id="u_rol_${u.id}" style="padding:0.42rem; border:1px solid #cbd5e1; border-radius:6px;">
-              ${isSuperAdmin ? `<option value="superadmin" ${u.rol==='superadmin'?'selected':''}>Super Admin</option>` : ""}
-              <option value="admin" ${u.rol==='admin'?'selected':''}>Administrador</option>
-              <option value="docente" ${u.rol==='docente'?'selected':''}>Docente</option>
-              <option value="estudiante" ${u.rol==='estudiante'?'selected':''}>Estudiante</option>
-              <option value="representante" ${u.rol==='representante'?'selected':''}>Representante</option>
-            </select>
-          </td>
-          <td><button class="btn btn-sm btn-primary" onclick="guardarUsuario('${u.id}')">Guardar</button></td>
-        </tr>
-      `).join("");
-      updateStats();
+      document.getElementById("tbodyCursos").innerHTML = lista.length
+        ? lista.map(c => `
+          <tr>
+            <td><strong>${esc(c.nombre)}</strong></td>
+            <td>${esc(c.paralelo)}</td>
+            <td>${periodoBadge(c.periodo_academico)}</td>
+            <td>${esc(c.jornada)}</td>
+            <td>${esc(c.subniveles?.nombre || "—")}</td>
+            <td>${esc(c.perfiles?.nombre_completo || "Sin asignar")}</td>
+            <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('cursos','${c.id}', loadCursosYMaterias)">Eliminar</button></td>
+          </tr>`).join("")
+        : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No hay cursos registrados para este filtro.</td></tr>`;
     }
 
-    async function guardarUsuario(id) {
-      const payload = {
-        nombre_completo: document.getElementById("u_nom_" + id).value.trim(),
-        cedula: document.getElementById("u_ced_" + id).value.trim(),
-        rol: document.getElementById("u_rol_" + id).value
-      };
-      if (isSuperAdmin) {
-        payload.institucion_id = document.getElementById("u_col_" + id).value;
-      }
-      const { error } = await db.from("perfiles").update(payload).eq("id", id);
-      if (error) { alert(error.message); return; }
-      await loadUsuarios();
-      showToast("✔ Usuario actualizado");
+    function syncCursoDropdowns() {
+      const opts = cacheCursos.length
+        ? `<option value="">-- Sin asignar curso --</option>` +
+          cacheCursos.map(c => `<option value="${c.id}">${esc(c.nombre)} "${esc(c.paralelo)}" • ${esc(c.periodo_academico || "Año Completo")}</option>`).join("")
+        : `<option value="">-- No hay cursos en este ciclo --</option>`;
+
+      document.getElementById("per_curso").innerHTML = opts;
+      document.getElementById("excel_curso_default").innerHTML = opts;
+      document.getElementById("mat_curso").innerHTML = cacheCursos.length
+        ? cacheCursos.map(c => `<option value="${c.id}">${esc(c.nombre)} "${esc(c.paralelo)}" • ${esc(c.periodo_academico || "Año Completo")} (${esc(c.jornada)})</option>`).join("")
+        : `<option value="">Crea primero un curso</option>`;
     }
 
     async function loadCursosYMaterias() {
       if (!activeYearId) {
         cacheCursos = [];
-        document.getElementById("tbodyCursos").innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Crea primero un Año Lectivo.</td></tr>`;
+        renderCursosTable();
+        syncCursoDropdowns();
         document.getElementById("tbodyMaterias").innerHTML = "";
         document.getElementById("statMaterias").textContent = "0";
         updateStats();
@@ -1059,29 +1279,15 @@
         .eq("anio_lectivo_id", activeYearId)
         .order("nombre");
       cacheCursos = cursos || [];
-
-      document.getElementById("tbodyCursos").innerHTML = cacheCursos.length
-        ? cacheCursos.map(c => `
-          <tr>
-            <td><strong>${esc(c.nombre)}</strong></td>
-            <td>${esc(c.paralelo)}</td>
-            <td>${esc(c.jornada)}</td>
-            <td>${esc(c.subniveles?.nombre || "—")}</td>
-            <td>${esc(c.perfiles?.nombre_completo || "Sin asignar")}</td>
-            <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('cursos','${c.id}', loadCursosYMaterias)">Eliminar</button></td>
-          </tr>`).join("")
-        : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Aún no hay cursos en este año lectivo.</td></tr>`;
-
-      document.getElementById("mat_curso").innerHTML = cacheCursos.length
-        ? cacheCursos.map(c => `<option value="${c.id}">${esc(c.nombre)} "${esc(c.paralelo)}" (${esc(c.jornada)})</option>`).join("")
-        : `<option value="">Crea primero un curso</option>`;
+      renderCursosTable();
+      syncCursoDropdowns();
 
       const cursoIds = cacheCursos.map(c => c.id);
       let materias = [];
       if (cursoIds.length > 0) {
         const { data: mats } = await db
           .from("materias")
-          .select("*, areas(nombre, color), cursos(nombre, paralelo), perfiles(nombre_completo)")
+          .select("*, areas(nombre, color), cursos(nombre, paralelo, periodo_academico), perfiles(nombre_completo)")
           .eq("institucion_id", activeSchoolId)
           .in("curso_id", cursoIds)
           .order("nombre");
@@ -1094,23 +1300,27 @@
           <tr>
             <td><strong>${esc(m.nombre)}</strong></td>
             <td>${m.areas ? `<span class="chip-color"><span class="dot" style="background:${esc(m.areas.color)};"></span>${esc(m.areas.nombre)}</span>` : "—"}</td>
-            <td>${esc(m.cursos?.nombre || "")} "${esc(m.cursos?.paralelo || "")}"</td>
+            <td>
+              ${esc(m.cursos?.nombre || "")} "${esc(m.cursos?.paralelo || "")}"<br>
+              ${periodoBadge(m.cursos?.periodo_academico)}
+            </td>
             <td>${esc(m.perfiles?.nombre_completo || "Sin asignar")}</td>
             <td>${m.horas_semanales} h</td>
             <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">Eliminar</button></td>
           </tr>`).join("")
-        : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Aún no hay materias asignadas en este año lectivo.</td></tr>`;
+        : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Aún no hay materias asignadas en este ciclo.</td></tr>`;
 
       updateStats();
     }
 
     document.getElementById("formCurso").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!activeYearId) { alert("Primero crea y selecciona un Año Lectivo."); return; }
+      if (!activeYearId) { alert("Primero crea y selecciona un Año / Periodo Lectivo."); return; }
       const { error } = await db.from("cursos").insert({
         institucion_id: activeSchoolId,
         nombre: document.getElementById("cur_nombre").value.trim(),
         paralelo: document.getElementById("cur_paralelo").value.trim().toUpperCase(),
+        periodo_academico: document.getElementById("cur_periodo").value,
         jornada: document.getElementById("cur_jornada").value,
         anio_lectivo_id: activeYearId,
         subnivel_id: document.getElementById("cur_subnivel").value || null,
@@ -1120,6 +1330,7 @@
       document.getElementById("cur_nombre").value = "";
       document.getElementById("cur_paralelo").value = "";
       await loadCursosYMaterias();
+      renderPersonasTable();
       showToast("✔ Curso creado correctamente");
     });
 
@@ -1141,6 +1352,359 @@
       showToast("✔ Materia asignada al curso");
     });
 
+    // ================= MÓDULO PERSONAS =================
+    async function loadUsuarios() {
+      let query = db.from("perfiles").select("*").order("created_at", { ascending: false });
+      if (!isSuperAdmin) {
+        query = query.eq("institucion_id", activeSchoolId);
+      }
+      const { data } = await query;
+      cacheTodosPerfiles = data || [];
+      cachePerfilesColegio = cacheTodosPerfiles.filter(p => p.institucion_id === activeSchoolId);
+
+      const docentes = cacheTodosPerfiles.filter(p =>
+        (p.institucion_id === activeSchoolId || p.rol === "superadmin") &&
+        ["docente", "admin", "superadmin"].includes(p.rol)
+      );
+      const optsDoc = `<option value="">-- Sin asignar --</option>` + docentes.map(d => `<option value="${d.id}">${esc(d.nombre_completo)}</option>`).join("");
+      document.getElementById("cur_tutor").innerHTML = optsDoc;
+      document.getElementById("mat_docente").innerHTML = optsDoc;
+
+      renderPersonasTable();
+      updateStats();
+    }
+
+    function renderPersonasTable() {
+      const q = normalizeText(document.getElementById("searchPersona")?.value || "");
+      const rolFilter = document.getElementById("filterPersonaRol")?.value || "TODOS";
+
+      const baseList = isSuperAdmin ? cacheTodosPerfiles : cachePerfilesColegio;
+      const listToShow = baseList.filter(u => {
+        if (rolFilter !== "TODOS" && u.rol !== rolFilter) return false;
+        if (!q) return true;
+        return normalizeText(u.nombre_completo).includes(q)
+          || normalizeText(u.cedula).includes(q)
+          || normalizeText(u.correo).includes(q);
+      });
+
+      const cursoOpts = (selectedId) =>
+        `<option value="">-- Sin curso --</option>` +
+        cacheCursos.map(c => `<option value="${c.id}" ${selectedId === c.id ? "selected" : ""}>${esc(c.nombre)} "${esc(c.paralelo)}"</option>`).join("");
+
+      document.getElementById("tbodyUsuarios").innerHTML = listToShow.length
+        ? listToShow.map(u => `
+          <tr>
+            <td>
+              <input type="text" id="u_nom_${u.id}" value="${esc(u.nombre_completo)}" style="padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; width:100%; min-width:160px;" />
+            </td>
+            <td>
+              <input type="text" id="u_ced_${u.id}" value="${esc(u.cedula)}" placeholder="Cédula/Pasaporte" style="padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; width:125px;" /><br>
+              <small style="color:var(--muted);">${esc(u.tipo_documento || "Cédula")}</small>
+            </td>
+            <td>
+              <div style="font-size:0.82rem; font-weight:600;">${esc(u.correo)}</div>
+              <input type="text" id="u_tel_${u.id}" value="${esc(u.telefono || "")}" placeholder="Teléfono" style="padding:0.32rem; border:1px solid #cbd5e1; border-radius:6px; width:125px; margin-top:0.25rem; font-size:0.8rem;" />
+            </td>
+            ${isSuperAdmin ? `
+              <td>
+                <select id="u_col_${u.id}" style="padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; max-width:155px;">
+                  ${cacheColegios.map(c => `<option value="${c.id}" ${u.institucion_id === c.id ? "selected" : ""}>${esc(c.nombre)}</option>`).join("")}
+                </select>
+              </td>` : ""}
+            <td>
+              <select id="u_rol_${u.id}" style="padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px;">
+                ${isSuperAdmin ? `<option value="superadmin" ${u.rol==='superadmin'?'selected':''}>Super Admin</option>` : ""}
+                <option value="admin" ${u.rol==='admin'?'selected':''}>Administrador</option>
+                <option value="docente" ${u.rol==='docente'?'selected':''}>Docente</option>
+                <option value="estudiante" ${u.rol==='estudiante'?'selected':''}>Estudiante</option>
+                <option value="representante" ${u.rol==='representante'?'selected':''}>Representante</option>
+              </select>
+            </td>
+            <td>
+              <select id="u_cur_${u.id}" style="padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; max-width:165px;">
+                ${cursoOpts(u.curso_id)}
+              </select>
+            </td>
+            <td>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary" onclick="guardarUsuario('${u.id}')">Guardar</button>
+                <button class="btn btn-sm btn-gold" title="Restablecer contraseña a su Cédula o Pasaporte" onclick="resetearClave('${u.id}')">🔑 Clave</button>
+              </div>
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="${isSuperAdmin ? 7 : 6}" style="text-align:center; color:var(--muted);">No se encontraron personas con ese filtro.</td></tr>`;
+    }
+
+    document.getElementById("formNuevaPersona").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnCrearPersona");
+      btn.disabled = true;
+      btn.textContent = "Creando usuario...";
+
+      const tipoDoc = document.getElementById("per_tipo_doc").value;
+      let ident = document.getElementById("per_ident").value.trim();
+      if (tipoDoc === "Cédula" && /^\d{9}$/.test(ident)) ident = "0" + ident;
+
+      const { data, error } = await db.rpc("crear_persona_amauta", {
+        p_institucion_id: activeSchoolId,
+        p_nombre: document.getElementById("per_nombre").value.trim(),
+        p_tipo_documento: tipoDoc,
+        p_identificacion: ident,
+        p_correo: document.getElementById("per_correo").value.trim(),
+        p_telefono: document.getElementById("per_telefono").value.trim(),
+        p_rol: document.getElementById("per_rol").value,
+        p_curso_id: document.getElementById("per_curso").value || null
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Crear Persona y Usuario";
+
+      if (error) { alert("Error: " + error.message); return; }
+      if (!data?.ok) { alert(data?.mensaje || "No se pudo crear la persona."); return; }
+
+      e.target.reset();
+      toggleCursoField();
+      await loadUsuarios();
+      showToast(`✔ Usuario creado • Clave inicial: ${data.clave_inicial}`);
+    });
+
+    async function guardarUsuario(id) {
+      const rol = document.getElementById("u_rol_" + id).value;
+      const payload = {
+        nombre_completo: document.getElementById("u_nom_" + id).value.trim(),
+        cedula: document.getElementById("u_ced_" + id).value.trim(),
+        telefono: document.getElementById("u_tel_" + id).value.trim(),
+        rol,
+        curso_id: rol === "estudiante" ? (document.getElementById("u_cur_" + id).value || null) : null
+      };
+      if (isSuperAdmin) {
+        payload.institucion_id = document.getElementById("u_col_" + id).value;
+      }
+      const { error } = await db.from("perfiles").update(payload).eq("id", id);
+      if (error) { alert(error.message); return; }
+      await loadUsuarios();
+      showToast("✔ Datos de la persona actualizados");
+    }
+
+    async function resetearClave(id) {
+      if (!confirm("¿Restablecer la contraseña de esta persona a su número de Cédula o Pasaporte?")) return;
+      const { data, error } = await db.rpc("resetear_clave_persona", { p_user_id: id });
+      if (error) { alert("Error: " + error.message); return; }
+      if (!data?.ok) { alert(data?.mensaje || "No se pudo restablecer la clave."); return; }
+      showToast(`✔ Contraseña restablecida a: ${data.clave}`);
+    }
+
+    // ================= CARGA MASIVA EXCEL =================
+    function descargarPlantillaExcel() {
+      const ejemplo = [
+        {
+          "Nombres y Apellidos": "Ana Sofía Torres Mendoza",
+          "Tipo Documento": "Cédula",
+          "Cedula o Pasaporte": "1723456789",
+          "Correo": "ana.torres@ejemplo.com",
+          "Telefono": "0991112222",
+          "Rol": "Estudiante",
+          "Curso": cacheCursos[0]?.nombre || "1.° de Bachillerato",
+          "Paralelo": cacheCursos[0]?.paralelo || "A"
+        },
+        {
+          "Nombres y Apellidos": "Carlos Eduardo Mora Ruiz",
+          "Tipo Documento": "Pasaporte",
+          "Cedula o Pasaporte": "AB987654",
+          "Correo": "",
+          "Telefono": "0983334444",
+          "Rol": "Docente",
+          "Curso": "",
+          "Paralelo": ""
+        }
+      ];
+      const ws = XLSX.utils.json_to_sheet(ejemplo);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Personas");
+      XLSX.writeFile(wb, "Plantilla_Personas_AmautaDigital.xlsx");
+    }
+
+    function pickField(rowNorm, candidates) {
+      for (const c of candidates) {
+        if (rowNorm[c] !== undefined && String(rowNorm[c]).trim() !== "") {
+          return String(rowNorm[c]).trim();
+        }
+      }
+      return "";
+    }
+
+    function findCursoMatch(cursoTxt, paraleloTxt, defaultId) {
+      if (!cursoTxt) return defaultId || null;
+      const cNorm = normalizeText(cursoTxt);
+      const pNorm = normalizeText(paraleloTxt);
+      const exact = cacheCursos.find(c =>
+        normalizeText(c.nombre) === cNorm && (!pNorm || normalizeText(c.paralelo) === pNorm)
+      );
+      if (exact) return exact.id;
+      const partial = cacheCursos.find(c =>
+        cNorm.includes(normalizeText(c.nombre)) && (!pNorm || normalizeText(c.paralelo) === pNorm)
+      );
+      return partial ? partial.id : (defaultId || null);
+    }
+
+    function leerArchivoExcel(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const wb = XLSX.read(data, { type: "array" });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rawRows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+
+          if (!rawRows.length) {
+            alert("El archivo Excel no contiene filas con datos.");
+            return;
+          }
+
+          const defaultRol = document.getElementById("excel_rol_default").value;
+          const defaultCursoId = document.getElementById("excel_curso_default").value;
+
+          excelRowsParsed = rawRows.map((raw, idx) => {
+            const rowNorm = {};
+            Object.keys(raw).forEach(k => { rowNorm[normalizeText(k)] = raw[k]; });
+
+            let nombre = pickField(rowNorm, ["nombres y apellidos", "apellidos y nombres", "nombre completo", "estudiante", "persona", "nombre"]);
+            if (!nombre) {
+              const ap = pickField(rowNorm, ["apellidos", "apellido"]);
+              const nm = pickField(rowNorm, ["nombres", "nombre"]);
+              nombre = `${ap} ${nm}`.trim();
+            }
+
+            let tipo = pickField(rowNorm, ["tipo documento", "tipo de documento", "tipo", "documento"]);
+            tipo = normalizeText(tipo).includes("pasaporte") ? "Pasaporte" : "Cédula";
+
+            let ident = pickField(rowNorm, [
+              "cedula o pasaporte", "cedula", "pasaporte", "identificacion",
+              "numero de cedula", "nro cedula", "ci", "dni", "numero documento"
+            ]).replace(/\s+/g, "");
+
+            if (tipo === "Cédula" && /^\d{9}$/.test(ident)) {
+              ident = "0" + ident;
+            }
+
+            const correo = pickField(rowNorm, ["correo", "correo electronico", "email", "e-mail", "mail"]);
+            const telefono = pickField(rowNorm, ["telefono", "celular", "whatsapp", "contacto"]);
+            const rolTxt = pickField(rowNorm, ["rol", "perfil", "cargo", "tipo usuario"]) || defaultRol;
+            const cursoTxt = pickField(rowNorm, ["curso", "grado", "nivel"]);
+            const paraleloTxt = pickField(rowNorm, ["paralelo", "seccion", "grupo"]);
+            const cursoId = findCursoMatch(cursoTxt, paraleloTxt, defaultCursoId);
+            const cursoObj = cacheCursos.find(c => c.id === cursoId);
+
+            return {
+              idx: idx + 1,
+              nombre,
+              tipo,
+              ident,
+              correo,
+              telefono,
+              rol: rolTxt,
+              cursoId,
+              cursoLabel: cursoObj ? `${cursoObj.nombre} "${cursoObj.paralelo}"` : "—",
+              estado: (!nombre || ident.length < 5) ? "⚠ Datos incompletos" : "Listo"
+            };
+          });
+
+          document.getElementById("excelPreviewTitle").textContent = `Vista previa (${excelRowsParsed.length} registros detectados)`;
+          document.getElementById("excelStatusMsg").textContent = "Revisa los datos antes de presionar 'Crear Todos los Usuarios'.";
+          document.getElementById("excelProgressWrap").style.display = "none";
+          document.getElementById("excelPreviewBox").style.display = "block";
+          renderExcelPreview();
+        } catch (err) {
+          alert("No se pudo leer el archivo Excel: " + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function renderExcelPreview() {
+      document.getElementById("tbodyExcelPreview").innerHTML = excelRowsParsed.map((r, i) => `
+        <tr>
+          <td>${r.idx}</td>
+          <td><strong>${esc(r.nombre || "—")}</strong></td>
+          <td>${esc(r.tipo)}</td>
+          <td><code>${esc(r.ident || "—")}</code></td>
+          <td>${esc(r.correo || "(Automático)")}</td>
+          <td>${esc(r.rol)}</td>
+          <td>${esc(r.cursoLabel)}</td>
+          <td id="ex_st_${i}" style="font-weight:700; font-size:0.8rem;">${esc(r.estado)}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function procesarImportacionExcel() {
+      if (!excelRowsParsed.length) return;
+      const btn = document.getElementById("btnImportarExcel");
+      btn.disabled = true;
+      btn.textContent = "Importando...";
+
+      const progWrap = document.getElementById("excelProgressWrap");
+      const progFill = document.getElementById("excelProgressFill");
+      const statusMsg = document.getElementById("excelStatusMsg");
+      progWrap.style.display = "block";
+      progFill.style.width = "0%";
+
+      let creados = 0;
+      let omitidos = 0;
+
+      for (let i = 0; i < excelRowsParsed.length; i++) {
+        const r = excelRowsParsed[i];
+        const cell = document.getElementById("ex_st_" + i);
+
+        if (!r.nombre || r.ident.length < 5) {
+          omitidos++;
+          if (cell) cell.innerHTML = `<span style="color:var(--err);">✕ Faltan nombre o cédula</span>`;
+        } else {
+          const { data, error } = await db.rpc("crear_persona_amauta", {
+            p_institucion_id: activeSchoolId,
+            p_nombre: r.nombre,
+            p_tipo_documento: r.tipo,
+            p_identificacion: r.ident,
+            p_correo: r.correo,
+            p_telefono: r.telefono,
+            p_rol: r.rol,
+            p_curso_id: r.cursoId
+          });
+
+          if (error) {
+            omitidos++;
+            if (cell) cell.innerHTML = `<span style="color:var(--err);">✕ ${esc(error.message)}</span>`;
+          } else if (data?.ok) {
+            creados++;
+            if (cell) cell.innerHTML = `<span style="color:var(--ok);">✔ Creado</span>`;
+          } else {
+            omitidos++;
+            if (cell) cell.innerHTML = `<span style="color:#b45309;">⚠ ${esc(data?.mensaje || "Omitido")}</span>`;
+          }
+        }
+
+        const pct = Math.round(((i + 1) / excelRowsParsed.length) * 100);
+        progFill.style.width = pct + "%";
+        statusMsg.textContent = `Procesando ${i + 1} de ${excelRowsParsed.length} • Creados: ${creados} • Omitidos/duplicados: ${omitidos}`;
+      }
+
+      btn.disabled = false;
+      btn.textContent = "🚀 Crear Todos los Usuarios";
+      await loadUsuarios();
+      showToast(`✔ Importación finalizada: ${creados} creados, ${omitidos} omitidos`);
+    }
+
+    function limpiarExcel() {
+      excelRowsParsed = [];
+      const inp = document.getElementById("excelFileInput");
+      if (inp) inp.value = "";
+      const box = document.getElementById("excelPreviewBox");
+      if (box) box.style.display = "none";
+    }
+
     async function eliminarRegistro(tabla, id, callback) {
       if (!confirm("¿Seguro que deseas eliminar este registro?")) return;
       const { error } = await db.from(tabla).delete().eq("id", id);
@@ -1157,7 +1721,7 @@
     function updateStats() {
       document.getElementById("statCursos").textContent = cacheCursos.length;
       document.getElementById("statEstruc").textContent = `${cacheSubniveles.length} / ${cacheAreas.length}`;
-      document.getElementById("statUsuarios").textContent = cachePerfiles.length;
+      document.getElementById("statUsuarios").textContent = cachePerfilesColegio.length;
     }
 
     initPanel();
