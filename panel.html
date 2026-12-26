@@ -132,7 +132,7 @@
     }
     .role-pill.super { background: var(--gold); color: var(--navy); }
 
-    .content { padding: 1.75rem; max-width: 1220px; width: 100%; margin: 0 auto; }
+    .content { padding: 1.75rem; max-width: 1240px; width: 100%; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
 
@@ -191,11 +191,90 @@
     .btn-gold { background: var(--gold); color: var(--navy); }
     .btn-gold:hover { filter: brightness(0.95); }
     .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-hover); }
     .btn-sm { padding: 0.36rem 0.68rem; font-size: 0.76rem; }
     .btn-danger { background: #fee2e2; color: var(--err); }
     .btn-danger:hover { background: #fecaca; }
     .btn-ok { background: #dcfce7; color: var(--ok); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .link-course {
+      background: none; border: none; padding: 0;
+      color: var(--burgundy); font-weight: 700; font-size: 0.92rem;
+      font-family: inherit; cursor: pointer; text-align: left;
+      text-decoration: underline; text-decoration-color: rgba(107,17,36,0.3);
+      text-underline-offset: 3px;
+    }
+    .link-course:hover { color: var(--navy); text-decoration-color: var(--navy); }
+
+    /* Pantalla Actualizar Curso */
+    .breadcrumb-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.3rem;
+    }
+    .breadcrumb-left { display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; }
+    .breadcrumb-left h1 { color: var(--burgundy); font-size: 1.55rem; }
+    .breadcrumb-trail { font-size: 0.86rem; color: var(--muted); }
+    .breadcrumb-trail button {
+      background: none; border: none; color: var(--navy);
+      font-weight: 600; cursor: pointer; font-family: inherit; font-size: 0.86rem;
+    }
+    .breadcrumb-trail button:hover { text-decoration: underline; color: var(--burgundy); }
+
+    .course-detail-layout {
+      display: grid; grid-template-columns: 230px 1fr; gap: 1.5rem;
+      align-items: start;
+    }
+    .course-side-summary {
+      padding: 1.2rem 1rem; border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .course-side-summary h2 {
+      font-size: 1.2rem; color: var(--navy); margin-bottom: 0.35rem; line-height: 1.3;
+    }
+    .course-side-summary .sub-lbl {
+      font-size: 0.84rem; color: var(--muted); margin-bottom: 0.85rem; display: block;
+    }
+    .course-mini-stats {
+      margin-top: 1.1rem; display: grid; gap: 0.55rem; text-align: left;
+    }
+    .mini-stat-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.45rem 0.7rem; font-size: 0.8rem;
+    }
+    .mini-stat-row strong { color: var(--navy); font-size: 0.9rem; }
+
+    .course-actions-bar {
+      display: flex; justify-content: center; gap: 0.8rem;
+      flex-wrap: wrap; margin-top: 1.2rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .order-cell { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .order-num {
+      width: 34px; text-align: center; font-weight: 700;
+      padding: 0.25rem; border: 1px solid #cbd5e1; border-radius: 6px;
+      background: #f8fafc; font-size: 0.82rem;
+    }
+    .order-arrows { display: flex; flex-direction: column; gap: 2px; }
+    .btn-arrow {
+      border: none; background: transparent; cursor: pointer;
+      font-size: 0.68rem; line-height: 1; padding: 1px 3px;
+      color: var(--gold); font-weight: 800;
+    }
+    .btn-arrow:hover { color: var(--burgundy); }
+    .btn-arrow:disabled { opacity: 0.25; cursor: default; }
+
+    .inline-input {
+      padding: 0.38rem 0.55rem; border: 1px solid #cbd5e1;
+      border-radius: 6px; font-size: 0.83rem; font-family: inherit;
+      background: #ffffff;
+    }
+    .inline-input:focus { outline: none; border-color: var(--burgundy); }
+    .check-big {
+      width: 19px; height: 19px; accent-color: var(--burgundy); cursor: pointer;
+    }
 
     .badge-period {
       display: inline-block; padding: 0.22rem 0.6rem; border-radius: 99px;
@@ -289,6 +368,8 @@
       .sidebar.open { transform: translateX(0); }
       .main { margin-left: 0; }
       .menu-toggle { display: inline-block; }
+      .course-detail-layout { grid-template-columns: 1fr; }
+      .course-side-summary { border-right: none; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -561,7 +642,7 @@
       <section id="view-cursos" class="view">
         <div class="page-head">
           <h1>Cursos y Paralelos</h1>
-          <p>Asigna cada curso o grupo al ciclo seleccionado y especifica si corresponde al Primer Periodo, Segundo Periodo o Año Completo.</p>
+          <p>Haz clic sobre el nombre de cualquier curso o en el botón <strong>Editar</strong> para actualizar sus datos y gestionar sus materias directamente.</p>
         </div>
         <div class="card">
           <h3>Registrar Curso / Paralelo</h3>
@@ -606,18 +687,195 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Curso</th><th>Paralelo</th><th>Periodo</th><th>Jornada</th><th>Subnivel</th><th>Tutor</th><th></th></tr></thead>
+              <thead><tr><th>Curso (clic para abrir)</th><th>Paralelo</th><th>Periodo</th><th>Jornada</th><th>Subnivel</th><th>Tutor</th><th>Materias</th><th style="text-align:right;">Acciones</th></tr></thead>
               <tbody id="tbodyCursos"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- VISTA 6: MATERIAS Y DOCENTES -->
+      <!-- VISTA 5B: ACTUALIZAR CURSO Y SUS MATERIAS -->
+      <section id="view-curso-detalle" class="view">
+        <div class="breadcrumb-bar">
+          <div class="breadcrumb-left">
+            <h1>Actualizar Curso</h1>
+            <div class="breadcrumb-trail">
+              <button type="button" onclick="goTab('inicio')">Inicio</button> /
+              <button type="button" onclick="goTab('cursos')">Cursos</button> /
+              <strong>Editar</strong>
+            </div>
+          </div>
+          <button type="button" class="btn btn-navy btn-sm" onclick="goTab('cursos')">← Volver a Cursos</button>
+        </div>
+
+        <div class="card">
+          <div class="course-detail-layout">
+            <!-- Resumen Lateral Izquierdo -->
+            <div class="course-side-summary">
+              <h2 id="det_titulo">Curso</h2>
+              <span class="sub-lbl" id="det_subnivel_lbl">Sin subnivel</span>
+              <div id="det_periodo_badge"></div>
+
+              <div class="course-mini-stats">
+                <div class="mini-stat-row"><span>Materias asignadas</span><strong id="det_count_mat">0</strong></div>
+                <div class="mini-stat-row"><span>Estudiantes</span><strong id="det_count_est">0</strong></div>
+              </div>
+            </div>
+
+            <!-- Formulario de Datos del Curso -->
+            <form id="formEditarCurso">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Año / Ciclo Lectivo</label>
+                  <select id="ed_cur_anio"></select>
+                </div>
+                <div class="form-group">
+                  <label>Subnivel de educación</label>
+                  <select id="ed_cur_subnivel" onchange="actualizarResumenDetalle()"></select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Curso *</label>
+                  <input type="text" id="ed_cur_nombre" required oninput="actualizarResumenDetalle()" />
+                </div>
+                <div class="form-group">
+                  <label>Paralelo *</label>
+                  <input type="text" id="ed_cur_paralelo" required oninput="actualizarResumenDetalle()" />
+                </div>
+                <div class="form-group">
+                  <label>Jornada</label>
+                  <select id="ed_cur_jornada">
+                    <option value="Matutina">Matutina</option>
+                    <option value="Vespertina">Vespertina</option>
+                    <option value="Nocturna">Nocturna</option>
+                    <option value="Intensiva / Sábados">Intensiva / Sábados</option>
+                    <option value="Virtual">Virtual</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Periodo al que pertenece</label>
+                  <select id="ed_cur_periodo" onchange="actualizarResumenDetalle()">
+                    <option value="Primer Periodo">Primer Periodo</option>
+                    <option value="Segundo Periodo">Segundo Periodo</option>
+                    <option value="Año Completo">Año Completo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Tutor(a)</label>
+                  <select id="ed_cur_tutor"></select>
+                </div>
+                <div class="form-group">
+                  <label>Especialidad</label>
+                  <input type="text" id="ed_cur_especialidad" placeholder="Ej. Ciencias / Diseño de Modas / Ingreso UCE" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Orden</label>
+                  <input type="number" id="ed_cur_orden" min="1" value="1" />
+                </div>
+                <div class="form-group">
+                  <label>Abreviatura</label>
+                  <input type="text" id="ed_cur_abreviatura" placeholder="Ej. 1BGU-A" />
+                </div>
+                <div class="form-group">
+                  <label>Capacidad</label>
+                  <input type="number" id="ed_cur_capacidad" min="0" value="0" />
+                </div>
+                <div class="form-group">
+                  <label>Orden de lista de estudiantes</label>
+                  <select id="ed_cur_orden_est">
+                    <option value="Alfabético">Alfabético</option>
+                    <option value="Por Matrícula">Por Matrícula</option>
+                    <option value="Por Cédula">Por Cédula</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Curso Ministerio</label>
+                  <input type="text" id="ed_cur_ministerio" placeholder="Ej. PRIMERO DE BACHILLERATO GENERAL UNIFICADO" />
+                </div>
+                <div class="form-group">
+                  <label>Promover a</label>
+                  <input type="text" id="ed_cur_promover" placeholder="Ej. SEGUNDO DE BACHILLERATO GENERAL UNIFICADO" />
+                </div>
+                <div class="form-group">
+                  <label>Nombre del curso para reporte</label>
+                  <input type="text" id="ed_cur_reporte" placeholder="Opcional para boletas y actas" />
+                </div>
+              </div>
+
+              <div class="course-actions-bar">
+                <button type="submit" class="btn btn-primary" onclick="cursoSaveMode='stay'">💾 Guardar</button>
+                <button type="submit" class="btn btn-gold" onclick="cursoSaveMode='exit'">💾 Guardar y Salir</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SECCIÓN INFERIOR: MATERIAS DEL CURSO -->
+        <div class="card">
+          <div class="card-head-row">
+            <h3>Materias del Curso</h3>
+            <span style="font-size:0.8rem; color:var(--muted);">Los cambios de docente, orden, promedio o visibilidad se guardan al instante.</span>
+          </div>
+
+          <form id="formMateriaCurso" class="form-grid" style="align-items:end; background:#f8fafc; padding:1rem; border-radius:10px; border:1px solid var(--border); margin-bottom:1.1rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Agregar Materia *</label>
+              <input type="text" id="mc_nombre" list="datalistMateriasExistentes" placeholder="Escribe o selecciona una materia..." required />
+              <datalist id="datalistMateriasExistentes"></datalist>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Área</label>
+              <select id="mc_area"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Docente Asignado</label>
+              <select id="mc_docente"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Horas / semana</label>
+              <input type="number" id="mc_horas" value="4" min="1" max="25" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <button type="submit" class="btn btn-primary" style="width:100%;">+ Agregar Materia</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:92px;">Orden</th>
+                  <th style="min-width:210px;">Materia y Área</th>
+                  <th style="width:165px;">MINEDUC</th>
+                  <th style="width:85px; text-align:center;">Aporta Promedio</th>
+                  <th style="min-width:190px;">Docente Asignado</th>
+                  <th style="width:76px;">Horas</th>
+                  <th style="width:80px;">Visible</th>
+                  <th style="width:75px; text-align:right;">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyMateriasCurso"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 6: MATERIAS Y DOCENTES (VISTA GLOBAL) -->
       <section id="view-materias" class="view">
         <div class="page-head">
           <h1>Materias y Asignación Docente</h1>
-          <p>Cada materia asignada generará automáticamente su Aula Virtual en la Fase 2.</p>
+          <p>Vista general del distributivo del ciclo. También puedes editar materias directamente haciendo clic en cada curso.</p>
         </div>
         <div class="card" id="cardFormMateria">
           <h3 id="matFormTitle">Asignar Materia a Curso</h3>
@@ -823,6 +1081,8 @@
     let cacheCursos = [];
     let cacheMaterias = [];
     let editingMateriaId = null;
+    let editingCourseId = null;
+    let cursoSaveMode = "stay";
     let cacheTodosPerfiles = [];
     let cachePerfilesColegio = [];
     let excelRowsParsed = [];
@@ -884,10 +1144,11 @@
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.style.display = "none", 3500);
+      window._toastTimer = setTimeout(() => t.style.display = "none", 3200);
     }
 
     function showView(name, btn) {
+      if (name !== "curso-detalle") editingCourseId = null;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + name).classList.add("active");
       document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
@@ -903,6 +1164,13 @@
     async function logout() {
       await db.auth.signOut();
       window.location.href = "index.html";
+    }
+
+    function getDocentesActivos() {
+      return cacheTodosPerfiles.filter(p =>
+        (p.institucion_id === activeSchoolId || p.rol === "superadmin") &&
+        ["docente", "admin", "superadmin"].includes(p.rol)
+      );
     }
 
     async function initPanel() {
@@ -1020,6 +1288,7 @@
     async function seleccionarColegio(id) {
       activeSchoolId = id;
       document.getElementById("globalSchoolSelect").value = id;
+      editingCourseId = null;
       cancelarEdicionMateria();
       await loadSchoolWorkspace();
       goTab("inicio");
@@ -1036,8 +1305,12 @@
     async function onSchoolChange() {
       activeSchoolId = document.getElementById("globalSchoolSelect").value;
       activeYearId = null;
+      editingCourseId = null;
       cancelarEdicionMateria();
       limpiarExcel();
+      if (document.getElementById("view-curso-detalle").classList.contains("active")) {
+        goTab("cursos");
+      }
       await loadSchoolWorkspace();
     }
 
@@ -1238,6 +1511,11 @@
         });
       }
 
+      const edAnio = document.getElementById("ed_cur_anio");
+      if (edAnio) {
+        edAnio.innerHTML = cacheAnios.map(a => `<option value="${a.id}">${esc(a.nombre)}</option>`).join("");
+      }
+
       const anioActual = cacheAnios.find(a => a.id === activeYearId);
       if (anioActual && anioActual.periodo_seleccionado) {
         const curPer = document.getElementById("cur_periodo");
@@ -1280,6 +1558,7 @@
       await db.from("anios_lectivos").update({ activo: false }).eq("institucion_id", activeSchoolId).neq("id", id);
       await db.from("anios_lectivos").update({ activo: true }).eq("id", id);
       activeYearId = id;
+      editingCourseId = null;
       cancelarEdicionMateria();
       await loadAnios();
       await loadCursosYMaterias();
@@ -1288,7 +1567,11 @@
 
     async function onYearChange() {
       activeYearId = document.getElementById("globalYearSelect").value;
+      editingCourseId = null;
       cancelarEdicionMateria();
+      if (document.getElementById("view-curso-detalle").classList.contains("active")) {
+        goTab("cursos");
+      }
       const anioActual = cacheAnios.find(a => a.id === activeYearId);
       if (anioActual && anioActual.periodo_seleccionado) {
         document.getElementById("cur_periodo").value = anioActual.periodo_seleccionado;
@@ -1311,9 +1594,11 @@
           <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('subniveles','${s.id}', loadSubniveles)">✕</button></td>
         </tr>
       `).join("");
-      document.getElementById("cur_subnivel").innerHTML =
-        `<option value="">-- Seleccionar --</option>` +
+
+      const subOpts = `<option value="">-- Seleccionar --</option>` +
         cacheSubniveles.map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join("");
+      document.getElementById("cur_subnivel").innerHTML = subOpts;
+      document.getElementById("ed_cur_subnivel").innerHTML = subOpts;
       updateStats();
     }
 
@@ -1343,9 +1628,12 @@
           <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('areas','${a.id}', loadAreas)">✕</button></td>
         </tr>
       `).join("");
-      document.getElementById("mat_area").innerHTML =
-        `<option value="">-- Seleccionar --</option>` +
+
+      const areaOpts = `<option value="">-- Seleccionar --</option>` +
         cacheAreas.map(a => `<option value="${a.id}">${esc(a.nombre)}</option>`).join("");
+      document.getElementById("mat_area").innerHTML = areaOpts;
+      document.getElementById("mc_area").innerHTML = areaOpts;
+      if (editingCourseId) renderMateriasDelCurso();
       updateStats();
     }
 
@@ -1362,6 +1650,7 @@
       showToast("✔ Área agregada");
     });
 
+    // ================= CURSOS Y PANTALLA ACTUALIZAR CURSO =================
     function renderCursosTable() {
       const filtro = document.getElementById("filterCursoPeriodo").value;
       const lista = filtro === "TODOS"
@@ -1372,18 +1661,251 @@
         ? lista.map(c => {
             const sub = cacheSubniveles.find(s => s.id === c.subnivel_id);
             const tutor = cacheTodosPerfiles.find(p => p.id === c.tutor_id);
+            const matCount = cacheMaterias.filter(m => m.curso_id === c.id).length;
             return `
               <tr>
-                <td><strong>${esc(c.nombre)}</strong></td>
-                <td>${esc(c.paralelo)}</td>
+                <td>
+                  <button type="button" class="link-course" onclick="abrirEditarCurso('${c.id}')">${esc(c.nombre)}</button>
+                </td>
+                <td><strong>${esc(c.paralelo)}</strong></td>
                 <td>${periodoBadge(c.periodo_academico)}</td>
                 <td>${esc(c.jornada)}</td>
                 <td>${esc(sub?.nombre || "—")}</td>
                 <td>${esc(tutor?.nombre_completo || "Sin asignar")}</td>
-                <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('cursos','${c.id}', loadCursosYMaterias)">Eliminar</button></td>
+                <td><span class="badge-period">${matCount} mat.</span></td>
+                <td style="text-align:right; white-space:nowrap;">
+                  <button class="btn btn-sm btn-gold" onclick="abrirEditarCurso('${c.id}')">Editar</button>
+                  <button class="btn btn-sm btn-danger" onclick="eliminarRegistro('cursos','${c.id}', loadCursosYMaterias)">Eliminar</button>
+                </td>
               </tr>`;
           }).join("")
-        : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No hay cursos registrados para este filtro.</td></tr>`;
+        : `<tr><td colspan="8" style="text-align:center; color:var(--muted);">No hay cursos registrados para este filtro.</td></tr>`;
+    }
+
+    function abrirEditarCurso(cursoId) {
+      const c = cacheCursos.find(item => item.id === cursoId);
+      if (!c) return;
+      editingCourseId = c.id;
+
+      document.getElementById("ed_cur_anio").value = c.anio_lectivo_id || activeYearId || "";
+      document.getElementById("ed_cur_subnivel").value = c.subnivel_id || "";
+      document.getElementById("ed_cur_nombre").value = c.nombre || "";
+      document.getElementById("ed_cur_paralelo").value = c.paralelo || "";
+      document.getElementById("ed_cur_jornada").value = c.jornada || "Matutina";
+      document.getElementById("ed_cur_periodo").value = c.periodo_academico || "Año Completo";
+      document.getElementById("ed_cur_tutor").value = c.tutor_id || "";
+      document.getElementById("ed_cur_especialidad").value = c.especialidad || "";
+      document.getElementById("ed_cur_orden").value = c.orden ?? 1;
+      document.getElementById("ed_cur_abreviatura").value = c.abreviatura || "";
+      document.getElementById("ed_cur_capacidad").value = c.capacidad ?? 0;
+      document.getElementById("ed_cur_orden_est").value = c.orden_estudiantes || "Alfabético";
+      document.getElementById("ed_cur_ministerio").value = c.curso_ministerio || "";
+      document.getElementById("ed_cur_promover").value = c.promover_a || "";
+      document.getElementById("ed_cur_reporte").value = c.nombre_reporte || "";
+
+      actualizarResumenDetalle();
+      renderMateriasDelCurso();
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-curso-detalle").classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      const curNav = document.querySelector(".nav-item[onclick*=\"'cursos'\"]");
+      if (curNav) curNav.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function actualizarResumenDetalle() {
+      const nom = document.getElementById("ed_cur_nombre").value.trim() || "Curso";
+      const par = document.getElementById("ed_cur_paralelo").value.trim().toUpperCase();
+      const subId = document.getElementById("ed_cur_subnivel").value;
+      const sub = cacheSubniveles.find(s => s.id === subId);
+      const per = document.getElementById("ed_cur_periodo").value;
+
+      document.getElementById("det_titulo").textContent = par ? `${nom} ${par}` : nom;
+      document.getElementById("det_subnivel_lbl").textContent = sub ? sub.nombre : "Sin subnivel asignado";
+      document.getElementById("det_periodo_badge").innerHTML = periodoBadge(per);
+
+      const matCount = cacheMaterias.filter(m => m.curso_id === editingCourseId).length;
+      const estCount = cachePerfilesColegio.filter(p => p.rol === "estudiante" && p.curso_id === editingCourseId).length;
+      document.getElementById("det_count_mat").textContent = matCount;
+      document.getElementById("det_count_est").textContent = estCount;
+    }
+
+    document.getElementById("formEditarCurso").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingCourseId) return;
+
+      const payload = {
+        anio_lectivo_id: document.getElementById("ed_cur_anio").value || activeYearId,
+        subnivel_id: document.getElementById("ed_cur_subnivel").value || null,
+        nombre: document.getElementById("ed_cur_nombre").value.trim(),
+        paralelo: document.getElementById("ed_cur_paralelo").value.trim().toUpperCase(),
+        jornada: document.getElementById("ed_cur_jornada").value,
+        periodo_academico: document.getElementById("ed_cur_periodo").value,
+        tutor_id: document.getElementById("ed_cur_tutor").value || null,
+        especialidad: document.getElementById("ed_cur_especialidad").value.trim(),
+        orden: parseInt(document.getElementById("ed_cur_orden").value, 10) || 1,
+        abreviatura: document.getElementById("ed_cur_abreviatura").value.trim(),
+        capacidad: parseInt(document.getElementById("ed_cur_capacidad").value, 10) || 0,
+        orden_estudiantes: document.getElementById("ed_cur_orden_est").value,
+        curso_ministerio: document.getElementById("ed_cur_ministerio").value.trim(),
+        promover_a: document.getElementById("ed_cur_promover").value.trim(),
+        nombre_reporte: document.getElementById("ed_cur_reporte").value.trim()
+      };
+
+      const { error } = await db.from("cursos").update(payload).eq("id", editingCourseId);
+      if (error) { alert("No se pudo actualizar el curso: " + error.message); return; }
+
+      await loadCursosYMaterias();
+      renderPersonasTable();
+      showToast("✔ Curso actualizado correctamente");
+
+      if (cursoSaveMode === "exit") {
+        goTab("cursos");
+      } else {
+        actualizarResumenDetalle();
+      }
+    });
+
+    function getMateriasDeCursoOrdenadas(cursoId) {
+      return cacheMaterias
+        .filter(m => m.curso_id === cursoId)
+        .sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || String(a.nombre || "").localeCompare(String(b.nombre || "")));
+    }
+
+    function renderMateriasDelCurso() {
+      if (!editingCourseId) return;
+      const lista = getMateriasDeCursoOrdenadas(editingCourseId);
+      const docentes = getDocentesActivos();
+
+      // Sugerencias de nombres de materias ya existentes en el colegio
+      const nombresUnicos = [...new Set(cacheMaterias.map(m => m.nombre).filter(Boolean))];
+      document.getElementById("datalistMateriasExistentes").innerHTML =
+        nombresUnicos.map(n => `<option value="${esc(n)}">`).join("");
+
+      const docOpts = (selId) =>
+        `<option value="">-- Sin asignar --</option>` +
+        docentes.map(d => `<option value="${d.id}" ${selId === d.id ? "selected" : ""}>${esc(d.nombre_completo)}</option>`).join("");
+
+      const areaOpts = (selId) =>
+        `<option value="">-- Sin área --</option>` +
+        cacheAreas.map(a => `<option value="${a.id}" ${selId === a.id ? "selected" : ""}>${esc(a.nombre)}</option>`).join("");
+
+      document.getElementById("tbodyMateriasCurso").innerHTML = lista.length
+        ? lista.map((m, idx) => `
+          <tr>
+            <td>
+              <div class="order-cell">
+                <input type="number" class="order-num" value="${m.orden ?? (idx + 1)}" min="1" onchange="actualizarCampoMateria('${m.id}', 'orden', parseInt(this.value,10) || 1, true)" />
+                <div class="order-arrows">
+                  <button type="button" class="btn-arrow" ${idx === 0 ? "disabled" : ""} onclick="moverOrdenMateria('${m.id}', -1)" title="Subir">▲</button>
+                  <button type="button" class="btn-arrow" ${idx === lista.length - 1 ? "disabled" : ""} onclick="moverOrdenMateria('${m.id}', 1)" title="Bajar">▼</button>
+                </div>
+              </div>
+            </td>
+            <td>
+              <input type="text" class="inline-input" style="width:100%; font-weight:700; margin-bottom:0.3rem;" value="${esc(m.nombre)}" onchange="actualizarCampoMateria('${m.id}', 'nombre', this.value.trim())" />
+              <select class="inline-input" style="width:100%; font-size:0.78rem; color:var(--muted);" onchange="actualizarCampoMateria('${m.id}', 'area_id', this.value || null)">
+                ${areaOpts(m.area_id)}
+              </select>
+            </td>
+            <td>
+              <select class="inline-input" style="width:100%;" onchange="actualizarCampoMateria('${m.id}', 'mineduc', this.value)">
+                <option value="APORTA PROMEDIO" ${(m.mineduc || 'APORTA PROMEDIO') === 'APORTA PROMEDIO' ? 'selected' : ''}>APORTA PROMEDIO</option>
+                <option value="NINGUNA" ${m.mineduc === 'NINGUNA' ? 'selected' : ''}>NINGUNA</option>
+                <option value="CUALITATIVA" ${m.mineduc === 'CUALITATIVA' ? 'selected' : ''}>CUALITATIVA</option>
+              </select>
+            </td>
+            <td style="text-align:center;">
+              <input type="checkbox" class="check-big" ${m.aporta_promedio !== false ? "checked" : ""} onchange="actualizarCampoMateria('${m.id}', 'aporta_promedio', this.checked)" />
+            </td>
+            <td>
+              <select class="inline-input" style="width:100%;" onchange="actualizarCampoMateria('${m.id}', 'docente_id', this.value || null)">
+                ${docOpts(m.docente_id)}
+              </select>
+            </td>
+            <td>
+              <input type="number" class="inline-input" style="width:62px;" min="1" max="25" value="${m.horas_semanales ?? 4}" onchange="actualizarCampoMateria('${m.id}', 'horas_semanales', parseInt(this.value,10) || 1)" />
+            </td>
+            <td>
+              <select class="inline-input" style="width:64px;" onchange="actualizarCampoMateria('${m.id}', 'visible', this.value === 'true')">
+                <option value="true" ${m.visible !== false ? 'selected' : ''}>SI</option>
+                <option value="false" ${m.visible === false ? 'selected' : ''}>NO</option>
+              </select>
+            </td>
+            <td style="text-align:right;">
+              <button type="button" class="btn btn-sm btn-danger" title="Quitar materia del curso" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">🗑️</button>
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:1.4rem;">Este curso aún no tiene materias. Agrega la primera usando el formulario de arriba.</td></tr>`;
+
+      actualizarResumenDetalle();
+    }
+
+    document.getElementById("formMateriaCurso").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingCourseId) return;
+
+      const nombre = document.getElementById("mc_nombre").value.trim();
+      if (!nombre) return;
+
+      const actuales = getMateriasDeCursoOrdenadas(editingCourseId);
+      const nextOrden = actuales.length ? Math.max(...actuales.map((x, i) => x.orden ?? (i + 1))) + 1 : 1;
+
+      const { error } = await db.from("materias").insert({
+        institucion_id: activeSchoolId,
+        curso_id: editingCourseId,
+        nombre,
+        area_id: document.getElementById("mc_area").value || null,
+        docente_id: document.getElementById("mc_docente").value || null,
+        horas_semanales: parseInt(document.getElementById("mc_horas").value, 10) || 4,
+        orden: nextOrden,
+        aporta_promedio: true,
+        visible: true,
+        mineduc: "APORTA PROMEDIO"
+      });
+
+      if (error) { alert("No se pudo agregar la materia: " + error.message); return; }
+      document.getElementById("mc_nombre").value = "";
+      document.getElementById("mc_nombre").focus();
+      await loadCursosYMaterias();
+      showToast("✔ Materia agregada al curso");
+    });
+
+    async function actualizarCampoMateria(id, campo, valor, reordenar = false) {
+      if (campo === "nombre" && !valor) {
+        alert("El nombre de la materia no puede quedar vacío.");
+        renderMateriasDelCurso();
+        return;
+      }
+      const { error } = await db.from("materias").update({ [campo]: valor }).eq("id", id);
+      if (error) { alert("Error al guardar: " + error.message); return; }
+
+      const item = cacheMaterias.find(m => m.id === id);
+      if (item) item[campo] = valor;
+      renderMateriasTable();
+      if (reordenar) renderMateriasDelCurso();
+      showToast("✔ Materia actualizada");
+    }
+
+    async function moverOrdenMateria(id, delta) {
+      const lista = getMateriasDeCursoOrdenadas(editingCourseId);
+      const idx = lista.findIndex(m => m.id === id);
+      const targetIdx = idx + delta;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= lista.length) return;
+
+      const reordered = [...lista];
+      const [moved] = reordered.splice(idx, 1);
+      reordered.splice(targetIdx, 0, moved);
+
+      const updates = reordered.map((m, i) => {
+        m.orden = i + 1;
+        return db.from("materias").update({ orden: i + 1 }).eq("id", m.id);
+      });
+      await Promise.all(updates);
+      renderMateriasDelCurso();
+      showToast("✔ Orden actualizado");
     }
 
     function syncCursoDropdowns() {
@@ -1411,8 +1933,9 @@
                 <td><strong>${esc(m.nombre)}</strong></td>
                 <td>${area ? `<span class="chip-color"><span class="dot" style="background:${esc(area.color)};"></span>${esc(area.nombre)}</span>` : "—"}</td>
                 <td>
-                  ${esc(curso?.nombre || "")} "${esc(curso?.paralelo || "")}"<br>
-                  ${periodoBadge(curso?.periodo_academico)}
+                  ${curso
+                    ? `<button type="button" class="link-course" onclick="abrirEditarCurso('${curso.id}')">${esc(curso.nombre)} "${esc(curso.paralelo)}"</button><br>${periodoBadge(curso.periodo_academico)}`
+                    : "—"}
                 </td>
                 <td>${esc(docente?.nombre_completo || "Sin asignar")}</td>
                 <td>${m.horas_semanales} h</td>
@@ -1478,7 +2001,8 @@
         .select("*")
         .eq("institucion_id", activeSchoolId)
         .eq("anio_lectivo_id", activeYearId)
-        .order("nombre");
+        .order("orden", { ascending: true })
+        .order("nombre", { ascending: true });
 
       if (curErr) {
         console.error("Error al cargar cursos:", curErr);
@@ -1487,7 +2011,6 @@
       }
 
       cacheCursos = cursos || [];
-      renderCursosTable();
       syncCursoDropdowns();
 
       const cursoIds = cacheCursos.map(c => c.id);
@@ -1498,13 +2021,16 @@
           .select("*")
           .eq("institucion_id", activeSchoolId)
           .in("curso_id", cursoIds)
-          .order("nombre");
+          .order("orden", { ascending: true })
+          .order("nombre", { ascending: true });
         if (matErr) console.error("Error al cargar materias:", matErr);
         materias = mats || [];
       }
 
       cacheMaterias = materias;
+      renderCursosTable();
       renderMateriasTable();
+      if (editingCourseId) renderMateriasDelCurso();
       updateStats();
     }
 
@@ -1512,6 +2038,7 @@
       e.preventDefault();
       if (!activeYearId) { alert("Primero crea y selecciona un Año / Periodo Lectivo."); return; }
       const periodoCreado = document.getElementById("cur_periodo").value;
+      const nextOrden = cacheCursos.length + 1;
       const { error } = await db.from("cursos").insert({
         institucion_id: activeSchoolId,
         nombre: document.getElementById("cur_nombre").value.trim(),
@@ -1520,7 +2047,8 @@
         jornada: document.getElementById("cur_jornada").value,
         anio_lectivo_id: activeYearId,
         subnivel_id: document.getElementById("cur_subnivel").value || null,
-        tutor_id: document.getElementById("cur_tutor").value || null
+        tutor_id: document.getElementById("cur_tutor").value || null,
+        orden: nextOrden
       });
       if (error) { alert(error.message); return; }
 
@@ -1556,8 +2084,14 @@
         await loadCursosYMaterias();
         showToast("✔ Materia actualizada correctamente");
       } else {
+        const actuales = getMateriasDeCursoOrdenadas(cursoId);
+        const nextOrden = actuales.length ? Math.max(...actuales.map((x, i) => x.orden ?? (i + 1))) + 1 : 1;
         const { error } = await db.from("materias").insert({
           institucion_id: activeSchoolId,
+          orden: nextOrden,
+          aporta_promedio: true,
+          visible: true,
+          mineduc: "APORTA PROMEDIO",
           ...payload
         });
         if (error) { alert(error.message); return; }
@@ -1577,17 +2111,17 @@
       cacheTodosPerfiles = data || [];
       cachePerfilesColegio = cacheTodosPerfiles.filter(p => p.institucion_id === activeSchoolId);
 
-      const docentes = cacheTodosPerfiles.filter(p =>
-        (p.institucion_id === activeSchoolId || p.rol === "superadmin") &&
-        ["docente", "admin", "superadmin"].includes(p.rol)
-      );
+      const docentes = getDocentesActivos();
       const optsDoc = `<option value="">-- Sin asignar --</option>` + docentes.map(d => `<option value="${d.id}">${esc(d.nombre_completo)}</option>`).join("");
       document.getElementById("cur_tutor").innerHTML = optsDoc;
+      document.getElementById("ed_cur_tutor").innerHTML = optsDoc;
       document.getElementById("mat_docente").innerHTML = optsDoc;
+      document.getElementById("mc_docente").innerHTML = optsDoc;
 
       renderPersonasTable();
       if (cacheCursos.length) renderCursosTable();
       if (cacheMaterias.length) renderMateriasTable();
+      if (editingCourseId) renderMateriasDelCurso();
       updateStats();
     }
 
@@ -1927,6 +2461,7 @@
       const { error } = await db.from(tabla).delete().eq("id", id);
       if (error) { alert("No se pudo eliminar: " + error.message); return; }
       if (tabla === "materias" && editingMateriaId === id) cancelarEdicionMateria();
+      if (tabla === "cursos" && editingCourseId === id) goTab("cursos");
       await callback();
       showToast("✔ Registro eliminado");
     }
