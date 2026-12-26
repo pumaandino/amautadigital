@@ -159,6 +159,10 @@
       border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(11,25,48,0.04);
       margin-bottom: 1.4rem;
     }
+    .card.editing-card {
+      border: 2px solid var(--gold);
+      background: #fffdf6;
+    }
     .card h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 1rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border); }
     .card-head-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -615,22 +619,27 @@
           <h1>Materias y Asignación Docente</h1>
           <p>Cada materia asignada generará automáticamente su Aula Virtual en la Fase 2.</p>
         </div>
-        <div class="card">
-          <h3>Asignar Materia a Curso</h3>
+        <div class="card" id="cardFormMateria">
+          <h3 id="matFormTitle">Asignar Materia a Curso</h3>
           <form id="formMateria" class="form-grid" style="align-items:end;">
             <div class="form-group"><label>Nombre de la Materia *</label><input type="text" id="mat_nombre" placeholder="Ej. Física" required /></div>
             <div class="form-group"><label>Área</label><select id="mat_area"></select></div>
             <div class="form-group"><label>Curso / Paralelo *</label><select id="mat_curso" required></select></div>
             <div class="form-group"><label>Docente Responsable</label><select id="mat_docente"></select></div>
             <div class="form-group"><label>Horas/semana</label><input type="number" id="mat_horas" value="4" min="1" max="20" /></div>
-            <div class="form-group"><button type="submit" class="btn btn-primary" style="width:100%;">Asignar Materia</button></div>
+            <div class="form-group">
+              <div style="display:flex; gap:0.5rem;">
+                <button type="submit" id="btnGuardarMateria" class="btn btn-primary" style="flex:1;">Asignar Materia</button>
+                <button type="button" id="btnCancelarMateria" class="btn btn-navy" style="display:none;" onclick="cancelarEdicionMateria()">Cancelar</button>
+              </div>
+            </div>
           </form>
         </div>
         <div class="card">
           <h3>Distributivo de Materias</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Materia</th><th>Área</th><th>Curso / Periodo</th><th>Docente</th><th>Horas</th><th></th></tr></thead>
+              <thead><tr><th>Materia</th><th>Área</th><th>Curso / Periodo</th><th>Docente</th><th>Horas</th><th style="text-align:right;">Acciones</th></tr></thead>
               <tbody id="tbodyMaterias"></tbody>
             </table>
           </div>
@@ -812,6 +821,8 @@
     let cacheSubniveles = [];
     let cacheAreas = [];
     let cacheCursos = [];
+    let cacheMaterias = [];
+    let editingMateriaId = null;
     let cacheTodosPerfiles = [];
     let cachePerfilesColegio = [];
     let excelRowsParsed = [];
@@ -1009,6 +1020,7 @@
     async function seleccionarColegio(id) {
       activeSchoolId = id;
       document.getElementById("globalSchoolSelect").value = id;
+      cancelarEdicionMateria();
       await loadSchoolWorkspace();
       goTab("inicio");
       showToast("✔ Cambiado a la institución seleccionada");
@@ -1024,6 +1036,7 @@
     async function onSchoolChange() {
       activeSchoolId = document.getElementById("globalSchoolSelect").value;
       activeYearId = null;
+      cancelarEdicionMateria();
       limpiarExcel();
       await loadSchoolWorkspace();
     }
@@ -1267,6 +1280,7 @@
       await db.from("anios_lectivos").update({ activo: false }).eq("institucion_id", activeSchoolId).neq("id", id);
       await db.from("anios_lectivos").update({ activo: true }).eq("id", id);
       activeYearId = id;
+      cancelarEdicionMateria();
       await loadAnios();
       await loadCursosYMaterias();
       showToast("✔ Ciclo activo actualizado");
@@ -1274,6 +1288,7 @@
 
     async function onYearChange() {
       activeYearId = document.getElementById("globalYearSelect").value;
+      cancelarEdicionMateria();
       const anioActual = cacheAnios.find(a => a.id === activeYearId);
       if (anioActual && anioActual.periodo_seleccionado) {
         document.getElementById("cur_periodo").value = anioActual.periodo_seleccionado;
@@ -1384,13 +1399,76 @@
         : `<option value="">Crea primero un curso</option>`;
     }
 
+    function renderMateriasTable() {
+      document.getElementById("statMaterias").textContent = cacheMaterias.length;
+      document.getElementById("tbodyMaterias").innerHTML = cacheMaterias.length
+        ? cacheMaterias.map(m => {
+            const area = cacheAreas.find(a => a.id === m.area_id);
+            const curso = cacheCursos.find(c => c.id === m.curso_id);
+            const docente = cacheTodosPerfiles.find(p => p.id === m.docente_id);
+            return `
+              <tr>
+                <td><strong>${esc(m.nombre)}</strong></td>
+                <td>${area ? `<span class="chip-color"><span class="dot" style="background:${esc(area.color)};"></span>${esc(area.nombre)}</span>` : "—"}</td>
+                <td>
+                  ${esc(curso?.nombre || "")} "${esc(curso?.paralelo || "")}"<br>
+                  ${periodoBadge(curso?.periodo_academico)}
+                </td>
+                <td>${esc(docente?.nombre_completo || "Sin asignar")}</td>
+                <td>${m.horas_semanales} h</td>
+                <td style="text-align:right; white-space:nowrap;">
+                  <button class="btn btn-sm btn-gold" onclick="editarMateria('${m.id}')">Editar</button>
+                  <button class="btn btn-sm btn-danger" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">Eliminar</button>
+                </td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Aún no hay materias asignadas en este ciclo.</td></tr>`;
+    }
+
+    function editarMateria(id) {
+      const m = cacheMaterias.find(item => item.id === id);
+      if (!m) return;
+
+      editingMateriaId = m.id;
+      document.getElementById("mat_nombre").value = m.nombre || "";
+      document.getElementById("mat_area").value = m.area_id || "";
+      document.getElementById("mat_curso").value = m.curso_id || "";
+      document.getElementById("mat_docente").value = m.docente_id || "";
+      document.getElementById("mat_horas").value = m.horas_semanales || 4;
+
+      document.getElementById("matFormTitle").textContent = `Editando Materia: ${m.nombre}`;
+      document.getElementById("btnGuardarMateria").textContent = "Guardar Cambios";
+      document.getElementById("btnCancelarMateria").style.display = "inline-block";
+      document.getElementById("cardFormMateria").classList.add("editing-card");
+
+      document.getElementById("cardFormMateria").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("mat_nombre").focus();
+    }
+
+    function cancelarEdicionMateria() {
+      editingMateriaId = null;
+      const form = document.getElementById("formMateria");
+      if (form) form.reset();
+      const horas = document.getElementById("mat_horas");
+      if (horas) horas.value = 4;
+
+      const title = document.getElementById("matFormTitle");
+      if (title) title.textContent = "Asignar Materia a Curso";
+      const btnSave = document.getElementById("btnGuardarMateria");
+      if (btnSave) btnSave.textContent = "Asignar Materia";
+      const btnCancel = document.getElementById("btnCancelarMateria");
+      if (btnCancel) btnCancel.style.display = "none";
+      const card = document.getElementById("cardFormMateria");
+      if (card) card.classList.remove("editing-card");
+    }
+
     async function loadCursosYMaterias() {
       if (!activeYearId) {
         cacheCursos = [];
+        cacheMaterias = [];
         renderCursosTable();
         syncCursoDropdowns();
-        document.getElementById("tbodyMaterias").innerHTML = "";
-        document.getElementById("statMaterias").textContent = "0";
+        renderMateriasTable();
         updateStats();
         return;
       }
@@ -1425,27 +1503,8 @@
         materias = mats || [];
       }
 
-      document.getElementById("statMaterias").textContent = materias.length;
-      document.getElementById("tbodyMaterias").innerHTML = materias.length
-        ? materias.map(m => {
-            const area = cacheAreas.find(a => a.id === m.area_id);
-            const curso = cacheCursos.find(c => c.id === m.curso_id);
-            const docente = cacheTodosPerfiles.find(p => p.id === m.docente_id);
-            return `
-              <tr>
-                <td><strong>${esc(m.nombre)}</strong></td>
-                <td>${area ? `<span class="chip-color"><span class="dot" style="background:${esc(area.color)};"></span>${esc(area.nombre)}</span>` : "—"}</td>
-                <td>
-                  ${esc(curso?.nombre || "")} "${esc(curso?.paralelo || "")}"<br>
-                  ${periodoBadge(curso?.periodo_academico)}
-                </td>
-                <td>${esc(docente?.nombre_completo || "Sin asignar")}</td>
-                <td>${m.horas_semanales} h</td>
-                <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="eliminarRegistro('materias','${m.id}', loadCursosYMaterias)">Eliminar</button></td>
-              </tr>`;
-          }).join("")
-        : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Aún no hay materias asignadas en este ciclo.</td></tr>`;
-
+      cacheMaterias = materias;
+      renderMateriasTable();
       updateStats();
     }
 
@@ -1481,18 +1540,31 @@
       e.preventDefault();
       const cursoId = document.getElementById("mat_curso").value;
       if (!cursoId) { alert("Crea primero al menos un curso."); return; }
-      const { error } = await db.from("materias").insert({
-        institucion_id: activeSchoolId,
+
+      const payload = {
         nombre: document.getElementById("mat_nombre").value.trim(),
         area_id: document.getElementById("mat_area").value || null,
         curso_id: cursoId,
         docente_id: document.getElementById("mat_docente").value || null,
         horas_semanales: parseInt(document.getElementById("mat_horas").value, 10) || 4
-      });
-      if (error) { alert(error.message); return; }
-      document.getElementById("mat_nombre").value = "";
-      await loadCursosYMaterias();
-      showToast("✔ Materia asignada al curso");
+      };
+
+      if (editingMateriaId) {
+        const { error } = await db.from("materias").update(payload).eq("id", editingMateriaId);
+        if (error) { alert("No se pudo actualizar la materia: " + error.message); return; }
+        cancelarEdicionMateria();
+        await loadCursosYMaterias();
+        showToast("✔ Materia actualizada correctamente");
+      } else {
+        const { error } = await db.from("materias").insert({
+          institucion_id: activeSchoolId,
+          ...payload
+        });
+        if (error) { alert(error.message); return; }
+        document.getElementById("mat_nombre").value = "";
+        await loadCursosYMaterias();
+        showToast("✔ Materia asignada al curso");
+      }
     });
 
     // ================= MÓDULO PERSONAS =================
@@ -1515,6 +1587,7 @@
 
       renderPersonasTable();
       if (cacheCursos.length) renderCursosTable();
+      if (cacheMaterias.length) renderMateriasTable();
       updateStats();
     }
 
@@ -1853,6 +1926,7 @@
       if (!confirm("¿Seguro que deseas eliminar este registro?")) return;
       const { error } = await db.from(tabla).delete().eq("id", id);
       if (error) { alert("No se pudo eliminar: " + error.message); return; }
+      if (tabla === "materias" && editingMateriaId === id) cancelarEdicionMateria();
       await callback();
       showToast("✔ Registro eliminado");
     }
