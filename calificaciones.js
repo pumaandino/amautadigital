@@ -129,6 +129,23 @@
       .asist-btn.active-FI { background: #fee2e2; border-color: #b91c1c; color: #b91c1c; }
       .asist-btn.active-FJ { background: #dbeafe; border-color: #1d4ed8; color: #1d4ed8; }
 
+      .fechas-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .fecha-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.42rem 0.68rem;
+        font-size: 0.82rem;
+      }
+      .fecha-chip strong { color: var(--navy); }
+
       .summary-strip {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -197,7 +214,6 @@
     `;
     mainContent.appendChild(section);
 
-    // Modal para importar tareas del Aula Virtual como insumos
     const modalWrap = document.createElement("div");
     modalWrap.innerHTML = `
       <div id="modalImportarTareas" class="modal-backdrop" onclick="if(event.target===this) cerrarModalImportTareas()">
@@ -267,7 +283,6 @@
     if (!currentPerfil) return [];
     if (currentPerfil.rol === "superadmin" || currentPerfil.rol === "admin") return cacheMaterias;
     if (currentPerfil.rol === "docente") {
-      // Incluye materias que dicta y también materias madres cuyas submaterias dicta
       const propias = cacheMaterias.filter(m => m.docente_id === currentUser?.id);
       const madreIds = new Set(propias.map(m => m.materia_madre_id).filter(Boolean));
       const madres = cacheMaterias.filter(m => madreIds.has(m.id));
@@ -315,7 +330,6 @@
     return Math.round(avg * 100) / 100;
   }
 
-  // Calcula promedio de una materia (simple o ponderada si es Materia Madre) para un estudiante y periodo (o TODOS)
   function calcularPromedioMateriaEstudiante(materiaId, estudianteId, insumosArr, notasArr, periodoFiltro) {
     const hijas = getHijasDeMateria(materiaId);
     if (hijas.length > 0) {
@@ -347,7 +361,6 @@
     if (!ins.length) return { promedio: null, esMadre: false, detalles: [] };
 
     if (periodoFiltro === "FINAL") {
-      // Promedio de los promedios de cada periodo que tenga notas
       const periodosUnicos = [...new Set(ins.map(i => i.periodo))];
       const promsPeriodos = periodosUnicos.map(per => {
         const insPer = ins.filter(i => i.periodo === per);
@@ -418,13 +431,13 @@
     await renderVistaNotasActiva();
   };
 
-  async function renderVistaNotasActiva() {
+  window.renderVistaNotasActiva = async function () {
     if (notasTab === "libro") await renderLibroNotas();
     else if (notasTab === "consolidado") await renderConsolidadoCurso();
     else if (notasTab === "asistencia") await renderAsistenciaView();
     else if (notasTab === "est_notas") await renderEstudianteNotas();
     else if (notasTab === "est_asist") await renderEstudianteAsistencia();
-  }
+  };
 
   // ==================== VISTA 1: LIBRO DE NOTAS (INSUMOS) ====================
   async function renderLibroNotas() {
@@ -594,7 +607,6 @@
     const estudiantes = getEstudiantesDeCurso(materia.curso_id);
     const hayVinculados = cacheInsumos.some(i => i.tarea_id);
 
-    // Estadísticas rápidas del curso en esta materia
     const proms = estudiantes.map(e => calcularPromedioMateriaEstudiante(materia.id, e.id, cacheInsumos, cacheNotas, selPeriodo).promedio);
     const promsValidos = proms.filter(p => p !== null);
     const promCurso = calcPromedioSimple(promsValidos);
@@ -1004,7 +1016,6 @@
     const idsMats = todasMats.map(m => m.id);
     const idsSet = new Set(idsMats);
 
-    // Materias que aparecen en el cuadro final: principales (no hijas) y que aportan al promedio
     const materiasPrincipales = todasMats
       .filter(m => (!m.materia_madre_id || !idsSet.has(m.materia_madre_id)) && m.aporta_promedio !== false)
       .sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999));
@@ -1233,6 +1244,7 @@
       .eq("fecha", asistFechaSel);
     cacheAsistFecha = data || [];
 
+    const hayGuardada = cacheAsistFecha.length > 0;
     const estadoCode = (est) => {
       if (est === "Atraso") return "A";
       if (est === "Falta Injustificada") return "FI";
@@ -1243,10 +1255,18 @@
     document.getElementById("asistenciaBody").innerHTML = `
       <div class="card">
         <div class="card-head-row">
-          <h3>Lista de Asistencia • ${esc(asistFechaSel)}</h3>
+          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            <h3>Lista de Asistencia • ${esc(asistFechaSel)}</h3>
+            ${hayGuardada
+              ? `<span class="scale-badge dar">✔ Guardada (${cacheAsistFecha.length})</span>`
+              : `<span class="scale-badge none">Sin registrar aún</span>`}
+          </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-sm btn-gold" onclick="marcarTodosPresentes()">✔ Todos Presentes</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnGuardarAsist" onclick="guardarAsistenciaDia()">💾 Guardar Asistencia</button>
+            ${hayGuardada
+              ? `<button type="button" class="btn btn-sm btn-danger" onclick="eliminarAsistenciaDia('${esc(asistFechaSel)}')">🗑️ Eliminar día</button>`
+              : ""}
           </div>
         </div>
         <div class="table-wrap">
@@ -1256,7 +1276,8 @@
                 <th style="width:42px;">#</th>
                 <th style="min-width:200px;">Estudiante</th>
                 <th style="min-width:280px;">Estado</th>
-                <th style="min-width:180px;">Observación</th>
+                <th style="min-width:170px;">Observación</th>
+                <th style="width:74px; text-align:right;">Borrar</th>
               </tr>
             </thead>
             <tbody>
@@ -1280,9 +1301,14 @@
                         <td>
                           <input type="text" id="as_obs_${est.id}" class="inline-input" style="width:100%;" value="${esc(reg?.observacion || "")}" placeholder="Opcional..." />
                         </td>
+                        <td style="text-align:right;">
+                          ${reg
+                            ? `<button type="button" class="btn btn-sm btn-danger" title="Eliminar registro de este estudiante" onclick="eliminarAsistenciaIndividual('${reg.id}', '${esc(est.nombre_completo)}')">🗑️</button>`
+                            : `<span style="color:#cbd5e1; font-size:0.78rem;">—</span>`}
+                        </td>
                       </tr>`;
                   }).join("")
-                : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">No hay estudiantes en este curso.</td></tr>`}
+                : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No hay estudiantes en este curso.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -1335,12 +1361,44 @@
         .upsert(payload, { onConflict: "curso_id,clave_materia,estudiante_id,fecha" });
       if (error) throw error;
 
+      await renderAsistenciaRegistro();
       showToast(`✔ Asistencia del ${asistFechaSel} guardada`);
     } catch (err) {
       alert("Error al guardar asistencia: " + err.message);
-    } finally {
       if (btn) { btn.disabled = false; btn.textContent = "💾 Guardar Asistencia"; }
     }
+  };
+
+  window.eliminarAsistenciaDia = async function (fechaObjetivo) {
+    const fecha = fechaObjetivo || asistFechaSel;
+    if (!confirm(`¿Seguro que deseas eliminar toda la asistencia registrada el ${fecha} para este curso/ámbito?`)) return;
+
+    const { error } = await db
+      .from("asistencia")
+      .delete()
+      .eq("curso_id", selCursoId)
+      .eq("clave_materia", asistMateriaClave)
+      .eq("fecha", fecha);
+
+    if (error) { alert("No se pudo eliminar la asistencia: " + error.message); return; }
+
+    if (asistVista === "resumen") await renderAsistenciaResumen();
+    else await renderAsistenciaRegistro();
+    showToast(`✔ Asistencia del ${fecha} eliminada`);
+  };
+
+  window.eliminarAsistenciaIndividual = async function (registroId, nombreEst) {
+    if (!confirm(`¿Eliminar el registro de asistencia de "${nombreEst}" en la fecha ${asistFechaSel}?`)) return;
+    const { error } = await db.from("asistencia").delete().eq("id", registroId);
+    if (error) { alert("No se pudo eliminar el registro: " + error.message); return; }
+    await renderAsistenciaRegistro();
+    showToast(`✔ Registro de ${nombreEst} eliminado`);
+  };
+
+  window.irAFechaAsistencia = async function (fecha) {
+    asistFechaSel = fecha;
+    asistVista = "registro";
+    await renderAsistenciaView();
   };
 
   async function renderAsistenciaResumen() {
@@ -1349,10 +1407,31 @@
       .from("asistencia")
       .select("*")
       .eq("curso_id", selCursoId)
-      .eq("clave_materia", asistMateriaClave);
+      .eq("clave_materia", asistMateriaClave)
+      .order("fecha", { ascending: false });
     cacheAsistResumen = data || [];
 
-    const fechasUnicas = [...new Set(cacheAsistResumen.map(r => r.fecha))];
+    const fechasUnicas = [...new Set(cacheAsistResumen.map(r => r.fecha))].sort((a, b) => b.localeCompare(a));
+
+    const fechasCardHtml = `
+      <div class="card">
+        <h3>Fechas Registradas (${fechasUnicas.length})</h3>
+        ${fechasUnicas.length
+          ? `<div class="fechas-chips">
+              ${fechasUnicas.map(f => {
+                const cnt = cacheAsistResumen.filter(r => r.fecha === f).length;
+                return `
+                  <div class="fecha-chip">
+                    <strong>📅 ${esc(f)}</strong>
+                    <span style="color:var(--muted); font-size:0.76rem;">(${cnt} reg.)</span>
+                    <button type="button" class="btn btn-xs btn-gold" onclick="irAFechaAsistencia('${esc(f)}')" title="Abrir esta fecha">Editar</button>
+                    <button type="button" class="btn btn-xs btn-danger" onclick="eliminarAsistenciaDia('${esc(f)}')" title="Eliminar asistencia de este día">🗑️</button>
+                  </div>`;
+              }).join("")}
+            </div>`
+          : `<p style="color:var(--muted); font-size:0.86rem;">Todavía no hay fechas registradas para este curso/ámbito.</p>`}
+      </div>
+    `;
 
     document.getElementById("asistenciaBody").innerHTML = `
       <div class="card">
@@ -1400,6 +1479,7 @@
           </table>
         </div>
       </div>
+      ${fechasCardHtml}
     `;
   }
 
